@@ -71,7 +71,8 @@ def main(pipelines: list[str]) -> int:
     env = {
         "frozen": date.today().isoformat(),
         "commit": commit,
-        "device": os.environ.get("SUP_DEVICE") or str(device()),
+        "device": os.environ.get("SUP_DEVICE")
+        or f"{device()} (transformer), {device(small=True)} (toy models, SAEs)",
         "version": metadata.version("superposition"),
         "platform": platform.platform(),
         "python": sys.version.split()[0],
@@ -85,7 +86,7 @@ def main(pipelines: list[str]) -> int:
     import export_figures
     import fill_results
 
-    export_figures.main()
+    export_figures.main(pipelines)
     return fill_results.main()
 
 

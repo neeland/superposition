@@ -28,16 +28,18 @@ FIGURES = {
 }
 
 
-def main() -> None:
+def main(pipelines: list[str] | None = None) -> None:
+    """Copy the figures of the given report folders (default: all of them)."""
     OUT.mkdir(parents=True, exist_ok=True)
     missing = []
-    for dst, src in FIGURES.items():
+    wanted = {d: s for d, s in FIGURES.items() if not pipelines or s.split("/")[0] in pipelines}
+    for dst, src in wanted.items():
         s = R / src
         if s.exists():
             shutil.copy2(s, OUT / dst)
         else:
             missing.append(src)
-    print(f"Copied {len(FIGURES) - len(missing)} figures to {OUT}")
+    print(f"Copied {len(wanted) - len(missing)} figures to {OUT}")
     for m in missing:
         print("missing (run the pipeline first):", m)
 

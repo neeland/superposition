@@ -56,11 +56,12 @@ def load_env() -> None:
 
 
 def card(pipeline: str, model: str, bundle: dict, env: dict) -> str:
-    """Model card: what it is, the paper, the reference metrics and the reconciliation."""
+    """Model card: what it is, the paper, the reference metrics and the reconciliation.
+    A model's name is unique across pipelines, so it selects its rows in reference/."""
     metrics = pd.read_csv(REF / "metrics.csv")
-    metrics = metrics[(metrics.pipeline == pipeline) & (metrics.model == model)]
+    metrics = metrics[metrics.model == model]
     rec = pd.read_csv(REF / "reconciliation.csv")
-    rec = rec[(rec.pipeline == pipeline) & (rec.model == model)]
+    rec = rec[rec.model == model]
     table = "\n".join(f"| `{r.metric}` | {r.value:.6g} |" for r in metrics.itertuples())
     status = (
         "\n".join(
@@ -121,8 +122,8 @@ def model_folders(env: dict, out: Path) -> dict[str, Path]:
     for path in sorted(MODELS.glob("*/*.pkl")):
         domain, model = path.parent.name, path.stem
         bundle = pickle.loads(path.read_bytes())
-        if domain not in PIPELINE or not bundle["weights"]:
-            continue  # probes are not saved; `neurons` has no weights
+        if domain not in env["pipelines"] or not bundle["weights"]:
+            continue  # only frozen pipelines (never a smoke run); `neurons` has no weights
         folder = out / f"superposition-{PIPELINE[domain]}-{model}".replace("_", "-")
         folder.mkdir(parents=True)
         for r, w in enumerate(bundle["weights"]):

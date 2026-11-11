@@ -20,7 +20,7 @@ style: |
 
 `kedro run --pipeline probing` · notebook `notebooks/03_sparse_probing.ipynb`
 
-**Reproduces:** a toy-scale analogue of Kantamneni et al. (2025) [1] and Smith et al. (2025) [2]. Their language-model numbers are recorded, not yet reconciled (stages 1 to 3)
+**Reproduces:** a toy-scale analogue of Kantamneni et al. (2025) [[1](https://arxiv.org/abs/2502.16681)] and Smith et al. (2025) [[2](https://deepmindsafetyresearch.medium.com/negative-results-for-sparse-autoencoders-on-downstream-tasks-and-deprioritising-sae-research-6cadcfc125b9)]. Their language-model numbers are recorded, not yet reconciled (stages 1 to 3)
 
 ---
 
@@ -28,7 +28,7 @@ style: |
 
 ## Theory
 
-**Model: k-sparse probe on dictionary latents** [1][2]
+**Model: k-sparse probe on dictionary latents** [1][[2](https://deepmindsafetyresearch.medium.com/negative-results-for-sparse-autoencoders-on-downstream-tasks-and-deprioritising-sae-research-6cadcfc125b9)]
 
 ```math
 S_k = \operatorname{top-}k_j \thinspace \lvert \bar f_j^{(1)} - \bar f_j^{(0)} \rvert, \qquad P(y = 1 \mid f) = \sigma\Big(\sum_{j \in S_k} \beta_j f_j + \beta_0\Big)
@@ -48,7 +48,7 @@ _Click a panel to open it; work through them in order._
 <details>
 <summary><b>① What was found on language models</b></summary>
 
-113 datasets, Gemma-2-9B: "SAEs are chosen as the 'arrow' for 14/113 tasks, however, we see a slight decrease in performance when they are added to the quiver" [1], Section 3.1. Harmful intent, out of distribution: a dense probe scores AUROC 0.999; k-sparse SAE probes fit in distribution and transfer worse [2].
+113 datasets, Gemma-2-9B: "SAEs are chosen as the 'arrow' for 14/113 tasks, however, we see a slight decrease in performance when they are added to the quiver" [[1](https://arxiv.org/abs/2502.16681)], Section 3.1. Harmful intent, out of distribution: a dense probe scores AUROC 0.999; k-sparse SAE probes fit in distribution and transfer worse [[2](https://deepmindsafetyresearch.medium.com/negative-results-for-sparse-autoencoders-on-downstream-tasks-and-deprioritising-sae-research-6cadcfc125b9)].
 
 </details>
 
@@ -69,21 +69,21 @@ Train and test at $1 - S = 0.1$; the shifted set at $1 - S = 0.3$: features coll
 <details>
 <summary><b>④ The four probes</b></summary>
 
-`dense_probe`: all five hidden units. `neuron_k1`: the single best hidden unit [3]. `sae_k1`, `sae_k5`: the best 1 or 5 TopK-SAE latents. Selection uses training data only.
+`dense_probe`: all five hidden units. `neuron_k1`: the single best hidden unit [[3](https://arxiv.org/abs/2305.01610)]. `sae_k1`, `sae_k5`: the best 1 or 5 TopK-SAE latents. Selection uses training data only.
 
 </details>
 
 <details>
 <summary><b>⑤ Is a gap real?</b></summary>
 
-Loss = 1 − AUROC on the shifted set, paired over the ⟪dense_probe.n_tasks⟫ tasks, 95% interval, Holm-adjusted verdict (lesson 00, ⑥).
+Loss = 1 − AUROC on the shifted set, paired over the <!--r:dense_probe.n_tasks-->20<!--/r--> tasks, 95% interval, Holm-adjusted verdict (lesson 00, ⑥).
 
 </details>
 
 <details>
 <summary><b>⑥ What transfers to the real debate, and what does not</b></summary>
 
-Here the SAE is close to the truth by construction (lesson 02). On a language model it is not known to be, and that is the point in dispute [2]. A toy win for SAE probes says the method works when the dictionary is right; it says nothing about Gemma Scope.
+Here the SAE is close to the truth by construction (lesson 02). On a language model it is not known to be, and that is the point in dispute [[2](https://deepmindsafetyresearch.medium.com/negative-results-for-sparse-autoencoders-on-downstream-tasks-and-deprioritising-sae-research-6cadcfc125b9)]. A toy win for SAE probes says the method works when the dictionary is right; it says nothing about Gemma Scope.
 
 </details>
 
@@ -107,22 +107,22 @@ Config: `conf/base/parameters_probing.yml` → `probing.models.<name>`
 
 | Probe | AUROC in distribution | AUROC shifted |
 | --- | --- | --- |
-| dense, 5 hidden units | ⟪dense_probe.auroc_test⟫ | ⟪dense_probe.auroc_ood⟫ |
-| best single neuron [3] | ⟪neuron_k1.auroc_test⟫ | ⟪neuron_k1.auroc_ood⟫ |
-| best single SAE latent | ⟪sae_k1.auroc_test⟫ | ⟪sae_k1.auroc_ood⟫ |
-| best 5 SAE latents | ⟪sae_k5.auroc_test⟫ | ⟪sae_k5.auroc_ood⟫ |
+| dense, 5 hidden units | <!--r:dense_probe.auroc_test-->0.703<!--/r--> | <!--r:dense_probe.auroc_ood-->0.676<!--/r--> |
+| best single neuron [[3](https://arxiv.org/abs/2305.01610)] | <!--r:neuron_k1.auroc_test-->0.662<!--/r--> | <!--r:neuron_k1.auroc_ood-->0.621<!--/r--> |
+| best single SAE latent | <!--r:sae_k1.auroc_test-->0.693<!--/r--> | <!--r:sae_k1.auroc_ood-->0.639<!--/r--> |
+| best 5 SAE latents | <!--r:sae_k5.auroc_test-->0.712<!--/r--> | <!--r:sae_k5.auroc_ood-->0.649<!--/r--> |
 
 ![w:470](figures/03-auroc.png) ![w:450](figures/03-gaps.png)
 
-Published, for stage 2 and 3: dense probe AUROC 1.0 / 1.0 / 0.999 (train / validation / OOD) [2]; SAE probes chosen for 14 of 113 tasks [1].
+Published, for stage 2 and 3: dense probe AUROC 1.0 / 1.0 / 0.999 (train / validation / OOD) [[2](https://deepmindsafetyresearch.medium.com/negative-results-for-sparse-autoencoders-on-downstream-tasks-and-deprioritising-sae-research-6cadcfc125b9)]; SAE probes chosen for 14 of 113 tasks [[1](https://arxiv.org/abs/2502.16681)].
 
 ---
 
 ## Questions to take further
 
 - **H1:** which gaps above are real? Do they survive a stronger shift?
-- **H4 (stage 2):** add k-sparse neuron probes to the 113-dataset harness [1]: no published benchmark covers neurons, SAE latents and dense probes together.
-- **H5 (stage 3):** rebuild DeepMind's task from public data only [2].
+- **H4 (stage 2):** add k-sparse neuron probes to the 113-dataset harness [[1](https://arxiv.org/abs/2502.16681)]: no published benchmark covers neurons, SAE latents and dense probes together.
+- **H5 (stage 3):** rebuild DeepMind's task from public data only [[2](https://deepmindsafetyresearch.medium.com/negative-results-for-sparse-autoencoders-on-downstream-tasks-and-deprioritising-sae-research-6cadcfc125b9)].
 
 ---
 

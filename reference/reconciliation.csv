@@ -1,0 +1,3 @@
+pipeline,model,metric,expected,actual,difference,tolerance,status,source
+toy,dense,n_represented,5,5.0,0.0,0.5,PASS,"Elhage et al. (2022), Toy Models of Superposition, Transformer Circuits Thread, https://transformer-circuits.pub/2022/toy_model/, Demonstrating Superposition, Basic Results: ReLU output model at 1-S = 1.0 behaves the same (m = 5)"
+toy,linear,n_represented,5,5.0,0.0,0.5,PASS,"Elhage et al. (2022), Toy Models of Superposition, Transformer Circuits Thread, https://transformer-circuits.pub/2022/toy_model/, Demonstrating Superposition, Basic Results: the linear model learns the top-m features (m = 5)"

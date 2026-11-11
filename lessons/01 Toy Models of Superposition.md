@@ -20,7 +20,7 @@ style: |
 
 `kedro run --pipeline toy` · notebook `notebooks/01_toy_models.ipynb`
 
-**Reproduces:** Elhage et al. (2022) [1], "Demonstrating Superposition", Basic Results ($n = 20$, $m = 5$)
+**Reproduces:** Elhage et al. (2022) [[1](https://transformer-circuits.pub/2022/toy_model/)], "Demonstrating Superposition", Basic Results ($n = 20$, $m = 5$)
 
 ---
 
@@ -28,7 +28,7 @@ style: |
 
 ## Theory
 
-**Model: ReLU output model** [1]
+**Model: ReLU output model** [[1](https://transformer-circuits.pub/2022/toy_model/)]
 
 ```math
 h = W x, \qquad x' = \mathrm{ReLU}(W^{\top} h + b), \qquad L = \sum_x \sum_i I_i \thinspace (x_i - x'_i)^2
@@ -55,7 +55,7 @@ Here $n = 20$, $m = 5$ and $I_i = 0.7^i$ (the paper's basic experiment). `p_acti
 <details>
 <summary><b>② Is a feature represented?</b></summary>
 
-**Norm of a feature's direction** [1]
+**Norm of a feature's direction** [[1](https://transformer-circuits.pub/2022/toy_model/)]
 
 $\displaystyle \lVert W_i \rVert \approx 1 \text{ if represented}, \quad \approx 0 \text{ if not}$
 
@@ -66,7 +66,7 @@ where $W_i$ = column $i$ of $W$. We count a feature as represented when $\lVert 
 <details>
 <summary><b>③ Does it share its direction?</b></summary>
 
-**Interference of feature i** [1]
+**Interference of feature i** [[1](https://transformer-circuits.pub/2022/toy_model/)]
 
 $\displaystyle \sum_{j \neq i} (\hat W_i \cdot W_j)^2$
 
@@ -77,7 +77,7 @@ where $\hat W_i$ = the unit vector of $W_i$. Zero = orthogonal to every other fe
 <details>
 <summary><b>④ Dimensions per feature</b></summary>
 
-**Dimensions per feature** [1]
+**Dimensions per feature** [[1](https://transformer-circuits.pub/2022/toy_model/)]
 
 $\displaystyle D^{*} = \frac{m}{\lVert W \rVert_F^2}$
 
@@ -88,14 +88,14 @@ where $\lVert W \rVert_F^2$ = the squared Frobenius norm, roughly the number of 
 <details>
 <summary><b>⑤ How it is fitted here</b></summary>
 
-Adam, learning rate 0.001, batches of 1,024 fresh samples, 10,000 steps, ⟪dense.n_runs⟫ seeds. The article's text states none of these: they are ours, chosen so the loss is flat. Device: Apple MPS when present.
+Adam, learning rate 0.001, batches of 1,024 fresh samples, 10,000 steps, <!--r:dense.n_runs-->5<!--/r--> seeds. The article's text states none of these: they are ours, chosen so the loss is flat. Device: Apple MPS when present.
 
 </details>
 
 <details>
 <summary><b>⑥ What this does not show</b></summary>
 
-The features are independent by construction, so nothing is "related". The model shows that superposition as a count can happen; it cannot show whether a real network packs unrelated things or merges related ones (hypothesis H3) [2].
+The features are independent by construction, so nothing is "related". The model shows that superposition as a count can happen; it cannot show whether a real network packs unrelated things or merges related ones (hypothesis H3) [[2](https://already-clean.goodfire.com/)].
 
 </details>
 
@@ -116,14 +116,14 @@ Config: `conf/base/parameters_toy.yml` → `toy.models.<name>`
 
 ---
 
-## Results: reconciled to Elhage et al. (2022) [1], Basic Results
+## Results: reconciled to Elhage et al. (2022) [[1](https://transformer-circuits.pub/2022/toy_model/)], Basic Results
 
 | Model | Paper | Published | This repo (mean over seeds) | Status |
 | --- | --- | --- | --- | --- |
-| linear | learns the top $m$ features | 5 | ⟪linear.n_represented⟫ | ⟪linear.status⟫ |
-| dense ($1 - S = 1$) | behaves the same | 5 | ⟪dense.n_represented⟫ | ⟪dense.status⟫ |
-| sparse ($1 - S = 0.1$) | more than $m$ (figure only) | n/a | ⟪sparse.n_represented⟫ | ⟪sparse.status⟫ |
-| very sparse ($1 - S = 0.01$) | more than $m$ (figure only) | n/a | ⟪very_sparse.n_represented⟫ | ⟪very_sparse.status⟫ |
+| linear | learns the top $m$ features | 5 | <!--r:linear.n_represented-->5.0<!--/r--> | <!--r:linear.status-->PASS<!--/r--> |
+| dense ($1 - S = 1$) | behaves the same | 5 | <!--r:dense.n_represented-->5.0<!--/r--> | <!--r:dense.status-->PASS<!--/r--> |
+| sparse ($1 - S = 0.1$) | more than $m$ (figure only) | n/a | <!--r:sparse.n_represented-->9.2<!--/r--> | <!--r:sparse.status-->not reconciled<!--/r--> |
+| very sparse ($1 - S = 0.01$) | more than $m$ (figure only) | n/a | <!--r:very_sparse.n_represented-->11.8<!--/r--> | <!--r:very_sparse.status-->not reconciled<!--/r--> |
 
 ![w:520](figures/01-represented.png)
 
@@ -133,7 +133,7 @@ Config: `conf/base/parameters_toy.yml` → `toy.models.<name>`
 
 ![w:400](figures/01-wtw-dense.png) ![w:400](figures/01-wtw-sparse.png)
 
-Dense: a diagonal block of five features. Sparse: more features, with off-diagonal interference. Dimensions per feature: dense ⟪dense.dims_per_feature⟫, sparse ⟪sparse.dims_per_feature⟫, very sparse ⟪very_sparse.dims_per_feature⟫.
+Dense: a diagonal block of five features. Sparse: more features, with off-diagonal interference. Dimensions per feature: dense <!--r:dense.dims_per_feature-->1.000<!--/r-->, sparse <!--r:sparse.dims_per_feature-->0.551<!--/r-->, very sparse <!--r:very_sparse.dims_per_feature-->0.373<!--/r-->.
 
 ---
 

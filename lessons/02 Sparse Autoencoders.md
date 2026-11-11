@@ -28,7 +28,7 @@ style: |
 
 ## Theory
 
-**Model: sparse autoencoder, ReLU with L1 penalty** [1]
+**Model: sparse autoencoder, ReLU with L1 penalty** [[1](https://transformer-circuits.pub/2023/monosemantic-features)]
 
 ```math
 f = \mathrm{ReLU}(W_e (h - b_d) + b_e), \qquad \hat h = D f + b_d, \qquad L = \lVert h - \hat h \rVert^2 + \lambda \lVert f \rVert_1
@@ -36,8 +36,8 @@ f = \mathrm{ReLU}(W_e (h - b_d) + b_e), \qquad \hat h = D f + b_d, \qquad L = \l
 
 where $h$ = hidden activations of the `sparse` toy model (lesson 01); $f$ = latents; $D$ = dictionary with unit-norm columns; $W_e, b_e, b_d$ = encoder weights and biases; $\lambda$ = the sparsity penalty
 
-- **TopK** [2]: keep the $k$ largest pre-activations instead of penalising; the loss is the reconstruction error alone
-- **Neurons** [3]: no training; the dictionary is the network's own basis
+- **TopK** [[2](https://arxiv.org/abs/2406.04093)]: keep the $k$ largest pre-activations instead of penalising; the loss is the reconstruction error alone
+- **Neurons** [[3](https://already-clean.goodfire.com/)]: no training; the dictionary is the network's own basis
 
 ---
 
@@ -59,28 +59,28 @@ where $W_i$ = the true direction of feature $i$; $D_j$ = dictionary direction $j
 <details>
 <summary><b>② ReLU with L1</b></summary>
 
-`relu`: 40 latents, $\lambda$ = 0.02, decoder columns renormalised after every step so the penalty cannot be dodged by shrinking $f$ [1].
+`relu`: 40 latents, $\lambda$ = 0.02, decoder columns renormalised after every step so the penalty cannot be dodged by shrinking $f$ [[1](https://transformer-circuits.pub/2023/monosemantic-features)].
 
 </details>
 
 <details>
 <summary><b>③ TopK</b></summary>
 
-`topk`: 40 latents, $k$ = 2 active per input [2]. Sparsity is set directly, so there is no penalty to tune.
+`topk`: 40 latents, $k$ = 2 active per input [[2](https://arxiv.org/abs/2406.04093)]. Sparsity is set directly, so there is no penalty to tune.
 
 </details>
 
 <details>
 <summary><b>④ The neuron basis as a dictionary</b></summary>
 
-`neurons`: $D = I$, $f = h$. Reconstruction is perfect and every unit is always active; the question is only whether the five hidden units line up with true features [3].
+`neurons`: $D = I$, $f = h$. Reconstruction is perfect and every unit is always active; the question is only whether the five hidden units line up with true features [[3](https://already-clean.goodfire.com/)].
 
 </details>
 
 <details>
 <summary><b>⑤ How it is fitted here</b></summary>
 
-50,000 activations (last 20% held out), Adam, learning rate 0.001, batches of 1,024, 10,000 steps, ⟪topk.n_runs⟫ seeds. No dead-latent resampling [1] and no auxiliary loss [2]: `dead_fraction` is reported instead.
+50,000 activations (last 20% held out), Adam, learning rate 0.001, batches of 1,024, 10,000 steps, <!--r:topk.n_runs-->5<!--/r--> seeds. No dead-latent resampling [[1](https://transformer-circuits.pub/2023/monosemantic-features)] and no auxiliary loss [[2](https://arxiv.org/abs/2406.04093)]: `dead_fraction` is reported instead.
 
 </details>
 
@@ -112,9 +112,9 @@ Config: `conf/base/parameters_sae.yml` → `sae.models.<name>`
 
 | Dictionary | MCC | Explained variance | Active latents (L0) | Dead latents |
 | --- | --- | --- | --- | --- |
-| neurons [3] | ⟪neurons.mcc⟫ | ⟪neurons.explained_variance⟫ | ⟪neurons.l0⟫ | ⟪neurons.dead_fraction⟫ |
-| ReLU + L1 [1] | ⟪relu.mcc⟫ | ⟪relu.explained_variance⟫ | ⟪relu.l0⟫ | ⟪relu.dead_fraction⟫ |
-| TopK [2] | ⟪topk.mcc⟫ | ⟪topk.explained_variance⟫ | ⟪topk.l0⟫ | ⟪topk.dead_fraction⟫ |
+| neurons [[3](https://already-clean.goodfire.com/)] | <!--r:neurons.mcc-->0.718<!--/r--> | <!--r:neurons.explained_variance-->1.000<!--/r--> | <!--r:neurons.l0-->2.3<!--/r--> | <!--r:neurons.dead_fraction-->0.0%<!--/r--> |
+| ReLU + L1 [[1](https://transformer-circuits.pub/2023/monosemantic-features)] | <!--r:relu.mcc-->0.998<!--/r--> | <!--r:relu.explained_variance-->1.000<!--/r--> | <!--r:relu.l0-->1.4<!--/r--> | <!--r:relu.dead_fraction-->37.0%<!--/r--> |
+| TopK [[2](https://arxiv.org/abs/2406.04093)] | <!--r:topk.mcc-->1.000<!--/r--> | <!--r:topk.explained_variance-->0.985<!--/r--> | <!--r:topk.l0-->2.0<!--/r--> | <!--r:topk.dead_fraction-->69.0%<!--/r--> |
 
 ![w:480](figures/02-recovery.png) ![w:440](figures/02-gaps.png)
 
@@ -124,7 +124,7 @@ Config: `conf/base/parameters_sae.yml` → `sae.models.<name>`
 
 - This toy model is superposed by construction, so a dictionary should win. What would the same table look like on a network whose neurons are already single-feature (lesson 04, **H6**)?
 - How do MCC and dead latents move with the number of latents, $k$ and $\lambda$?
-- Feature absorption and missing concepts are reported for SAEs on language models [4]: can either be produced here with correlated features?
+- Feature absorption and missing concepts are reported for SAEs on language models [[4](https://arxiv.org/abs/2503.09532)]: can either be produced here with correlated features?
 
 ---
 

@@ -1,0 +1,5 @@
+model,n_represented,n_represented_sd,n_hidden,extra_features,verdict
+linear,5.0,0.0,5,0.0,no superposition
+dense,5.0,0.0,5,0.0,no superposition
+sparse,9.2,0.4472135954999579,5,4.199999999999999,superposition
+very_sparse,11.8,0.4472135954999579,5,6.800000000000001,superposition

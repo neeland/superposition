@@ -1,0 +1,22 @@
+{
+  "frozen": "2026-11-12",
+  "commit": "cb961f4",
+  "device": "mps (transformer), cpu (toy models, SAEs)",
+  "version": "0.1.0",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "python": "3.12.12",
+  "pipelines": [
+    "probe",
+    "sae",
+    "toy"
+  ],
+  "packages": {
+    "superposition": "0.1.0",
+    "kedro": "1.8.0",
+    "torch": "2.15.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  }
+}

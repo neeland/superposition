@@ -20,7 +20,7 @@ style: |
 
 `kedro run --pipeline transformer` · notebook `notebooks/04_transformer_mechanics.ipynb`
 
-**Reproduces:** Nanda et al. (2023) [1], Section 3 (grokking, Figure 2) and Section 4.2 (single-frequency neurons, Figure 5)
+**Reproduces:** Nanda et al. (2023) [[1](https://arxiv.org/abs/2301.05217)], Section 3 (grokking, Figure 2) and Section 4.2 (single-frequency neurons, Figure 5)
 
 ---
 
@@ -28,7 +28,7 @@ style: |
 
 ## Theory
 
-**Model: one-layer transformer on modular addition** [1]
+**Model: one-layer transformer on modular addition** [[1](https://arxiv.org/abs/2301.05217)]
 
 ```math
 x_0 = E_{t} + P, \qquad x_1 = x_0 + \mathrm{Attn}(x_0), \qquad n = \mathrm{ReLU}(W_{in} x_1 + b_{in}), \qquad \mathrm{logits} = W_U (x_1 + W_{out} n + b_{out})
@@ -48,34 +48,34 @@ _Click a panel to open it; work through them in order._
 <details>
 <summary><b>① The residual stream</b></summary>
 
-Every block adds to the same vector $x$: the embedding writes, attention moves information between positions, the MLP computes, the unembedding reads. No LayerNorm and untied embeddings, as in the paper [1].
+Every block adds to the same vector $x$: the embedding writes, attention moves information between positions, the MLP computes, the unembedding reads. No LayerNorm and untied embeddings, as in the paper [[1](https://arxiv.org/abs/2301.05217)].
 
 </details>
 
 <details>
 <summary><b>② The setup</b></summary>
 
-$P = 113$, $d = 128$, 4 heads of dimension 32, 512 MLP neurons; 30% of the $113^2$ pairs for training; full-batch AdamW, learning rate 0.001, weight decay 1, 40,000 epochs; ⟪grok.n_runs⟫ seeds [1]. Ours: float32 on Apple MPS, PyTorch's default Adam betas.
+$P = 113$, $d = 128$, 4 heads of dimension 32, 512 MLP neurons; 30% of the $113^2$ pairs for training; full-batch AdamW, learning rate 0.001, weight decay 1, 40,000 epochs; ⟪grok.n_runs⟫ seeds [[1](https://arxiv.org/abs/2301.05217)]. Ours: float32 on Apple MPS, PyTorch's default Adam betas.
 
 </details>
 
 <details>
 <summary><b>③ Fourier features</b></summary>
 
-**Norm of the embedding's Fourier components** [1]
+**Norm of the embedding's Fourier components** [[1](https://arxiv.org/abs/2301.05217)]
 
 $\displaystyle \lVert F_k W_E \rVert, \quad F_k = \text{the cosine and sine of frequency } k \text{ over the inputs } 0..112$
 
-where $W_E$ = the embedding matrix. A few tall bars = the key frequencies the network works in (Figure 3 of [1]).
+where $W_E$ = the embedding matrix. A few tall bars = the key frequencies the network works in (Figure 3 of [[1](https://arxiv.org/abs/2301.05217)]).
 
 </details>
 
 <details>
 <summary><b>④ Is a neuron clean?</b></summary>
 
-**Single-frequency variance explained** [1]
+**Single-frequency variance explained** [[1](https://arxiv.org/abs/2301.05217)]
 
-$\displaystyle \mathrm{FVE}_n = \max_k \Big(1 - \frac{\lVert a_n - \hat a_n^{(k)} \rVert^2}{\lVert a_n - \bar a_n \rVert^2}\Big)$
+$\displaystyle \mathrm{FVE}_ n = \max_k \Big(1 - \frac{\lVert a_n - \hat a_n^{(k)} \rVert^2}{\lVert a_n - \bar a_n \rVert^2}\Big)$
 
 where $a_n$ = neuron $n$'s activation over all $(a, b)$; $\hat a_n^{(k)}$ = its best fit by a degree-2 polynomial of $\cos(w_k a), \sin(w_k a), \cos(w_k b), \sin(w_k b)$. Clean = above 85%. The paper reports 433 of 512 neurons (84.6%).
 
@@ -84,14 +84,14 @@ where $a_n$ = neuron $n$'s activation over all $(a, b)$; $\hat a_n^{(k)}$ = its 
 <details>
 <summary><b>⑤ The same score for SAE latents</b></summary>
 
-A TopK SAE (256 latents, $k$ = 8) is trained on the 512 neurons' activations and its live latents get the same score (`clean_latent_share`). If the neurons are already clean, what does the dictionary add? [2]
+A TopK SAE (256 latents, $k$ = 8) is trained on the 512 neurons' activations and its live latents get the same score (`clean_latent_share`). If the neurons are already clean, what does the dictionary add? [[2](https://already-clean.goodfire.com/)]
 
 </details>
 
 <details>
 <summary><b>⑥ No weight decay</b></summary>
 
-`no_decay` sets weight decay to 0: the paper finds "grokking does not occur without regularization" (Section 5.3) [1].
+`no_decay` sets weight decay to 0: the paper finds "grokking does not occur without regularization" (Section 5.3) [[1](https://arxiv.org/abs/2301.05217)].
 
 </details>
 
@@ -112,7 +112,7 @@ Config: `conf/base/parameters_transformer.yml` → `transformer.models.<name>`
 
 ---
 
-## Results: reconciled to Nanda et al. (2023) [1]
+## Results: reconciled to Nanda et al. (2023) [[1](https://arxiv.org/abs/2301.05217)]
 
 | Model | Metric | Paper, where | Published | This repo (mean, sd over seeds) | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -135,7 +135,7 @@ Clean neurons ⟪grok.clean_neuron_share⟫ against clean SAE latents ⟪grok.cl
 ## Questions to take further
 
 - **H6:** neurons or SAE latents, which are cleaner here? Does it depend on the dictionary size and $k$?
-- **H2:** narrow the MLP (512 → 64 → 16). Do neurons stay single-frequency but cover more, or mix frequencies? [2]
+- **H2:** narrow the MLP (512 → 64 → 16). Do neurons stay single-frequency but cover more, or mix frequencies? [[2](https://already-clean.goodfire.com/)]
 - Do the memorising networks (`no_decay`) have clean neurons?
 
 ---

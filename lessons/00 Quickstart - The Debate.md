@@ -20,7 +20,7 @@ style: |
 
 `kedro run --env smoke` · notebook `notebooks/00_quickstart.ipynb` · report version: `docs/index.html`
 
-**Reproduces:** Elhage et al. (2022) [1] and Nanda et al. (2023) [2]; maps Kantamneni et al. (2025) [3], Smith et al. (2025) [4] and Cammarata (2026) [5]
+**Reproduces:** Elhage et al. (2022) [[1](https://transformer-circuits.pub/2022/toy_model/)] and Nanda et al. (2023) [[2](https://arxiv.org/abs/2301.05217)]; maps Kantamneni et al. (2025) [[3](https://arxiv.org/abs/2502.16681)], Smith et al. (2025) [[4](https://deepmindsafetyresearch.medium.com/negative-results-for-sparse-autoencoders-on-downstream-tasks-and-deprioritising-sae-research-6cadcfc125b9)] and Cammarata (2026) [[5](https://already-clean.goodfire.com/)]
 
 ---
 
@@ -28,7 +28,7 @@ style: |
 
 ## Theory
 
-**Model: a sparse autoencoder (SAE) of a network's activations** [6]
+**Model: a sparse autoencoder (SAE) of a network's activations** [[6](https://transformer-circuits.pub/2023/monosemantic-features)]
 
 ```math
 f = \mathrm{ReLU}(W_e (h - b_d) + b_e), \qquad \hat h = D f + b_d
@@ -36,8 +36,8 @@ f = \mathrm{ReLU}(W_e (h - b_d) + b_e), \qquad \hat h = D f + b_d
 
 where $h$ = the network's activations at one layer; $f$ = the SAE's latents, most of them zero; $D$ = the dictionary, one unit-norm direction per latent; $W_e, b_e, b_d$ = encoder weights and biases; $\hat h$ = the reconstruction
 
-- **The hypothesis behind it (superposition)** [1]: a network stores more features than it has neurons, so neurons mix features and a dictionary is needed to separate them
-- **Two challenges:** SAE latents lose to simple probes downstream [3][4]; and the neurons may already be readable [5]
+- **The hypothesis behind it (superposition)** [[1](https://transformer-circuits.pub/2022/toy_model/)]: a network stores more features than it has neurons, so neurons mix features and a dictionary is needed to separate them
+- **Two challenges:** SAE latents lose to simple probes downstream [3][[4](https://deepmindsafetyresearch.medium.com/negative-results-for-sparse-autoencoders-on-downstream-tasks-and-deprioritising-sae-research-6cadcfc125b9)]; and the neurons may already be readable [[5](https://already-clean.goodfire.com/)]
 
 ---
 
@@ -48,25 +48,25 @@ _Click a panel to open it; work through them in order._
 <details>
 <summary><b>① One word, two meanings</b></summary>
 
-**Superposition as a count** [1]: $n$ features in $m < n$ dimensions, each with fractional dimensionality.
+**Superposition as a count** [[1](https://transformer-circuits.pub/2022/toy_model/)]: $n$ features in $m < n$ dimensions, each with fractional dimensionality.
 
-**Superposition as a learning principle** [5]: unrelated things share a neuron because they rarely interfere.
+**Superposition as a learning principle** [[5](https://already-clean.goodfire.com/)]: unrelated things share a neuron because they rarely interfere.
 
-The essay [5] grants the first and disputes the second. A toy model with independent features cannot tell them apart (lesson 01, hypothesis H3).
+The essay [[5](https://already-clean.goodfire.com/)] grants the first and disputes the second. A toy model with independent features cannot tell them apart (lesson 01, hypothesis H3).
 
 </details>
 
 <details>
 <summary><b>② What "useful" is measured against</b></summary>
 
-Kantamneni et al. [3] and DeepMind [4] measure prediction against a supervised baseline (a dense linear probe). The essay [5] measures understanding against the neuron basis. An SAE can lose one test and win the other.
+Kantamneni et al. [[3](https://arxiv.org/abs/2502.16681)] and DeepMind [[4](https://deepmindsafetyresearch.medium.com/negative-results-for-sparse-autoencoders-on-downstream-tasks-and-deprioritising-sae-research-6cadcfc125b9)] measure prediction against a supervised baseline (a dense linear probe). The essay [[5](https://already-clean.goodfire.com/)] measures understanding against the neuron basis. An SAE can lose one test and win the other.
 
 </details>
 
 <details>
 <summary><b>③ The two pieces do not simply oppose each other</b></summary>
 
-Both doubt that SAEs are the route to understanding. DeepMind [4]: SAEs lose to baselines, so deprioritise them. Goodfire [5]: networks need no untangling, so read the neurons. They differ on why and on what to do next.
+Both doubt that SAEs are the route to understanding. DeepMind [[4](https://deepmindsafetyresearch.medium.com/negative-results-for-sparse-autoencoders-on-downstream-tasks-and-deprioritising-sae-research-6cadcfc125b9)]: SAEs lose to baselines, so deprioritise them. Goodfire [[5](https://already-clean.goodfire.com/)]: networks need no untangling, so read the neurons. They differ on why and on what to do next.
 
 </details>
 
@@ -89,7 +89,7 @@ Each model reproduces a named paper's number at the reference setup and reports 
 
 **Paired gap between two methods** (`findings.py`)
 
-$\displaystyle \bar d = \frac{1}{n}\sum_{u=1}^{n} (\ell^{A}_{u} - \ell^{B}_{u}), \qquad \bar d \pm t_{0.975,\thinspace n-1}\thinspace \frac{s_d}{\sqrt n}$
+$\displaystyle \bar d = \frac{1}{n}\sum_{u=1}^{n} (\ell^{A}_ {u} - \ell^{B}_ {u}), \qquad \bar d \pm t_{0.975,\thinspace n-1}\thinspace \frac{s_d}{\sqrt n}$
 
 where $\ell_u$ = a method's loss on unit $u$ (a true feature, a probing task); $s_d$ = the sd of the differences; $n$ = the number of units. A gap is called real only if its Holm-adjusted p-value is below 0.05.
 
@@ -108,12 +108,12 @@ A hypothesis names the claims it tests and the experiment that would move them (
 
 | Lesson | Model | Paper, where | Published | This repo | Status |
 | --- | --- | --- | --- | --- | --- |
-| 01 | linear toy model | [1], Basic Results | 5 features | ⟪linear.n_represented⟫ | ⟪linear.status⟫ |
-| 01 | ReLU toy model, dense | [1], Basic Results | 5 features | ⟪dense.n_represented⟫ | ⟪dense.status⟫ |
-| 04 | transformer, test accuracy | [2], Section 3 | near 100% | ⟪grok.test_accuracy⟫ | ⟪grok.status⟫ |
-| 04 | transformer, clean neurons | [2], Section 4.2 | 84.6% | ⟪grok.clean_neuron_share⟫ | ⟪grok.status⟫ |
+| 01 | linear toy model | [[1](https://transformer-circuits.pub/2022/toy_model/)], Basic Results | 5 features | <!--r:linear.n_represented-->5.0<!--/r--> | <!--r:linear.status-->PASS<!--/r--> |
+| 01 | ReLU toy model, dense | [[1](https://transformer-circuits.pub/2022/toy_model/)], Basic Results | 5 features | <!--r:dense.n_represented-->5.0<!--/r--> | <!--r:dense.status-->PASS<!--/r--> |
+| 04 | transformer, test accuracy | [[2](https://arxiv.org/abs/2301.05217)], Section 3 | near 100% | ⟪grok.test_accuracy⟫ | ⟪grok.status⟫ |
+| 04 | transformer, clean neurons | [[2](https://arxiv.org/abs/2301.05217)], Section 4.2 | 84.6% | ⟪grok.clean_neuron_share⟫ | ⟪grok.status⟫ |
 
-⟪count.PASS⟫ benchmarked metrics pass, ⟪count.FAIL⟫ fail. Reference run: version ⟪env.version⟫, commit ⟪env.commit⟫, ⟪env.frozen⟫, device ⟪env.device⟫; data generated by the pipelines from their seeds.
+<!--r:count.PASS-->2<!--/r--> benchmarked metrics pass, <!--r:count.FAIL-->0<!--/r--> fail. Reference run: version <!--r:env.version-->0.1.0<!--/r-->, commit <!--r:env.commit-->cb961f4<!--/r-->, <!--r:env.frozen-->2026-11-12<!--/r-->, device <!--r:env.device-->mps (transformer), cpu (toy models, SAEs)<!--/r-->; data generated by the pipelines from their seeds.
 
 ---
 
