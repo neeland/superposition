@@ -1,0 +1,22 @@
+# Toy models of superposition: Elhage et al. (2022), "Demonstrating Superposition", basic
+# results: n = 20 features, m = 5 hidden dimensions, importance I_i = 0.7^i.
+toy:
+  data:
+    n_features: 20
+    n_hidden: 5
+    importance_decay: 0.7
+
+  training:               # not stated in the article's text: ours, chosen so the loss is flat
+    steps: 10000
+    batch_size: 1024
+    lr: 0.001
+    n_runs: 5             # seeds seed, seed + 1, ...
+
+  analysis:
+    represented_norm: 0.5   # a feature counts as represented when ||W_i|| exceeds this
+
+  models:                 # p_active = 1 - S, the probability that a feature is non-zero
+    linear:      {seed: 0, relu: false, p_active: 1.0}   # the paper's linear model
+    dense:       {seed: 0, relu: true,  p_active: 1.0}   # the paper's 1 - S = 1.0
+    sparse:      {seed: 0, relu: true,  p_active: 0.1}   # our pick inside the paper's range
+    very_sparse: {seed: 0, relu: true,  p_active: 0.01}  # our pick inside the paper's range

@@ -1,0 +1,21 @@
+# `kedro run --env smoke`: a few hundred steps and two seeds (two exercise the mean ± sd
+# path). Used by CI and for a first end-to-end check. Benchmarks are skipped.
+reference_setup: false
+
+toy:
+  training: {steps: 300, n_runs: 2}
+
+sae:
+  data: {n_samples: 5000}
+  training: {steps: 300, n_runs: 2}
+
+probing:
+  data: {n_samples: 2000}
+
+transformer:
+  data: {p: 23}
+  training: {epochs: 300, log_every: 50, n_runs: 2}
+  analysis:
+    dictionary:
+      model: {n_latents: 32, k: 4}
+      training: {steps: 100}

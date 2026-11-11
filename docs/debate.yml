@@ -1,0 +1,275 @@
+# The debate, as data. `scripts/build_docs.py` renders this into docs/index.html (the report);
+# lesson 00 is its slide version. Rules (AGENTS.md §1): every claim names its source and where
+# in it; `quote` is copied from the source text, never paraphrased from memory; `status` is
+#   established     a published measurement (within the source's own setup)
+#   interpretation  what an author concludes from measurements
+#   open            not yet measured, or measured only informally
+# Add an entry with /form-hypothesis.
+
+question: >
+  Is superposition the reason neurons are hard to read, are sparse autoencoders (SAEs) the way
+  through it, and what do the negative downstream results (DeepMind, 2025) and the claim that
+  networks are "already clean" (Goodfire, 2026) change?
+
+sources:
+  toy:
+    cite: "Elhage et al. (2022), Toy Models of Superposition, Transformer Circuits Thread"
+    url: https://transformer-circuits.pub/2022/toy_model/
+    date: "2022-09-14"
+    kind: Foundation
+    code: "Colab notebook linked from the article"
+  mono:
+    cite: "Bricken et al. (2023), Towards Monosemanticity: Decomposing Language Models With Dictionary Learning, Transformer Circuits Thread"
+    url: https://transformer-circuits.pub/2023/monosemantic-features
+    date: "2023-10-04"
+    kind: Method
+  nanda:
+    cite: "Nanda, Chan, Lieberum, Smith & Steinhardt (2023), Progress measures for grokking via mechanistic interpretability, ICLR"
+    url: https://arxiv.org/abs/2301.05217
+    date: "2023-01-12"
+    kind: Foundation
+    code: "https://neelnanda.io/grokking-paper"
+  gurnee:
+    cite: "Gurnee, Nanda, Pauly, Harvey, Troitskii & Bertsimas (2023), Finding Neurons in a Haystack: Case Studies with Sparse Probing"
+    url: https://arxiv.org/abs/2305.01610
+    date: "2023-05-02"
+    kind: Evaluation
+  gao:
+    cite: "Gao et al. (2024), Scaling and evaluating sparse autoencoders"
+    url: https://arxiv.org/abs/2406.04093
+    date: "2024-06-06"
+    kind: Method
+  kant:
+    cite: "Kantamneni, Engels, Rajamanoharan, Tegmark & Nanda (2025), Are Sparse Autoencoders Useful? A Case Study in Sparse Probing, ICML (PMLR 267)"
+    url: https://arxiv.org/abs/2502.16681
+    date: "2025-02-23"
+    kind: Evaluation
+    code: "https://github.com/JoshEngels/SAE-Probes · https://github.com/sae-probes/sae-probes"
+  saebench:
+    cite: "Karvonen et al. (2025), SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability, ICML (PMLR 267)"
+    url: https://arxiv.org/abs/2503.09532
+    date: "2025-03-12"
+    kind: Evaluation
+    code: "https://github.com/adamkarvonen/SAEBench"
+  gdm:
+    cite: "Smith, Rajamanoharan, Conmy, McDougall, Kramar, Lieberum, Shah & Nanda (2025), Negative Results for SAEs On Downstream Tasks and Deprioritising SAE Research (GDM Mech Interp Team Progress Update #2)"
+    url: https://deepmindsafetyresearch.medium.com/negative-results-for-sparse-autoencoders-on-downstream-tasks-and-deprioritising-sae-research-6cadcfc125b9
+    date: "2025-03-26"
+    kind: Challenge
+    code: "none released"
+  clean:
+    cite: "Cammarata (2026), Neural Networks Are Already Clean, Goodfire (informal research essay, 'a working hypothesis')"
+    url: https://already-clean.goodfire.com/
+    date: "2026-10-15"
+    kind: Challenge
+    code: "none released; the essay says a companion paper will follow"
+  takes:
+    cite: "Takes on 'Already Clean', LessWrong (2026), by an author of a neuron-basis interpretability paper"
+    url: https://www.lesswrong.com/posts/p6kaX6LqfTHFqC6r6/takes-on-already-clean
+    date: "2026-10-20"
+    kind: Commentary
+  evidence:
+    cite: "Are Neural Networks Already Clean?, Evidence Press (2026), secondary audit of Goodfire's public data; no model was run"
+    url: https://evidencepress.org/articles/neural-networks-already-clean/
+    date: "2026-10-20"
+    kind: Commentary
+
+definitions:
+  - term: Superposition
+    readings:
+      - who: toy
+        text: "More features than dimensions: a network represents n features in m < n dimensions by giving them non-orthogonal directions."
+        quote: "Superposition is what happens when features have fractional dimensionality."
+      - who: clean
+        text: "A learning principle: unrelated things share a neuron because they rarely interfere."
+        quote: "So we keep the word and say exactly what we mean: neurons learning unrelated things together because they rarely interfere."
+    why_it_matters: >
+      The two readings can both hold. The essay grants the first ("Composition also represents
+      far more things than it has neurons") and disputes the second. A toy model whose features
+      are independent by construction cannot tell them apart: nothing is "related" (our reading).
+  - term: Useful
+    readings:
+      - who: kant
+        text: "Adding SAE probes to a practitioner's set of probing methods raises test AUC when the method is chosen on validation data ('Quiver of Arrows')."
+        quote: "we ask whether adding SAE probes (a new 'arrow') to the set of existing probing methods available to a practitioner (the 'quiver') increases performance"
+      - who: gdm
+        text: "SAE-based probes beat a dense linear probe out of distribution on one safety-relevant task."
+        quote: "we explored whether they were useful on the downstream task of OOD generalisation when detecting harmful intent in user prompts"
+      - who: clean
+        text: "A decomposition finds building blocks the network's own neurons lack."
+        quote: "If combinations of neurons were hiding things, a dictionary (eg an SAE) should find building blocks the neurons lack."
+    why_it_matters: >
+      DeepMind and Kantamneni et al. test prediction against a supervised baseline; the essay tests
+      understanding against the neuron basis. An SAE can lose the first test and still win the
+      second, or the reverse.
+
+claims:
+  - id: C1
+    claim: "Small ReLU networks trained on sparse features store more features than they have dimensions; with dense features they keep only the top m."
+    who: toy
+    status: established
+    quote: "The ReLU output model behaves the same on dense features (1-S=1.0), but as sparsity increases, we see superposition emerge."
+    where: "Demonstrating Superposition, Basic Results (n = 20, m = 5)"
+    ours: {pipeline: toy, lesson: "01 Toy Models of Superposition"}
+  - id: C2
+    claim: "In a transformer with a known algorithm (modular addition), most MLP neurons are single-frequency units: readable in the neuron basis."
+    who: nanda
+    status: established
+    quote: "out of 512 total neurons, 433 (84.6%) have over 85% of their variance explained with a single frequency."
+    where: "Section 4.2, Figure 5 (one run)"
+    ours: {pipeline: transformer, lesson: "04 Transformer Mechanics"}
+  - id: C3
+    claim: "Across 113 probing datasets, giving a practitioner SAE probes on top of standard baselines does not improve results."
+    who: kant
+    status: established
+    quote: "SAEs are chosen as the 'arrow' for 14/113 tasks, however, we see a slight decrease in performance when they are added to the quiver"
+    where: "Section 3.1, Figure 4 (Gemma-2-9B, layer 20, Gemma Scope SAEs)"
+    ours: {pipeline: probing, lesson: "03 Sparse Probing", note: "toy-scale analogue; LM-scale is stage 2"}
+  - id: C4
+    claim: "On detecting harmful intent out of distribution, a dense linear probe is near perfect and SAE probes do not match it; k-sparse SAE probes fit in distribution but transfer worse."
+    who: gdm
+    status: established
+    quote: "despite k-sparse probing performing near perfectly in distribution, it shows worse transfer OOD, while dense probes generalise well, the opposite of what we predicted should happen with high quality SAEs"
+    where: "Using SAEs for OOD Probing, Results (Gemma 2 9B IT, layer 20). Caveats: an informal progress update; the OOD set includes an internal dataset; SAE results are plots"
+    ours: {pipeline: probing, lesson: "03 Sparse Probing", note: "toy-scale analogue; LM-scale is stage 3"}
+  - id: C5
+    claim: "Fundamental SAE research should be deprioritised; SAEs remain a tool but are unlikely to be a game-changer."
+    who: gdm
+    status: interpretation
+    quote: "We do not think that SAEs are useless or that no one should work on them, but we also do not think that SAEs will be a game-changer for interpretability, and speculate that the field is over-invested in them."
+    where: "TL;DR"
+  - id: C6
+    claim: "SAEs still help where no supervised baseline exists: finding spurious correlations and dataset problems."
+    who: gdm
+    status: established
+    quote: "We found SAEs fairly helpful for debugging low quality datasets (noticing spurious correlations)"
+    where: "TL;DR; Kantamneni et al. Section 4.3 report the same, and that simple non-SAE baselines reach similar results"
+  - id: C7
+    claim: "Under pressure a layer's neurons get coarser, not mixed: InceptionV1 retrained with layer 3b cut from 480 to 10 neurons keeps interpretable neurons, and an SAE on the squeezed layer does not recover the original curve detectors."
+    who: clean
+    status: established
+    quote: "The neurons stay interpretable and generalized, but coarser: one 'curves & loops' neuron instead of ten curve detectors"
+    where: "What Neurons Do Under Pressure (58.35% top-1; TopK SAE, 640 features, 82% of variance; shape match 0.38-0.79). Reported by the author; code not released, not independently replicated"
+    ours: {note: "stage 4; a small analogue is hypothesis H2"}
+  - id: C8
+    claim: "Polysemanticity in the field's early model organism was not superposition but ordinary, mostly fixable problems; networks can be studied in their own neuron basis."
+    who: clean
+    status: interpretation
+    quote: "The cause of polysemanticity in early model organisms wasn't superposition, but several ordinary, mostly fixable issues."
+    where: "The Short Version"
+  - id: C9
+    claim: "In a modern language model roughly 90% of neuron poles have one main job."
+    who: clean
+    status: open
+    quote: "In preliminary audits of Qwen3-32B, we estimate that roughly 90% of neuron poles have one main job, often with small related offshoots"
+    where: "The Short Version. Preliminary; the essay's own footnote says the share depends on thresholds; the companion paper is not out"
+  - id: C10
+    claim: "Whether neurons grow by recursive generalisation or by capacity-driven packing has not been tested by an experiment that separates the two."
+    who: evidence
+    status: open
+    quote: "Neither the essay nor its critics have yet presented such an experiment."
+    where: "Secondary commentary; it proposes controlled data changes versus width changes during training"
+
+# What the two sides actually disagree about (our reading of the sources above).
+disagreements:
+  - about: "Do the two 'opposing' pieces oppose each other?"
+    text: >
+      Less than the framing suggests. Both doubt that SAEs are the route to understanding. DeepMind
+      doubts it because SAEs lose to simple baselines downstream and concludes the outlook is harder
+      than hoped; the Goodfire essay doubts it because it disputes the premise that networks must
+      be untangled first, and concludes the outlook is better. They disagree about why, and about
+      what to do next (probes and pragmatic tools versus reading neurons directly).
+  - about: Definitions
+    text: "Superposition as a count (more features than dimensions) versus as a learning principle (unrelated things packed together). See Definitions."
+  - about: Methods
+    text: "Supervised prediction against a strong baseline (DeepMind, Kantamneni et al.) versus qualitative and causal reading of units (the essay). Neither side has run the other's test on its own units."
+  - about: Benchmarks
+    text: "Language models with public SAEs (Gemma 2 with Gemma Scope) versus a vision model retrained from scratch (InceptionV1) and preliminary language-model audits. No shared benchmark covers neurons, SAE latents and dense probes together."
+  - about: Evidence standard
+    text: "A peer-reviewed benchmark with public code (Kantamneni et al., SAEBench); an informal team update with partly internal data (DeepMind); an informal essay whose code and companion paper are not yet public (Goodfire)."
+
+hypotheses:
+  - id: H1
+    question: "On a model whose features are known, does a k-sparse probe on SAE latents transfer under covariate shift better than a dense probe or a k-sparse probe on neurons?"
+    tests: [C3, C4]
+    experiment: "pipeline `probing`: dense_probe vs neuron_k1 vs sae_k1 vs sae_k5; gaps paired over tasks"
+    stage: 0
+  - id: H2
+    question: "When a layer is narrowed, do its units stay single-feature but coarser (the essay's prediction) or become mixtures (the capacity prediction)?"
+    tests: [C7, C10]
+    experiment: "pipeline `transformer`: add namespaces with d_mlp = 256, 64, 16 and compare `clean_neuron_share` and `n_frequencies`; then the InceptionV1 squeeze (stage 4)"
+    stage: 0
+  - id: H3
+    question: "In a toy model whose features are related (correlated or hierarchical), does the network superpose unrelated features or merge related ones?"
+    tests: [C1, C8]
+    experiment: "pipeline `toy`: add a namespace with correlated feature groups (Elhage et al. study correlated features in 'The Geometry of Superposition'); read `interference` within and across groups"
+    stage: 0
+  - id: H4
+    question: "Do k-sparse probes on neurons, with the essay's reading rules (both poles, thresholded activations), close the gap to dense probes that SAE probes leave open?"
+    tests: [C3, C4, C8]
+    experiment: "add a neuron-basis arm to the Kantamneni et al. harness (113 datasets, Gemma-2-9B layer 20): one benchmark for neurons, SAE latents and dense probes"
+    stage: 2
+  - id: H5
+    question: "Does the published negative result hold on public data only?"
+    tests: [C4]
+    experiment: "rebuild DeepMind's task from HarmBench, Alpaca, AdvBench and over-refusal bench with the published jailbreak splits; dense vs 1-sparse vs k-sparse Gemma Scope probes"
+    stage: 3
+  - id: H6
+    question: "Is an SAE's advantage on a model with known features real once neurons are scored the same way?"
+    tests: [C2, C8]
+    experiment: "pipeline `transformer`: `clean_neuron_share` vs `clean_latent_share` across seeds and dictionary sizes"
+    stage: 0
+
+# Staged plan. Compute and memory are given only where a source states them.
+stages:
+  - id: 0
+    name: "Local, Apple GPU (this repo's reference run)"
+    runs: "toy, sae, probing, transformer pipelines; H1, H2, H3, H6"
+    models_data: "generated by the pipelines; no downloads"
+    compute: "measured per step in data/08_reporting/audit.csv of each run"
+    status: "implemented"
+  - id: 1
+    name: "AWS, one GPU: SAE architectures on Gemma-2-2B"
+    runs: "Kantamneni et al. Section 6: k = 16 probes on width-16k Gemma-2-2B layer-12 SAEs of eight architectures; SAEBench sparse probing on the same SAEs"
+    models_data: "google/gemma-2-2b (gated; 2,614,341,888 parameters, float32, per the Hub); adamkarvonen/saebench_gemma-2-2b_* SAEs; the 113 probing datasets in the SAE-Probes repository"
+    compute: "SAEBench, Appendix: 'approximately 65 minutes' per SAE for all its evaluations, 'with an initial setup time of 107 minutes', on an NVIDIA RTX 3090 with 16k-width SAEs on Gemma-2-2B. Probing compute: not stated in the paper text we read"
+    code: "https://github.com/sae-probes/sae-probes · https://github.com/adamkarvonen/SAEBench"
+    metric: "test AUC per dataset; max over L0 per architecture (Figure 12)"
+    controls: "same activations and splits for every probe; hyperparameters chosen on validation only"
+    status: "planned"
+  - id: 2
+    name: "AWS: the 113-dataset result on Gemma-2-9B, plus a neuron arm (H4)"
+    runs: "Kantamneni et al. Section 3.1 (reconcile to 14 of 113 tasks), then data scarcity, class imbalance, label noise, covariate shift; add k-sparse neuron probes"
+    models_data: "google/gemma-2-9b (gated; the IT variant has 9,241,705,984 parameters in bfloat16, per the Hub, i.e. about 18.5 GB of weights at 2 bytes each: our arithmetic); google/gemma-scope-9b-pt-res at widths 16k, 131k, 1M"
+    compute: "not stated in the paper text we read; size the instance from the weight footprint above plus activations, and check quota and price with the aws-billing-and-cost-management skill before launching"
+    code: "https://github.com/JoshEngels/SAE-Probes"
+    metric: "Quiver-of-Arrows test AUC with and without SAE probes; tasks where the SAE is chosen"
+    controls: "the paper's five baselines; method selection on validation AUC only; identical activations for every arm"
+    status: "planned"
+  - id: 3
+    name: "AWS: DeepMind's OOD harmful-intent probing on public data (H5)"
+    runs: "dense probe vs 1-sparse and k-sparse (k = 2..50) Gemma Scope probes, max-pooled and at the end-of-turn token; probe on SAE reconstruction"
+    models_data: "google/gemma-2-9b-it, layer 20; google/gemma-scope-9b-it-res; HarmBench, Alpaca (cleaned), AdvBench, over-refusal bench; the post's six jailbreak templates and four innocuous transformations"
+    compute: "not stated in the post"
+    code: "none released: reimplementation"
+    metric: "AUROC on train, validation and OOD (published: 1.0, 1.0, 0.999 for the dense probe)"
+    controls: "the post's train/OOD split of jailbreak types; formatting normalised between datasets"
+    limits: "COMPARABLE only: the post's OOD set includes an internal chat dataset and its chat-finetuned SAEs are not public"
+    status: "planned"
+  - id: 4
+    name: "AWS: the squeeze experiment (H2 at scale)"
+    runs: "InceptionV1 retrained with mixed3b at 480 and 10 channels; TopK SAE on the squeezed layer; curve-detector tuning match"
+    models_data: "ImageNet (licence required); InceptionV1 from scratch"
+    compute: "the essay states the SAE's data (25.6 million positions from 200,000 images) but no training compute"
+    code: "none released; wait for the companion paper or reimplement from the essay's description"
+    metric: "top-1 / top-5 (published 58.35% / 81.14%), SAE explained variance (82%), shape and photo match per detector"
+    controls: "the unsqueezed layer with the same SAE recipe (the essay reports shape correlations of 0.96-1.00 there)"
+    limits: "NOT REPRODUCIBLE YET like-for-like: the training recipe is described informally"
+    status: "blocked on the companion paper"
+
+systems:   # where the work runs: the report links straight to them
+  - {name: "MLflow (local)", url: "http://127.0.0.1:5000", note: "scripts/mlflow_ui.sh"}
+  - {name: "Hugging Face models, datasets, Space", url: "https://huggingface.co/neelan", note: "scripts/push_to_hub.py"}
+  - {name: "AWS SageMaker", url: "https://console.aws.amazon.com/sagemaker/home", note: "stages 1-4"}
+  - {name: "AWS Billing and Cost Management", url: "https://console.aws.amazon.com/costmanagement/home", note: "check before launching"}
+  - {name: "Weights & Biases", url: "https://wandb.ai/home", note: "optional: set WANDB_PROJECT"}

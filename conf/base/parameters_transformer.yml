@@ -1,0 +1,22 @@
+# One-layer transformer on modular addition: Nanda et al. (2023), Section 3, mainline model.
+transformer:
+  data:
+    p: 113                # addition mod P
+    train_fraction: 0.3   # of the 113^2 pairs; the rest is the test set
+
+  training:
+    epochs: 40000         # full-batch
+    lr: 0.001
+    log_every: 100        # epochs between points of the grokking curve
+    n_runs: 3             # the paper shows 5 seeds (Figure 2) and analyses one
+
+  analysis:
+    fve_threshold: 0.85   # a unit is single-frequency above this (the paper's 85%)
+    dictionary:           # TopK SAE on the 512 MLP neurons' activations (all 113^2 inputs)
+      model: {n_latents: 256, k: 8}
+      training: {steps: 5000, batch_size: 1024, lr: 0.001}
+
+  models:
+    arch: &arch {d: 128, heads: 4, d_mlp: 512}
+    grok:     {seed: 0, weight_decay: 1.0, arch: *arch}   # the paper's setup
+    no_decay: {seed: 0, weight_decay: 0.0, arch: *arch}   # Section 5.3: no regularisation

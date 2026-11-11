@@ -1,0 +1,14 @@
+# Probes for "is feature j active?" on the `sparse` toy model's activations.
+probing:
+  data:
+    p_active: 0.1         # train and in-distribution test
+    p_active_ood: 0.3     # covariate shift: denser features, more interference
+    n_samples: 20000      # per split
+    n_tasks: 20           # one task per true feature (never-active features are skipped)
+    seed: 100
+
+  models:                 # k: latents the probe may use (null = all of them); the dictionary
+    dense_probe: {k: null}  # each probe reads is set in pipelines/probing: MODELS
+    neuron_k1: {k: 1}     # Gurnee et al. (2023): k-sparse probe on neurons
+    sae_k1:    {k: 1}     # single-latent SAE probe
+    sae_k5:    {k: 5}

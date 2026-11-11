@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "superposition"
+dynamic = ["version"]   # single source: src/superposition/__init__.py (__version__)
+description = "Superposition and sparse autoencoders, checked against the literature: lessons, Kedro pipelines and benchmarks"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "kedro~=1.7",
+    "kedro-datasets[pandas-parquetdataset,pandas-csvdataset,matplotlib-matplotlibdataset,pickle-pickledataset,json-jsondataset]>=10",
+    "kedro-mlflow~=2.0",
+    "mlflow>=3",
+    "numpy",
+    "pandas>=2.2",
+    "pyarrow",
+    "scipy",
+    "scikit-learn>=1.5",
+    "torch>=2.4",
+    "matplotlib>=3.8",
+    "plotly>=5.20",
+    "ipykernel",
+]
+
+[project.optional-dependencies]
+wandb = ["wandb>=0.21"]  # optional W&B logging: set WANDB_PROJECT
+hf = ["huggingface_hub>=0.30", "safetensors>=0.4"]  # scripts/push_to_hub.py
+lm = ["transformers>=4.45", "sae-lens>=5", "sae-probes"]  # Stage 2+ (GPU): Gemma, Gemma Scope
+dev = ["pytest", "ruff", "nbformat", "nbclient", "jupyterlab", "kedro-viz", "kedro-skills==0.2.0", "pyyaml"]
+
+[project.scripts]
+superposition = "superposition.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "superposition.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.kedro]
+package_name = "superposition"
+project_name = "superposition"
+kedro_init_version = "1.7.0"
+source_dir = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = [".claude", ".agents"]   # vendored agent skills are not our code
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["B905"]  # zip() pairs equal-length model lists by construction
+
+[tool.ruff.lint.per-file-ignores]
+"src/superposition/settings.py" = ["E402"]  # hook import after loader config
+"scripts/*.py" = ["E501"]  # notebook and report text strings
+
+[tool.kedro_telemetry]
+project_id = "ae095acdc2c3485fa8f2fb362fc30cf6"

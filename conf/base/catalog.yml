@@ -1,0 +1,78 @@
+# Data catalog. Every dataset is a factory: "{ns}.{domain}_<what>" covers every model
+# namespace of every pipeline (domain = toy | sae | probe | tx), so adding a model or a
+# pipeline needs no catalog changes. Figures are also logged to MLflow by MlflowFigureHook.
+
+# --- Per model ----------------------------------------------------------------------------------
+"{ns}.{domain}_model":          # weights of every seed + settings (published by push_to_hub.py)
+  type: kedro_mlflow.io.artifacts.MlflowArtifactDataset
+  artifact_path: models
+  dataset:
+    type: pickle.PickleDataset
+    filepath: data/06_models/{domain}/{ns}.pkl
+
+"{ns}.{domain}_history":        # training curves per seed
+  type: json.JSONDataset
+  filepath: data/07_model_output/{domain}/{ns}_history.json
+
+"{ns}.{domain}_scores":         # sae: per-seed ground-truth recovery
+  type: json.JSONDataset
+  filepath: data/07_model_output/{domain}/{ns}_scores.json
+
+"{ns}.{domain}_rows":           # probing: one row per task
+  type: pandas.ParquetDataset
+  filepath: data/07_model_output/{domain}/{ns}.parquet
+
+"{ns}.{domain}_mechanics":      # transformer: Fourier read-outs per seed
+  type: pickle.PickleDataset
+  filepath: data/07_model_output/{domain}/{ns}_mechanics.pkl
+
+"{ns}.{domain}_metrics":
+  type: json.JSONDataset
+  filepath: data/08_reporting/{domain}/{ns}/metrics.json
+
+"{ns}.{domain}_metrics_mlflow":
+  type: kedro_mlflow.io.metrics.MlflowMetricsHistoryDataset
+  prefix: "{ns}"
+
+"{ns}.{domain}_figures":
+  type: matplotlib.MatplotlibDataset
+  filepath: data/08_reporting/{domain}/{ns}/figures
+
+"{ns}.{domain}_reconciliation":
+  type: kedro_mlflow.io.artifacts.MlflowArtifactDataset
+  artifact_path: benchmarks
+  dataset:
+    type: pandas.CSVDataset
+    filepath: data/08_reporting/{domain}/{ns}/reconciliation.csv
+
+# --- Per pipeline -------------------------------------------------------------------------------
+"{domain}_leaderboard":
+  type: kedro_mlflow.io.artifacts.MlflowArtifactDataset
+  dataset:
+    type: pandas.CSVDataset
+    filepath: data/08_reporting/{domain}/leaderboard.csv
+
+"{domain}_findings":
+  type: kedro_mlflow.io.artifacts.MlflowArtifactDataset
+  dataset:
+    type: pandas.CSVDataset
+    filepath: data/08_reporting/{domain}/findings.csv
+
+"{domain}_comparison_figures":
+  type: matplotlib.MatplotlibDataset
+  filepath: data/08_reporting/{domain}/comparison
+
+# --- Shared intermediate data (published as a Hugging Face dataset) -----------------------------
+sae_acts:                       # x, h = W x and the true directions W of the source toy model
+  type: pickle.PickleDataset
+  filepath: data/05_model_input/sae_acts.pkl
+
+probe_sets:                     # train / test / shifted splits for the probes
+  type: pickle.PickleDataset
+  filepath: data/05_model_input/probe_sets.pkl
+
+# --- Reference run ------------------------------------------------------------------------------
+# The frozen reference run (scripts/freeze_reference.py), committed in reference/.
+"reference_{table}":
+  type: pandas.CSVDataset
+  filepath: reference/{table}.csv
