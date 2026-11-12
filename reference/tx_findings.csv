@@ -1,0 +1,3 @@
+model,test_accuracy,clean_neuron_share,clean_neuron_share_sd,clean_latent_share,clean_latent_share_sd,n_runs,cleaner_unit
+grok,1.0,0.7298177083333334,0.22266767149068437,0.21604002638485398,0.051548439728742894,3,neurons
+no_decay,0.2665846248467763,0.0,0.0,0.0,0.0,3,neurons

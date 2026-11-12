@@ -1,6 +1,6 @@
 {
   "frozen": "2026-11-12",
-  "commit": "cb961f4",
+  "commit": "68c15fc",
   "device": "mps (transformer), cpu (toy models, SAEs)",
   "version": "0.1.0",
   "platform": "macOS-26.5.2-arm64-arm-64bit",
@@ -8,7 +8,8 @@
   "pipelines": [
     "probe",
     "sae",
-    "toy"
+    "toy",
+    "tx"
   ],
   "packages": {
     "superposition": "0.1.0",

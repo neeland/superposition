@@ -55,7 +55,7 @@ Every block adds to the same vector $x$: the embedding writes, attention moves i
 <details>
 <summary><b>② The setup</b></summary>
 
-$P = 113$, $d = 128$, 4 heads of dimension 32, 512 MLP neurons; 30% of the $113^2$ pairs for training; full-batch AdamW, learning rate 0.001, weight decay 1, 40,000 epochs; ⟪grok.n_runs⟫ seeds [[1](https://arxiv.org/abs/2301.05217)]. Ours: float32 on Apple MPS, PyTorch's default Adam betas.
+$P = 113$, $d = 128$, 4 heads of dimension 32, 512 MLP neurons; 30% of the $113^2$ pairs for training; full-batch AdamW, learning rate 0.001, weight decay 1, 40,000 epochs; <!--r:grok.n_runs-->3<!--/r--> seeds [[1](https://arxiv.org/abs/2301.05217)]. Ours: float32 on Apple MPS, PyTorch's default Adam betas.
 
 </details>
 
@@ -116,9 +116,9 @@ Config: `conf/base/parameters_transformer.yml` → `transformer.models.<name>`
 
 | Model | Metric | Paper, where | Published | This repo (mean, sd over seeds) | Status |
 | --- | --- | --- | --- | --- | --- |
-| grok | test accuracy | Section 3, Figure 2 | near 100% | ⟪grok.test_accuracy⟫ (⟪grok.test_accuracy_sd⟫) | ⟪grok.status⟫ |
-| grok | clean neurons | Section 4.2, Figure 5 | 84.6% (one run) | ⟪grok.clean_neuron_share⟫ (⟪grok.clean_neuron_share_sd⟫) | ⟪grok.status⟫ |
-| no_decay | test accuracy | Section 5.3 | no grokking | ⟪no_decay.test_accuracy⟫ | ⟪no_decay.status⟫ |
+| grok | test accuracy | Section 3, Figure 2 | near 100% | <!--r:grok.test_accuracy-->100.0%<!--/r--> (<!--r:grok.test_accuracy_sd-->0.0%<!--/r-->) | <!--r:grok.status-->PASS<!--/r--> |
+| grok | clean neurons | Section 4.2, Figure 5 | 84.6% (one run) | <!--r:grok.clean_neuron_share-->73.0%<!--/r--> (<!--r:grok.clean_neuron_share_sd-->22.3%<!--/r-->) | <!--r:grok.status-->PASS<!--/r--> |
+| no_decay | test accuracy | Section 5.3 | no grokking | <!--r:no_decay.test_accuracy-->26.7%<!--/r--> | <!--r:no_decay.status-->not reconciled<!--/r--> |
 
 ![w:440](figures/04-grokking.png) ![w:440](figures/04-accuracy.png)
 
@@ -128,7 +128,9 @@ Config: `conf/base/parameters_transformer.yml` → `transformer.models.<name>`
 
 ![w:440](figures/04-spectrum.png) ![w:440](figures/04-units.png)
 
-Clean neurons ⟪grok.clean_neuron_share⟫ against clean SAE latents ⟪grok.clean_latent_share⟫ (SAE explained variance ⟪grok.sae_explained_variance⟫); frequencies in use ⟪grok.n_frequencies⟫; first epoch above 99% test accuracy ⟪grok.grok_epoch⟫.
+Clean neurons <!--r:grok.clean_neuron_share-->73.0%<!--/r--> against clean SAE latents <!--r:grok.clean_latent_share-->21.6%<!--/r--> (SAE explained variance <!--r:grok.sae_explained_variance-->0.982<!--/r-->); frequencies in use <!--r:grok.n_frequencies-->3.3<!--/r-->; first epoch above 99% test accuracy <!--r:grok.grok_epoch-->18,466<!--/r-->.
+
+**Read with care.** The three seeds have 51%, 95% and 73% clean neurons, so the 2-sd tolerance is wide and this PASS is weak. They grok at epochs 18,000, 21,800 and 15,600, later than the paper's "around 10,000". The SAE keeps only 52 to 63 of its 256 latents alive: the comparison is with an untuned dictionary.
 
 ---
 
@@ -136,7 +138,8 @@ Clean neurons ⟪grok.clean_neuron_share⟫ against clean SAE latents ⟪grok.cl
 
 - **H6:** neurons or SAE latents, which are cleaner here? Does it depend on the dictionary size and $k$?
 - **H2:** narrow the MLP (512 → 64 → 16). Do neurons stay single-frequency but cover more, or mix frequencies? [[2](https://already-clean.goodfire.com/)]
-- Do the memorising networks (`no_decay`) have clean neurons?
+- Why do the seeds differ so much in clean neurons, and why is grokking later here than in the paper (float32, Adam betas, initialisation)?
+- The memorising networks (`no_decay`) have no clean neurons at all: when during training do they appear in `grok`?
 
 ---
 

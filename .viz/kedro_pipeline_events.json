@@ -1,495 +1,180 @@
 [
   {
     "event": "before_pipeline_run",
-    "timestamp": "2026-11-11T23:36:27.630308+00:00"
+    "timestamp": "2026-11-11T23:27:34.982854+00:00"
   },
   {
     "event": "after_dataset_loaded",
-    "dataset": "sparse.toy_model",
-    "node_id": "f9184e19",
-    "status": "Available",
-    "size": 3037
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "params:probing.data",
-    "node_id": "73e2971c",
-    "status": "Available",
-    "size": 0
-  },
-  {
-    "event": "after_node_run",
-    "node": "sample_probe_sets",
-    "node_id": "5d94ae02",
-    "duration": 0.01346495799953118,
-    "status": "success"
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "probe_sets",
-    "node_id": "9ed8378b",
-    "status": "Available",
-    "size": 6000922
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "params:probing.models.dense_probe",
-    "node_id": "ba56a514",
+    "dataset": "params:transformer.models.no_decay",
+    "node_id": "1bce6491",
     "status": "Available",
     "size": 0
   },
   {
     "event": "after_dataset_loaded",
-    "dataset": "probe_sets",
-    "node_id": "9ed8378b",
-    "status": "Available",
-    "size": 6000922
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "neurons.sae_model",
-    "node_id": "70806188",
-    "status": "Available",
-    "size": 102
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "params:probing.data",
-    "node_id": "73e2971c",
-    "status": "Available",
-    "size": 0
-  },
-  {
-    "event": "after_node_run",
-    "node": "dense_probe.fit",
-    "node_id": "138928d9",
-    "duration": 0.3269651669997984,
-    "status": "success"
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "dense_probe.probe_rows",
-    "node_id": "aec50487",
-    "status": "Available",
-    "size": 3220
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "params:probing.models.neuron_k1",
-    "node_id": "2695e6d4",
+    "dataset": "params:transformer.data",
+    "node_id": "93d1bc95",
     "status": "Available",
     "size": 0
   },
   {
     "event": "after_dataset_loaded",
-    "dataset": "probe_sets",
-    "node_id": "9ed8378b",
-    "status": "Available",
-    "size": 6000922
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "neurons.sae_model",
-    "node_id": "70806188",
-    "status": "Available",
-    "size": 102
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "params:probing.data",
-    "node_id": "73e2971c",
+    "dataset": "params:transformer.training",
+    "node_id": "fab7c76c",
     "status": "Available",
     "size": 0
   },
   {
     "event": "after_node_run",
-    "node": "neuron_k1.fit",
-    "node_id": "8f8965f4",
-    "duration": 0.27529029099969193,
+    "node": "no_decay.fit",
+    "node_id": "0649c497",
+    "duration": 2856.6128181249987,
     "status": "success"
   },
   {
     "event": "after_dataset_saved",
-    "dataset": "neuron_k1.probe_rows",
-    "node_id": "81917f6d",
+    "dataset": "no_decay.tx_model",
+    "node_id": "0cb0f7e6",
     "status": "Available",
-    "size": 3220
+    "size": 2722012
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "no_decay.tx_history",
+    "node_id": "fdd86ce2",
+    "status": "Available",
+    "size": 104701
   },
   {
     "event": "after_dataset_loaded",
-    "dataset": "params:probing.models.sae_k1",
-    "node_id": "ed86ffb0",
+    "dataset": "no_decay.tx_model",
+    "node_id": "0cb0f7e6",
     "status": "Available",
-    "size": 0
+    "size": 2722012
   },
   {
     "event": "after_dataset_loaded",
-    "dataset": "probe_sets",
-    "node_id": "9ed8378b",
-    "status": "Available",
-    "size": 6000922
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "topk.sae_model",
-    "node_id": "6df8a596",
-    "status": "Available",
-    "size": 9944
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "params:probing.data",
-    "node_id": "73e2971c",
+    "dataset": "params:transformer.analysis",
+    "node_id": "7a0afe44",
     "status": "Available",
     "size": 0
   },
   {
     "event": "after_node_run",
-    "node": "sae_k1.fit",
-    "node_id": "c0257a5f",
-    "duration": 0.2670390420007607,
+    "node": "no_decay.mechanics",
+    "node_id": "d4e6a3fc",
+    "duration": 99.04415049999989,
     "status": "success"
   },
   {
     "event": "after_dataset_saved",
-    "dataset": "sae_k1.probe_rows",
-    "node_id": "dda12247",
+    "dataset": "no_decay.tx_mechanics",
+    "node_id": "d31f3b1a",
     "status": "Available",
-    "size": 3220
+    "size": 32591
   },
   {
     "event": "after_dataset_loaded",
-    "dataset": "params:probing.models.sae_k5",
-    "node_id": "42534c7e",
+    "dataset": "no_decay.tx_history",
+    "node_id": "fdd86ce2",
+    "status": "Available",
+    "size": 104701
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "no_decay.tx_mechanics",
+    "node_id": "d31f3b1a",
+    "status": "Available",
+    "size": 32591
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "no_decay.tx_model",
+    "node_id": "0cb0f7e6",
+    "status": "Available",
+    "size": 2722012
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.analysis",
+    "node_id": "7a0afe44",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "no_decay.evaluate",
+    "node_id": "1b5a48db",
+    "duration": 0.0010999589994753478,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "no_decay.tx_metrics",
+    "node_id": "719b49b1",
+    "status": "Available",
+    "size": 595
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "no_decay.tx_metrics_mlflow",
+    "node_id": "b6bc433f",
     "status": "Available",
     "size": 0
   },
   {
     "event": "after_dataset_loaded",
-    "dataset": "probe_sets",
-    "node_id": "9ed8378b",
+    "dataset": "no_decay.tx_history",
+    "node_id": "fdd86ce2",
     "status": "Available",
-    "size": 6000922
+    "size": 104701
   },
   {
     "event": "after_dataset_loaded",
-    "dataset": "topk.sae_model",
-    "node_id": "6df8a596",
+    "dataset": "no_decay.tx_mechanics",
+    "node_id": "d31f3b1a",
     "status": "Available",
-    "size": 9944
+    "size": 32591
   },
   {
     "event": "after_dataset_loaded",
-    "dataset": "params:probing.data",
-    "node_id": "73e2971c",
+    "dataset": "no_decay.tx_model",
+    "node_id": "0cb0f7e6",
+    "status": "Available",
+    "size": 2722012
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.analysis",
+    "node_id": "7a0afe44",
     "status": "Available",
     "size": 0
   },
   {
     "event": "after_node_run",
-    "node": "sae_k5.fit",
-    "node_id": "abe48328",
-    "duration": 0.3286327079995317,
+    "node": "no_decay.figures",
+    "node_id": "c0b8689c",
+    "duration": 0.059081540999613935,
     "status": "success"
   },
   {
     "event": "after_dataset_saved",
-    "dataset": "sae_k5.probe_rows",
-    "node_id": "75b7bfd2",
+    "dataset": "no_decay.tx_figures",
+    "node_id": "aa97bb1e",
     "status": "Available",
-    "size": 3220
+    "size": 192
   },
   {
     "event": "after_dataset_loaded",
-    "dataset": "dense_probe.probe_rows",
-    "node_id": "aec50487",
+    "dataset": "no_decay.tx_metrics",
+    "node_id": "719b49b1",
     "status": "Available",
-    "size": 3220
-  },
-  {
-    "event": "after_node_run",
-    "node": "dense_probe.evaluate",
-    "node_id": "df67d291",
-    "duration": 0.003350791999764624,
-    "status": "success"
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "dense_probe.probe_metrics",
-    "node_id": "0c3a2ca4",
-    "status": "Available",
-    "size": 185
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "dense_probe.probe_metrics_mlflow",
-    "node_id": "4d3e29db",
-    "status": "Available",
-    "size": 0
+    "size": 595
   },
   {
     "event": "after_dataset_loaded",
-    "dataset": "dense_probe.probe_rows",
-    "node_id": "aec50487",
-    "status": "Available",
-    "size": 3220
-  },
-  {
-    "event": "after_node_run",
-    "node": "dense_probe.figures",
-    "node_id": "2f2d0528",
-    "duration": 0.023565792000226793,
-    "status": "success"
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "dense_probe.probe_figures",
-    "node_id": "ab262dde",
-    "status": "Available",
-    "size": 96
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "neuron_k1.probe_rows",
-    "node_id": "81917f6d",
-    "status": "Available",
-    "size": 3220
-  },
-  {
-    "event": "after_node_run",
-    "node": "neuron_k1.evaluate",
-    "node_id": "a33d9500",
-    "duration": 0.0013755410000158008,
-    "status": "success"
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "neuron_k1.probe_metrics",
-    "node_id": "54570271",
-    "status": "Available",
-    "size": 184
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "neuron_k1.probe_metrics_mlflow",
-    "node_id": "1fbd9702",
-    "status": "Available",
-    "size": 0
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "neuron_k1.probe_rows",
-    "node_id": "81917f6d",
-    "status": "Available",
-    "size": 3220
-  },
-  {
-    "event": "after_node_run",
-    "node": "neuron_k1.figures",
-    "node_id": "cb415f6e",
-    "duration": 0.006490957999631064,
-    "status": "success"
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "neuron_k1.probe_figures",
-    "node_id": "fc71fce5",
-    "status": "Available",
-    "size": 96
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "sae_k1.probe_rows",
-    "node_id": "dda12247",
-    "status": "Available",
-    "size": 3220
-  },
-  {
-    "event": "after_node_run",
-    "node": "sae_k1.evaluate",
-    "node_id": "8a638072",
-    "duration": 0.0013573750002251472,
-    "status": "success"
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "sae_k1.probe_metrics",
-    "node_id": "ef956870",
-    "status": "Available",
-    "size": 184
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "sae_k1.probe_metrics_mlflow",
-    "node_id": "4b113a68",
-    "status": "Available",
-    "size": 0
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "sae_k1.probe_rows",
-    "node_id": "dda12247",
-    "status": "Available",
-    "size": 3220
-  },
-  {
-    "event": "after_node_run",
-    "node": "sae_k1.figures",
-    "node_id": "beaee5f1",
-    "duration": 0.005814084000121511,
-    "status": "success"
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "sae_k1.probe_figures",
-    "node_id": "cb685c40",
-    "status": "Available",
-    "size": 96
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "sae_k5.probe_rows",
-    "node_id": "75b7bfd2",
-    "status": "Available",
-    "size": 3220
-  },
-  {
-    "event": "after_node_run",
-    "node": "sae_k5.evaluate",
-    "node_id": "73a1624c",
-    "duration": 0.0014785840003241901,
-    "status": "success"
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "sae_k5.probe_metrics",
-    "node_id": "d4d8580c",
-    "status": "Available",
-    "size": 184
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "sae_k5.probe_metrics_mlflow",
-    "node_id": "d0df74ef",
-    "status": "Available",
-    "size": 0
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "sae_k5.probe_rows",
-    "node_id": "75b7bfd2",
-    "status": "Available",
-    "size": 3220
-  },
-  {
-    "event": "after_node_run",
-    "node": "sae_k5.figures",
-    "node_id": "e040fc60",
-    "duration": 0.0058791249994101236,
-    "status": "success"
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "sae_k5.probe_figures",
-    "node_id": "80db0ab4",
-    "status": "Available",
-    "size": 96
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "dense_probe.probe_metrics",
-    "node_id": "0c3a2ca4",
-    "status": "Available",
-    "size": 185
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "neuron_k1.probe_metrics",
-    "node_id": "54570271",
-    "status": "Available",
-    "size": 184
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "sae_k1.probe_metrics",
-    "node_id": "ef956870",
-    "status": "Available",
-    "size": 184
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "sae_k5.probe_metrics",
-    "node_id": "d4d8580c",
-    "status": "Available",
-    "size": 184
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "dense_probe.probe_rows",
-    "node_id": "aec50487",
-    "status": "Available",
-    "size": 3220
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "neuron_k1.probe_rows",
-    "node_id": "81917f6d",
-    "status": "Available",
-    "size": 3220
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "sae_k1.probe_rows",
-    "node_id": "dda12247",
-    "status": "Available",
-    "size": 3220
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "sae_k5.probe_rows",
-    "node_id": "75b7bfd2",
-    "status": "Available",
-    "size": 3220
-  },
-  {
-    "event": "after_node_run",
-    "node": "compare_probes",
-    "node_id": "24513ad5",
-    "duration": 0.0211578329999611,
-    "status": "success"
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "probe_leaderboard",
-    "node_id": "715e63f9",
-    "status": "Available",
-    "size": 438
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "probe_findings",
-    "node_id": "51685200",
-    "status": "Available",
-    "size": 1147
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "probe_comparison_figures",
-    "node_id": "09b82764",
-    "status": "Available",
-    "size": 128
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "dense_probe.probe_metrics",
-    "node_id": "0c3a2ca4",
-    "status": "Available",
-    "size": 185
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "params:benchmarks.probing.dense_probe",
-    "node_id": "6570d872",
+    "dataset": "params:benchmarks.transformer.no_decay",
+    "node_id": "ecf40d49",
     "status": "Available"
   },
   {
@@ -501,122 +186,20 @@
   },
   {
     "event": "after_node_run",
-    "node": "dense_probe.reconcile",
-    "node_id": "339fa2e1",
-    "duration": 0.002935416000582336,
+    "node": "no_decay.reconcile",
+    "node_id": "91bd2023",
+    "duration": 0.0024848329994711094,
     "status": "success"
   },
   {
     "event": "after_dataset_saved",
-    "dataset": "dense_probe.probe_reconciliation",
-    "node_id": "62ce2611",
-    "status": "Available",
-    "size": 64
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "neuron_k1.probe_metrics",
-    "node_id": "54570271",
-    "status": "Available",
-    "size": 184
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "params:benchmarks.probing.neuron_k1",
-    "node_id": "fb1902c8",
-    "status": "Available"
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "params:reference_setup",
-    "node_id": "d8446e8e",
-    "status": "Available",
-    "size": 0
-  },
-  {
-    "event": "after_node_run",
-    "node": "neuron_k1.reconcile",
-    "node_id": "c6f91bbd",
-    "duration": 0.0026194579995717504,
-    "status": "success"
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "neuron_k1.probe_reconciliation",
-    "node_id": "7834d660",
-    "status": "Available",
-    "size": 64
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "sae_k1.probe_metrics",
-    "node_id": "ef956870",
-    "status": "Available",
-    "size": 184
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "params:benchmarks.probing.sae_k1",
-    "node_id": "37372b8f",
-    "status": "Available"
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "params:reference_setup",
-    "node_id": "d8446e8e",
-    "status": "Available",
-    "size": 0
-  },
-  {
-    "event": "after_node_run",
-    "node": "sae_k1.reconcile",
-    "node_id": "6849d496",
-    "duration": 0.002636250000250584,
-    "status": "success"
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "sae_k1.probe_reconciliation",
-    "node_id": "fb1e59a1",
-    "status": "Available",
-    "size": 64
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "sae_k5.probe_metrics",
-    "node_id": "d4d8580c",
-    "status": "Available",
-    "size": 184
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "params:benchmarks.probing.sae_k5",
-    "node_id": "227e3fff",
-    "status": "Available"
-  },
-  {
-    "event": "after_dataset_loaded",
-    "dataset": "params:reference_setup",
-    "node_id": "d8446e8e",
-    "status": "Available",
-    "size": 0
-  },
-  {
-    "event": "after_node_run",
-    "node": "sae_k5.reconcile",
-    "node_id": "9318aa74",
-    "duration": 0.0025589169999875594,
-    "status": "success"
-  },
-  {
-    "event": "after_dataset_saved",
-    "dataset": "sae_k5.probe_reconciliation",
-    "node_id": "a78cb056",
+    "dataset": "no_decay.tx_reconciliation",
+    "node_id": "bcf88827",
     "status": "Available",
     "size": 64
   },
   {
     "event": "after_pipeline_run",
-    "timestamp": "2026-11-11T23:36:30.109568+00:00"
+    "timestamp": "2026-11-12T00:16:51.942230+00:00"
   }
 ]
