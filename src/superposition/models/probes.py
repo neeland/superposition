@@ -39,9 +39,17 @@ def probe_task(train: tuple, tests: dict[str, tuple], k: int | None) -> dict:
     }
 
 
+def expand_poles(z: np.ndarray) -> np.ndarray:
+    """Split each signed unit into its positive and negative poles [ReLU(z), ReLU(-z)],
+    matching Cammarata (2026)'s both-poles reading rule for neurons (H4)."""
+    return np.concatenate([np.maximum(z, 0.0), np.maximum(-z, 0.0)], axis=1)
+
+
 def run(params: dict, latents: dict, labels: dict, tasks: list[int]) -> list[dict]:
     """One row per task (true feature j): AUROC in distribution and under shift.
     `latents` / `labels` hold the splits `train`, `test` (in distribution) and `ood`."""
+    if params.get("both_poles"):
+        latents = {s: expand_poles(z) for s, z in latents.items()}
     rows = []
     for j in tasks:
         y = {s: (labels[s][:, j] > 0).astype(int) for s in labels}

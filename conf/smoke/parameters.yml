@@ -9,6 +9,10 @@ sae:
   data: {n_samples: 5000}
   training: {steps: 300, n_runs: 2}
 
+absorption:
+  data: {n_samples: 5000}
+  training: {steps: 300, n_runs: 2}
+
 probing:
   data: {n_samples: 2000}
 

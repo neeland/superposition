@@ -34,7 +34,7 @@ from superposition.models.torch_utils import device
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORT, OUT = ROOT / "data" / "08_reporting", ROOT / "reference"
-PIPELINES = ["toy", "sae", "probe", "tx"]  # folders of data/08_reporting
+PIPELINES = ["toy", "sae", "probe", "abs", "tx"]  # folders of data/08_reporting
 PACKAGES = ["superposition", "kedro", "torch", "numpy", "pandas", "scikit-learn", "scipy"]
 
 

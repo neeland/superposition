@@ -18,5 +18,6 @@ flowchart LR
 | `01 Toy Models of Superposition.md` | Elhage et al. (2022) |
 | `02 Sparse Autoencoders.md` | ReLU, TopK and the neuron basis against true features |
 | `03 Sparse Probing.md` | dense against sparse probes under shift |
-| `04 Transformer Mechanics.md` | Nanda et al. (2023): grokking, Fourier features, clean units |
+| `04 Transformer Mechanics.md` | Nanda et al. (2023): grokking, Fourier features, clean units, MLP squeeze (H2) |
+| `05 VAEs to Modern SAEs.md` | Disentangled VAEs to JumpReLU, BatchTopK and Matryoshka SAEs: Rate-Distortion, identifiability and absorption (H7–H9) |
 | `figures/` | figures exported from the reference run |

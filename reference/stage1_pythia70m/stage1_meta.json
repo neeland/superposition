@@ -1,0 +1,33 @@
+{
+  "model": "EleutherAI/pythia-70m-deduped",
+  "layer": 3,
+  "n_samples": 512,
+  "k": 16,
+  "dictionaries": {
+    "beta_vae": {
+      "explained_variance": 0.8369558453559875,
+      "l0": 127.833984375,
+      "coding_bits": 310.4862060546875
+    },
+    "saebench_relu": {
+      "explained_variance": 0.15896427631378174,
+      "l0": 7.74453125,
+      "coding_bits": 58.22209064946218
+    },
+    "saebench_topk": {
+      "explained_variance": 0.6037366390228271,
+      "l0": 19.795703125,
+      "coding_bits": 131.15524894284067
+    },
+    "saebench_gated": {
+      "explained_variance": 0.9436789155006409,
+      "l0": 157.68828125,
+      "coding_bits": 691.0023108238506
+    },
+    "saebench_panneal": {
+      "explained_variance": 0.5859323143959045,
+      "l0": 6.59765625,
+      "coding_bits": 47.69390459404725
+    }
+  }
+}

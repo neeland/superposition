@@ -104,13 +104,67 @@ def results() -> str:
         f"{(rec.status == 'PASS').sum()} PASS, {(rec.status == 'FAIL').sum()} FAIL: the table",
         table,
     )
-    for name, title in [("toy", "Toy models: features represented vs dimensions"),
-                        ("sae", "Dictionaries: which gaps in feature recovery are real"),
-                        ("probe", "Probes: which gaps under covariate shift are real"),
-                        ("tx", "Transformer: clean neurons vs clean SAE latents")]:  # fmt: skip
+    for name, title in [("toy", "Toy models: features represented vs dimensions (H3)"),
+                        ("sae", "Dictionaries & beta-VAE: which gaps in feature recovery are real (H7, H9)"),
+                        ("abs", "Hierarchical features: feature absorption and Matryoshka SAEs (H8)"),
+                        ("probe", "Probes: which gaps under covariate shift are real (H1, H4)"),
+                        ("tx", "Transformer & MLP squeeze: clean neurons vs clean SAE latents (H2, H6)")]:  # fmt: skip
         f = REF / f"{name}_findings.csv"
         if f.exists():
             out += details(title, pd.read_csv(f).round(4).to_html(index=False, border=0))
+    if (REF / "metrics.csv").exists():
+        m = pd.read_csv(REF / "metrics.csv")
+        sae_m = m[m.pipeline == "sae"].pivot(index="model", columns="metric", values="value")
+        if {"coding_bits", "explained_variance", "mcc"}.issubset(sae_m.columns):
+            rd_trace = [{
+                "x": sae_m["coding_bits"].tolist(),
+                "y": (1.0 - sae_m["explained_variance"]).tolist(),
+                "text": [f"{idx} (MCC={r.mcc:.3f}, seed_mcc={r.seed_mcc:.3f})"
+                         for idx, r in sae_m.iterrows()],
+                "mode": "markers+text",
+                "textposition": "top center",
+                "type": "scatter",
+                "marker": {"size": 12},
+            }]
+            out += details(
+                "Rate-Distortion plane: beta-VAE vs sparse dictionaries (H7)",
+                chart("rd", rd_trace, {
+                    "height": 300,
+                    "xaxis": {"title": "rate (bits / input)"},
+                    "yaxis": {"title": "distortion (1 - explained variance)"},
+                    "margin": {"l": 60, "r": 20, "t": 20, "b": 50},
+                }),
+            )
+    lm_dir = REF / "stage1_pythia70m"
+    if (lm_dir / "stage1_rows.csv").exists():
+        rows_df = pd.read_csv(lm_dir / "stage1_rows.csv")
+        lm_meta = json.loads((lm_dir / "stage1_meta.json").read_text())
+        agg = rows_df.groupby("method")[["auroc_test", "auroc_ood"]].mean().sort_values("auroc_ood")
+        lm_traces = [
+            {"x": agg.index.tolist(), "y": agg["auroc_test"].round(4).tolist(), "name": "ID test AUROC", "type": "bar"},
+            {"x": agg.index.tolist(), "y": agg["auroc_ood"].round(4).tolist(), "name": "OOD AUROC", "type": "bar"},
+        ]
+        rd_tbl = pd.DataFrame(lm_meta["dictionaries"]).T.round(4).to_html(border=0)
+        find_tbl = pd.read_csv(lm_dir / "findings.csv").round(4).head(10).to_html(index=False, border=0)
+        lm_body = (
+            f"<p class='meta'>Model <b>{esc(lm_meta['model'])}</b> layer {lm_meta['layer']} · "
+            f"{lm_meta['n_samples']} samples/split · k={lm_meta['k']} · 5 public NLP tasks "
+            f"(incl. SST-2 → IMDb OOD sentiment shift)</p>"
+            + chart("stage1_lm", lm_traces, {
+                "barmode": "group",
+                "height": 310,
+                "yaxis": {"title": "mean AUROC", "range": [0.7, 1.0]},
+                "margin": {"l": 50, "r": 10, "t": 15, "b": 110},
+            })
+            + "<h4>Dictionary Rate-Distortion on real Pythia-70M activations</h4>"
+            + rd_tbl
+            + "<h4>Top paired OOD gaps (Holm-adjusted over 5 tasks)</h4>"
+            + find_tbl
+        )
+        out += details(
+            "Stage 1 Pilot (Real LLM): Pythia-70M Layer 3 — Dense vs Neurons vs beta-VAE vs 4 SAEBench SAEs",
+            lm_body,
+        )
     return out
 
 

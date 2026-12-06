@@ -12,9 +12,10 @@ How this repo stays correct. Agent rules: [AGENTS.md](./AGENTS.md). History: [CH
 6. **Checks pass:**
 
 ```bash
+scripts/check.sh                           # runs all gates below (PowerShell: scripts/check.ps1)
 ruff check . && ruff format --check src tests
-pytest -q                                   # includes: lessons and README agree with reference/
-kedro run --env smoke                       # every pipeline
+pytest -q                                   # includes: reference agreement & transparent PNGs
+kedro run --env smoke                       # every pipeline (toy, sae, probing, absorption, transformer)
 python3 scripts/check_readmes.py            # folder READMEs match the code (also the pre-push hook)
 python3 scripts/make_notebooks.py           # if notebooks changed (never edit the .ipynb)
 python3 scripts/check_links.py              # 0 broken
@@ -57,10 +58,9 @@ python3 scripts/push_to_hub.py --push  # republish models, datasets and the repo
 
 ## Known issues
 
-- **GitHub owner placeholder:** notebook badges and workflow links use `OWNER/superposition` until the repository has a remote; replace it once (`grep -rn OWNER/superposition`).
-- **Apple MPS:** the transformer trains on MPS by default; the toy models and SAEs stay on the CPU (a few hundred weights). Measured on an M1 Pro on 2026-11-12, with another training job sharing the machine: 69 ms per epoch on MPS and 44 ms on the CPU for the transformer, so `SUP_DEVICE=cpu` can be faster. float32 only: the loss floor is about 1e-7.
-- **Long reference run:** the transformer pipeline is 40,000 full-batch epochs per seed (the paper's setup): about 30 to 45 minutes per seed on an M1 Pro. `logs/` holds run logs (git-ignored).
-- **Stages 1 to 4 are not implemented:** the language-model experiments in `docs/debate.yml` are a plan; the `lm` extra in `pyproject.toml` lists their libraries only.
+- **Apple MPS:** the transformer trains on MPS by default; the toy models and SAEs stay on the CPU (a few hundred weights). Measured on an M1 Pro: ~19 ms/epoch on MPS (unloaded) vs ~28–44 ms/epoch on CPU for the transformer. float32 only: the loss floor is about 1e-7.
+- **Long reference run:** the transformer pipeline is 40,000 full-batch epochs per seed (the paper's setup): about 30 to 45 minutes per model on MPS. `logs/` holds run logs (git-ignored).
+- **Stages 1 to 4 at large LM scale:** a Stage-1 pilot on ungated `EleutherAI/pythia-70m-deduped` (Layer 3, 4 public SAEBench SAEs, 5 NLP tasks) is frozen in `reference/stage1_pythia70m/`. Larger Gemma-2-2B / Gemma-2-9B runs (Stages 1–3) are scripted (`scripts/run_stage1_lm.py`, `scripts/sagemaker_stage1.sh`, dry-run checked) and ready for AWS SageMaker or Colab GPU, not yet run on AWS billing. Stage 4 remains blocked on Goodfire's companion paper.
 - **Transformer against the paper:** test accuracy reconciles, but our three seeds grok at epochs 15,600 to 21,800 (the paper: "around 10,000") and their clean-neuron shares spread from 51% to 95% (the paper's one run: 84.6%), so that PASS rests on a wide 2-sd tolerance. Not yet checked: float64, the authors' Adam betas and initialisation (their code is public). More seeds would narrow the tolerance.
 - **SAE on the transformer's neurons** is untuned (256 latents, k = 8, no auxiliary loss): 52 to 63 latents stay alive. `clean_latent_share` describes this dictionary, not SAEs in general.
 - **Already Clean:** the essay's code and companion paper are not public, so its numbers are recorded as NOT REPRODUCIBLE YET (`conf/base/parameters_benchmarks.yml`, `published`).

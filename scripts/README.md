@@ -16,6 +16,7 @@ flowchart TD
     subgraph systems["Systems"]
         login["login.sh / login.ps1<br/>hf, aws, wandb"]
         mlflow_ui["mlflow_ui.sh / mlflow_ui.ps1"]
+        stage1["run_stage1_lm.py<br/>sagemaker_stage1.sh / sagemaker_stage1.ps1"]
     end
     subgraph content["Lessons, notebooks, wiki"]
         make_notebooks["make_notebooks.py"]
@@ -26,9 +27,10 @@ flowchart TD
         research["research.py"]
     end
     subgraph upkeep["Upkeep"]
+        check["check.sh / check.ps1"]
         check_readmes["check_readmes.py"]
         install_hooks["install_hooks.sh / install_hooks.ps1"]
-        skills["update_exa_skills · update_hf_skills · update_research_skills<br/>update_kedro_skills · update_aws_skills · update_wandb_skills · update_mlflow_skills · update_pytorch_skills<br/>(.sh and .ps1, sharing _skills.ps1)"]
+        skills["update_exa_skills · update_hf_skills · update_research_skills · update_janestreet_skills<br/>update_kedro_skills · update_aws_skills · update_wandb_skills · update_mlflow_skills · update_pytorch_skills<br/>(.sh and .ps1, sharing _skills.ps1)"]
     end
 ```
 
@@ -43,13 +45,16 @@ flowchart TD
 | `push_to_hub.py` | publishes the frozen run to Hugging Face: models, datasets, the report as a Space (dry run unless `--push`) |
 | `login.sh`, `login.ps1` | log in to Hugging Face, AWS or W&B from `.env` |
 | `mlflow_ui.sh`, `mlflow_ui.ps1` | MLflow UI on port 5000 |
+| `run_stage1_lm.py` | Stage 1 real LLM probing benchmark (Pythia-160M / Gemma-2-2B: dense, neuron poles, beta-VAE, public SAEs) |
+| `sagemaker_stage1.sh`, `sagemaker_stage1.ps1` | AWS SageMaker launcher for Stage 1 (dry-run cost/identity check by default) |
 | `make_notebooks.py` | generates `notebooks/` |
 | `build_wiki.py` | builds the wiki from README and lessons (run by `wiki-sync.yml`) |
 | `fix_math.py` | GitHub-safe LaTeX (`--github` renders through GitHub's API) |
 | `link_citations.py` | links each `[N]` to the paper (`--check` in CI) |
 | `check_links.py` | checks every link in the Markdown |
 | `research.py` | local library of every cited paper, full-text search (`data/12_research/`) |
+| `check.sh`, `check.ps1` | runs every quality gate: ruff, pytest (including reference agreement & transparent PNGs), READMEs, links, citations |
 | `check_readmes.py` | every folder's README matches its code (pre-push hook and CI) |
 | `install_hooks.sh`, `install_hooks.ps1` | enable the hooks in `.githooks/` (once per clone) |
-| `update_exa_skills.sh`, `update_hf_skills.sh`, `update_research_skills.sh`, `update_kedro_skills.sh`, `update_aws_skills.sh`, `update_wandb_skills.sh`, `update_mlflow_skills.sh`, `update_pytorch_skills.sh` and their `.ps1` twins (`update_exa_skills.ps1`, `update_hf_skills.ps1`, `update_research_skills.ps1`, `update_kedro_skills.ps1`, `update_aws_skills.ps1`, `update_wandb_skills.ps1`, `update_mlflow_skills.ps1`, `update_pytorch_skills.ps1`) | re-vendor agent skills into `.claude/skills/` |
+| `update_exa_skills.sh`, `update_hf_skills.sh`, `update_research_skills.sh`, `update_janestreet_skills.sh`, `update_kedro_skills.sh`, `update_aws_skills.sh`, `update_wandb_skills.sh`, `update_mlflow_skills.sh`, `update_pytorch_skills.sh` and their `.ps1` twins (`update_exa_skills.ps1`, `update_hf_skills.ps1`, `update_research_skills.ps1`, `update_janestreet_skills.ps1`, `update_kedro_skills.ps1`, `update_aws_skills.ps1`, `update_wandb_skills.ps1`, `update_mlflow_skills.ps1`, `update_pytorch_skills.ps1`) | re-vendor agent skills into `.claude/skills/` |
 | `_skills.ps1` | helpers shared by the PowerShell skill scripts |

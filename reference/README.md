@@ -15,5 +15,5 @@ flowchart LR
 | --- | --- |
 | `metrics.csv` | every metric of every model |
 | `reconciliation.csv` | paper value, this repo's value, tolerance, PASS/FAIL, source |
-| `*_findings.csv` | one per pipeline (toy, sae, probe, tx): which gaps between methods are real; per-model findings |
+| `*_findings.csv` | one per pipeline (toy, sae, probe, abs, tx): which gaps between methods are real; per-model findings |
 | `environment.json` | date, commit, device, package version, frozen pipelines and dependency versions |

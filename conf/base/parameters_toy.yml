@@ -20,3 +20,16 @@ toy:
     dense:       {seed: 0, relu: true,  p_active: 1.0}   # the paper's 1 - S = 1.0
     sparse:      {seed: 0, relu: true,  p_active: 0.1}   # our pick inside the paper's range
     very_sparse: {seed: 0, relu: true,  p_active: 0.01}  # our pick inside the paper's range
+    # H3 (Elhage et al. 2022, "Superposition and Correlation"): 10 correlated pairs in m = 5
+    correlated:  {seed: 0, relu: true,  p_active: 0.1, structure: correlated, n_groups: 10}
+    # H8 (Chanin et al. 2024; Bussmann et al. 2025): 4 parents + 16 mutually exclusive children
+    # in m = 8 hidden dimensions (gentle decay 0.92 so parents and children are all represented)
+    hierarchical:
+      seed: 0
+      relu: true
+      p_active: 0.15
+      structure: hierarchical
+      n_groups: 4
+      child_prob: 0.85
+      n_hidden: 8
+      importance_decay: 0.92

@@ -50,7 +50,7 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
-extend-exclude = [".claude", ".agents"]   # vendored agent skills are not our code
+extend-exclude = [".claude", ".agents", "notebooks"]   # vendored skills and generated notebooks
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]

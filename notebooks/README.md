@@ -17,3 +17,4 @@ flowchart LR
 | `02_sparse_autoencoders.ipynb` | `toy`, then `sae` |
 | `03_sparse_probing.ipynb` | `toy`, `sae`, then `probing` |
 | `04_transformer_mechanics.ipynb` | `transformer` |
+| `05_vaes_to_modern_saes.ipynb` | `toy`, `absorption`, and `sae` (Rate-Distortion, identifiability and feature absorption) |

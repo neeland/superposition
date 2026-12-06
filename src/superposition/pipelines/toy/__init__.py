@@ -15,32 +15,50 @@ from superposition import plots
 from superposition.models import toy
 from superposition.pipelines.common import model_pipeline, seed_metrics
 
-MODELS = ["linear", "dense", "sparse", "very_sparse"]
+MODELS = ["linear", "dense", "sparse", "very_sparse", "correlated", "hierarchical"]
 
 
 def evaluate(bundle: dict, analysis: dict) -> dict:
     """Per seed: features represented (||W_i|| above the threshold), dimensions per feature
-    D* = m / ||W||_F^2 and the largest interference; then mean and sd over seeds."""
-    geos = [toy.geometry(w["W"], analysis["represented_norm"]) for w in bundle["weights"]]
+    D* = m / ||W||_F^2, largest interference, and within/across-group interference (H3); then
+    mean and sd over seeds."""
+    c = bundle["config"]
+    gids = toy.group_ids(c["n_features"], c.get("structure", "independent"), c.get("n_groups", 10))
+    geos = [
+        toy.geometry(w["W"], analysis["represented_norm"], groups=gids) for w in bundle["weights"]
+    ]
     per_seed = [
         {
             "n_represented": g["n_represented"],
             "dims_per_feature": g["dims_per_feature"],
             "max_interference": float(g["interference"].max()),
+            "within_interference": g["within_interference"],
+            "across_interference": g["across_interference"],
         }
         for g in geos
     ]
-    m = seed_metrics(per_seed, ["n_represented", "dims_per_feature", "max_interference"])
-    return {**m, "n_hidden": bundle["config"]["n_hidden"], "n_params": bundle["config"]["n_params"]}
+    keys = [
+        "n_represented",
+        "dims_per_feature",
+        "max_interference",
+        "within_interference",
+        "across_interference",
+    ]
+    m = seed_metrics(per_seed, keys)
+    return {**m, "n_hidden": c["n_hidden"], "n_params": c["n_params"]}
 
 
 def figures(bundle: dict, history: dict, analysis: dict) -> dict:
-    w, name = bundle["weights"][0], f"1 - S = {bundle['config']['p_active']}"
-    geo = toy.geometry(w["W"], analysis["represented_norm"])
+    c = bundle["config"]
+    w = bundle["weights"][0]
+    struct = c.get("structure", "independent")
+    label = f"1 - S = {c['p_active']}" + (f", {struct}" if struct != "independent" else "")
+    gids = toy.group_ids(c["n_features"], struct, c.get("n_groups", 10))
+    geo = toy.geometry(w["W"], analysis["represented_norm"], groups=gids)
     return plots.named(
         {
-            "wtw": plots.wtw(w["W"], w["b"], f"W^T W ({name})"),
-            "geometry": plots.feature_geometry(geo, f"Feature norms and interference ({name})"),
+            "wtw": plots.wtw(w["W"], w["b"], f"W^T W ({label})"),
+            "geometry": plots.feature_geometry(geo, f"Feature norms and interference ({label})"),
             "training": plots.curves(history, ["loss"], "Importance-weighted MSE", step=100),
         }
     )
@@ -49,7 +67,15 @@ def figures(bundle: dict, history: dict, analysis: dict) -> dict:
 def compare(*metrics: dict):
     """Leaderboard, and the finding: which models hold more features than dimensions."""
     table = pd.DataFrame([{"model": n, **m} for n, m in zip(MODELS, metrics)])
-    found = table[["model", "n_represented", "n_represented_sd", "n_hidden"]].copy()
+    cols = [
+        "model",
+        "n_represented",
+        "n_represented_sd",
+        "n_hidden",
+        "within_interference",
+        "across_interference",
+    ]
+    found = table[cols].copy()
     found["extra_features"] = found.n_represented - found.n_hidden
     found["verdict"] = np.where(found.extra_features > 0, "superposition", "no superposition")
     fig = plots.bars(
@@ -58,7 +84,7 @@ def compare(*metrics: dict):
         "Features represented vs hidden dimensions",
         errors=dict(zip(table.model, table.n_represented_sd)),
         line=float(table.n_hidden.iloc[0]),
-        line_label="hidden dimensions m",
+        line_label="hidden dimensions m (base)",
     )
     return table, found, plots.named({"represented": fig})
 

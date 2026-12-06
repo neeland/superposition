@@ -73,6 +73,62 @@ sources:
     url: https://evidencepress.org/articles/neural-networks-already-clean/
     date: "2026-10-20"
     kind: Commentary
+  alemi:
+    cite: "Alemi, Poole, Fischer, Dillon, Saurous & Murphy (2018), Fixing a Broken ELBO, ICML"
+    url: https://arxiv.org/abs/1711.00464
+    date: "2018-02-13"
+    kind: Foundation
+  locatello:
+    cite: "Locatello, Bauer, Lucic, Rätsch, Gelly, Schölkopf & Bachem (2019), Challenging Common Assumptions in the Unsupervised Learning of Disentangled Representations, ICML"
+    url: https://arxiv.org/abs/1811.12359
+    date: "2019-06-18"
+    kind: Evaluation
+  jumprelu:
+    cite: "Rajamanoharan, Lieberum, Sonnerat, Conmy, Varma, Kramár & Nanda (2024), Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders"
+    url: https://arxiv.org/abs/2407.14435
+    date: "2024-08-01"
+    kind: Method
+  absorption:
+    cite: "Chanin, Wilken-Smith, Dulka, Bhatnagar, Golechha & Bloom (2024), A is for Absorption: Studying Feature Splitting and Absorption in Sparse Autoencoders"
+    url: https://arxiv.org/abs/2409.14507
+    date: "2024-09-23"
+    kind: Challenge
+  mdl:
+    cite: "Ayonrinde, Pearce & Sharkey (2024), Interpretability as Compression: Reconsidering SAE Explanations of Neural Activations with MDL-SAEs"
+    url: https://arxiv.org/abs/2410.11179
+    date: "2024-10-15"
+    kind: Method
+  batchtopk:
+    cite: "Bussmann, Leask & Nanda (2024), BatchTopK Sparse Autoencoders"
+    url: https://arxiv.org/abs/2412.06410
+    date: "2024-12-09"
+    kind: Method
+    code: "https://github.com/bartbussmann/BatchTopK"
+  paulo:
+    cite: "Paulo & Belrose (2025), Sparse Autoencoders Trained on the Same Data Learn Different Features"
+    url: https://arxiv.org/abs/2501.16615
+    date: "2025-01-29"
+    kind: Challenge
+  leask:
+    cite: "Leask, Bussmann, Pearce, Bloom, Al Moubayed, Sharkey, Tigges & Nanda (2025), Sparse Autoencoders Do Not Find Canonical Units of Analysis, ICLR"
+    url: https://arxiv.org/abs/2502.04878
+    date: "2025-02-07"
+    kind: Challenge
+  matryoshka:
+    cite: "Bussmann, Nabeshima, Karvonen & Nanda (2025), Learning Multi-Level Features with Matryoshka Sparse Autoencoders, ICML"
+    url: https://arxiv.org/abs/2503.17547
+    date: "2025-03-21"
+    kind: Method
+  mib:
+    cite: "Mueller, Geiger, Wiegreffe et al. (2025), MIB: A Mechanistic Interpretability Benchmark, ICML"
+    url: https://arxiv.org/abs/2504.13151
+    date: "2025-04-17"
+    kind: Evaluation
+  transluce:
+    cite: "Arora, Wu, Steinhardt & Schwettmann (2026), Language Model Circuits Are Sparse in the Neuron Basis"
+    url: https://arxiv.org/abs/2601.22594
+    date: "2026-06-11"
+    kind: Challenge
 
 definitions:
   - term: Superposition
@@ -102,6 +158,34 @@ definitions:
       DeepMind and Kantamneni et al. test prediction against a supervised baseline; the essay tests
       understanding against the neuron basis. An SAE can lose the first test and still win the
       second, or the reverse.
+  - term: Identifiability
+    readings:
+      - who: locatello
+        text: "Unsupervised recovery of ground-truth generative factors is impossible without inductive biases on both models and data."
+        quote: "We first theoretically show that the unsupervised learning of disentangled representations is fundamentally impossible without inductive biases on both the models and the data."
+      - who: paulo
+        text: "Dictionary features depend heavily on random initialization; different seeds slice activation space differently."
+        quote: "For example, in an SAE with 131K latents trained on a feedforward network in Llama 3 8B, only 30% of the features were shared across different seeds."
+      - who: leask
+        text: "No single SAE dictionary is complete and atomic: wider SAEs add novel latents and meta-SAEs decompose latents further."
+        quote: "We cast doubt on this belief using two novel techniques: SAE stitching to show they are incomplete, and meta-SAEs to show they are not atomic."
+    why_it_matters: >
+      Disentangled VAE research hit this exact wall in 2019 (Locatello et al.): unsupervised
+      regularisers enforce the property in the loss without uniquely identifying ground-truth
+      factors. Modern SAE research (Paulo & Belrose; Leask et al.) is rediscovering the same
+      identifiability limit on LLM activations.
+  - term: Rate-Distortion
+    readings:
+      - who: alemi
+        text: "VAEs trade off mutual information (rate, bounded by KL) against reconstruction error (distortion); identical ELBOs can hide very different representations."
+        quote: "we derive variational lower and upper bounds on the mutual information between the input and the latent variable, and use these bounds to derive a rate-distortion curve that characterizes the tradeoff between compression and reconstruction accuracy."
+      - who: mdl
+        text: "SAEs are lossy compression algorithms; minimising description length (MDL) rather than raw sparsity penalises splitting and memorisation."
+        quote: "We appeal to the Minimal Description Length (MDL) principle to motivate explanations of activations which are both accurate and concise."
+    why_it_matters: >
+      Viewing both VAEs and SAEs on a Rate-Distortion frontier unifies beta-VAE KL regularisation
+      and SAE sparsity (L1, TopK, BatchTopK, JumpReLU): each changes how bits are budgeted per
+      example, which changes both reconstruction and downstream probe transfer.
 
 claims:
   - id: C1
@@ -169,6 +253,53 @@ claims:
     status: open
     quote: "Neither the essay nor its critics have yet presented such an experiment."
     where: "Secondary commentary; it proposes controlled data changes versus width changes during training"
+  - id: C11
+    claim: "In disentangled VAEs, unsupervised recovery of ground-truth factors is impossible without inductive biases, and higher disentanglement does not reliably cut downstream sample complexity."
+    who: locatello
+    status: established
+    quote: "well-disentangled models seemingly cannot be identified without supervision. Furthermore, increased disentanglement does not seem to lead to a decreased sample complexity of learning for downstream tasks."
+    where: "Abstract (over 12,000 models across 7 datasets)"
+    ours: {pipeline: sae, lesson: "05 VAEs to Modern SAEs"}
+  - id: C12
+    claim: "JumpReLU and BatchTopK SAEs beat fixed TopK and ReLU+L1 on the sparsity-reconstruction Pareto frontier by avoiding shrinkage or allowing variable per-example L0."
+    who: batchtopk
+    status: established
+    quote: "BatchTopK SAEs consistently outperform TopK SAEs in reconstructing activations from GPT-2 Small and Gemma 2 2B, and achieve comparable performance to state-of-the-art JumpReLU SAEs."
+    where: "Abstract (arXiv:2412.06410); JumpReLU frontier in Rajamanoharan et al. (2024), Abstract (arXiv:2407.14435)"
+    ours: {pipeline: sae, lesson: "05 VAEs to Modern SAEs"}
+  - id: C13
+    claim: "Optimising for sparsity on hierarchical features causes feature absorption: parent latents fail to fire and are absorbed into child latents, and varying width or sparsity does not fix it."
+    who: absorption
+    status: established
+    quote: "Specifically, we show that seemingly monosemantic features fail to fire where they should, and instead get “absorbed” into their children features."
+    where: "Abstract (arXiv:2409.14507v6, validated across hundreds of LLM SAEs)"
+    ours: {pipeline: absorption, lesson: "05 VAEs to Modern SAEs"}
+  - id: C14
+    claim: "Matryoshka SAEs train nested dictionaries of increasing width so inner dictionaries learn general concepts and outer dictionaries learn specific ones, reducing feature absorption."
+    who: matryoshka
+    status: established
+    quote: "This organizes features hierarchically - the smaller dictionaries learn general concepts, while the larger dictionaries learn more specific concepts, without incentive to absorb the high-level features."
+    where: "Abstract (arXiv:2503.17547, Gemma-2-2B and TinyStories)"
+    ours: {pipeline: absorption, lesson: "05 VAEs to Modern SAEs"}
+  - id: C15
+    claim: "SAEs trained on the exact same model and data with different random seeds learn largely different features (only ~30% shared at 131K width on Llama 3 8B); ReLU+L1 is more seed-stable than TopK."
+    who: paulo
+    status: established
+    quote: "For example, in an SAE with 131K latents trained on a feedforward network in Llama 3 8B, only 30% of the features were shared across different seeds."
+    where: "Abstract (arXiv:2501.16615v2)"
+    ours: {pipeline: sae, lesson: "05 VAEs to Modern SAEs"}
+  - id: C16
+    claim: "On MIB's causal variable localization track, supervised DAS performs best while SAE features are not better than the raw neuron basis."
+    who: mib
+    status: established
+    quote: "For causal variable localization, we find that the supervised DAS method performs best, while SAE features are not better than neurons, i.e., non-featurized"
+    where: "Abstract (arXiv:2504.13151, two tracks spanning four tasks and five models)"
+  - id: C17
+    claim: "MLP neurons are empirically as sparse a feature basis as SAEs, and circuits of roughly 10^2 MLP neurons control model behaviour on subject-verb agreement and multi-hop reasoning."
+    who: transluce
+    status: established
+    quote: "For the first time, we empirically show that MLP neurons are as sparse a feature basis as SAEs."
+    where: "Abstract (arXiv:2601.22594v2)"
 
 # What the two sides actually disagree about (our reading of the sources above).
 disagreements:
@@ -219,12 +350,27 @@ hypotheses:
     tests: [C2, C8]
     experiment: "pipeline `transformer`: `clean_neuron_share` vs `clean_latent_share` across seeds and dictionary sizes"
     stage: 0
+  - id: H7
+    question: "How does a continuous Gaussian beta-VAE compare to modern sparse dictionaries (ReLU+L1, TopK, BatchTopK, JumpReLU, Matryoshka) on the Rate-Distortion frontier and ground-truth identifiability (MCC)?"
+    tests: [C11, C12]
+    experiment: "pipeline `sae`: compare `beta_vae` against `neurons`, `relu`, `topk`, `batch_topk`, `jumprelu`, `matryoshka` on MCC, explained variance, L0, coding bits and cross-seed stability"
+    stage: 0
+  - id: H8
+    question: "On a toy model with hierarchical parent-child features, do standard SAEs suffer feature absorption while Matryoshka SAEs preserve the parent direction and improve hierarchical probing?"
+    tests: [C13, C14]
+    experiment: "pipeline `toy` (`hierarchical`) -> pipeline `absorption`: measure parent-feature absorption rate and MCC across `neurons`, `beta_vae`, `relu`, `topk`, `batch_topk`, `jumprelu` and `matryoshka`"
+    stage: 0
+  - id: H9
+    question: "Does TopK / BatchTopK lose cross-seed dictionary consistency relative to ReLU+L1 even on a clean ground-truth toy model (the Paulo & Belrose 2025 / Locatello et al. 2019 identifiability check)?"
+    tests: [C11, C15]
+    experiment: "pipeline `sae`: compute pairwise cross-seed MCC (`seed_mcc`) across 5 seeds for every dictionary architecture"
+    stage: 0
 
 # Staged plan. Compute and memory are given only where a source states them.
 stages:
   - id: 0
     name: "Local, Apple GPU (this repo's reference run)"
-    runs: "toy, sae, probing, transformer pipelines; H1, H2, H3, H6"
+    runs: "toy, sae, probing, absorption, transformer pipelines; H1, H2, H3, H6, H7, H8, H9"
     models_data: "generated by the pipelines; no downloads"
     compute: "measured per step in data/08_reporting/audit.csv of each run"
     status: "implemented"
@@ -236,7 +382,7 @@ stages:
     code: "https://github.com/sae-probes/sae-probes · https://github.com/adamkarvonen/SAEBench"
     metric: "test AUC per dataset; max over L0 per architecture (Figure 12)"
     controls: "same activations and splits for every probe; hyperparameters chosen on validation only"
-    status: "planned"
+    status: "pilot run on Pythia-70M-deduped (reference/stage1_pythia70m/); Gemma-2-2B script & SageMaker launcher ready"
   - id: 2
     name: "AWS: the 113-dataset result on Gemma-2-9B, plus a neuron arm (H4)"
     runs: "Kantamneni et al. Section 3.1 (reconcile to 14 of 113 tasks), then data scarcity, class imbalance, label noise, covariate shift; add k-sparse neuron probes"

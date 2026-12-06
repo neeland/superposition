@@ -119,8 +119,10 @@ Config: `conf/base/parameters_transformer.yml` → `transformer.models.<name>`
 | grok | test accuracy | Section 3, Figure 2 | near 100% | <!--r:grok.test_accuracy-->100.0%<!--/r--> (<!--r:grok.test_accuracy_sd-->0.0%<!--/r-->) | <!--r:grok.status-->PASS<!--/r--> |
 | grok | clean neurons | Section 4.2, Figure 5 | 84.6% (one run) | <!--r:grok.clean_neuron_share-->73.0%<!--/r--> (<!--r:grok.clean_neuron_share_sd-->22.3%<!--/r-->) | <!--r:grok.status-->PASS<!--/r--> |
 | no_decay | test accuracy | Section 5.3 | no grokking | <!--r:no_decay.test_accuracy-->26.7%<!--/r--> | <!--r:no_decay.status-->not reconciled<!--/r--> |
+| squeeze_64 ($d_{\text{mlp}}=64$, H2) | test acc / clean neurons | [[2](https://already-clean.goodfire.com/)] analogue | coarser vs mixed | <!--r:squeeze_64.test_accuracy-->29.3%<!--/r--> / <!--r:squeeze_64.clean_neuron_share-->1.0%<!--/r--> | <!--r:squeeze_64.status-->not reconciled<!--/r--> |
+| squeeze_16 ($d_{\text{mlp}}=16$, H2) | test acc / clean neurons | [[2](https://already-clean.goodfire.com/)] analogue | coarser vs mixed | <!--r:squeeze_16.test_accuracy-->28.7%<!--/r--> / <!--r:squeeze_16.clean_neuron_share-->0.0%<!--/r--> | <!--r:squeeze_16.status-->not reconciled<!--/r--> |
 
-![w:440](figures/04-grokking.png) ![w:440](figures/04-accuracy.png)
+![w:440](figures/04-grokking.png) ![w:440](figures/04-clean-neurons.png)
 
 ---
 
@@ -128,7 +130,7 @@ Config: `conf/base/parameters_transformer.yml` → `transformer.models.<name>`
 
 ![w:440](figures/04-spectrum.png) ![w:440](figures/04-units.png)
 
-Clean neurons <!--r:grok.clean_neuron_share-->73.0%<!--/r--> against clean SAE latents <!--r:grok.clean_latent_share-->21.6%<!--/r--> (SAE explained variance <!--r:grok.sae_explained_variance-->0.982<!--/r-->); frequencies in use <!--r:grok.n_frequencies-->3.3<!--/r-->; first epoch above 99% test accuracy <!--r:grok.grok_epoch-->18,466<!--/r-->.
+`grok` ($d_{\text{mlp}}=512$): clean neurons <!--r:grok.clean_neuron_share-->73.0%<!--/r--> vs clean SAE latents <!--r:grok.clean_latent_share-->21.6%<!--/r--> (SAE EV <!--r:grok.sae_explained_variance-->0.982<!--/r-->); frequencies <!--r:grok.n_frequencies-->3.3<!--/r-->; grok epoch <!--r:grok.grok_epoch-->18,466<!--/r-->. **H2 squeeze:** `squeeze_64` clean neurons <!--r:squeeze_64.clean_neuron_share-->1.0%<!--/r--> (SAE latents <!--r:squeeze_64.clean_latent_share-->0.1%<!--/r-->, frequencies <!--r:squeeze_64.n_frequencies-->0.3<!--/r-->); `squeeze_16` clean neurons <!--r:squeeze_16.clean_neuron_share-->0.0%<!--/r--> (SAE latents <!--r:squeeze_16.clean_latent_share-->0.0%<!--/r-->, frequencies <!--r:squeeze_16.n_frequencies-->0.0<!--/r-->).
 
 **Read with care.** The three seeds have 51%, 95% and 73% clean neurons, so the 2-sd tolerance is wide and this PASS is weak. They grok at epochs 18,000, 21,800 and 15,600, later than the paper's "around 10,000". The SAE keeps only 52 to 63 of its 256 latents alive: the comparison is with an untuned dictionary.
 

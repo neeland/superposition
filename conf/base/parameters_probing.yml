@@ -8,7 +8,12 @@ probing:
     seed: 100
 
   models:                 # k: latents the probe may use (null = all of them); the dictionary
-    dense_probe: {k: null}  # each probe reads is set in pipelines/probing: MODELS
-    neuron_k1: {k: 1}     # Gurnee et al. (2023): k-sparse probe on neurons
-    sae_k1:    {k: 1}     # single-latent SAE probe
-    sae_k5:    {k: 5}
+    dense_probe:     {k: null}                    # dense logistic regression on raw activations
+    neuron_k1:       {k: 1}                       # Gurnee et al. (2023): 1-sparse probe on neurons
+    neuron_poles_k1: {k: 1, both_poles: true}     # H4 / Cammarata (2026): 1-sparse on [ReLU(h), ReLU(-h)]
+    beta_vae_k1:     {k: 1}                       # 1-sparse probe on beta-VAE latents
+    sae_k1:          {k: 1}                       # 1-sparse probe on TopK SAE latents
+    sae_k5:          {k: 5}                       # 5-sparse probe on TopK SAE latents
+    batch_topk_k1:   {k: 1}                       # 1-sparse probe on BatchTopK SAE latents
+    jumprelu_k1:     {k: 1}                       # 1-sparse probe on JumpReLU SAE latents
+    matryoshka_k1:   {k: 1}                       # 1-sparse probe on Matryoshka SAE latents

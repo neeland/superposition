@@ -16,7 +16,17 @@ from superposition.pipelines.common import model_pipeline, seed_metrics
 from superposition.pipelines.sae import SOURCE
 
 # probe namespace -> the dictionary (an `sae` namespace) whose latents it reads
-MODELS = {"dense_probe": "neurons", "neuron_k1": "neurons", "sae_k1": "topk", "sae_k5": "topk"}
+MODELS = {
+    "dense_probe": "neurons",
+    "neuron_k1": "neurons",
+    "neuron_poles_k1": "neurons",
+    "beta_vae_k1": "beta_vae",
+    "sae_k1": "topk",
+    "sae_k5": "topk",
+    "batch_topk_k1": "batch_topk",
+    "jumprelu_k1": "jumprelu",
+    "matryoshka_k1": "matryoshka",
+}
 
 
 def probe_sets(toy_bundle: dict, data: dict) -> dict:

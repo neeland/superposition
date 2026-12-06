@@ -67,9 +67,9 @@ def fmt(key: str, v) -> str:
         return "n/a"
     if key in ("n_params", "n_runs", "n_tasks", "n_hidden", "grok_epoch", "extra_features"):
         return f"{int(v):,}"
-    if key.startswith(("n_represented", "n_frequencies", "l0")):
+    if key.startswith(("n_represented", "n_frequencies", "l0", "coding_bits")):
         return f"{v:.1f}"
-    if "share" in key or key.startswith(("test_accuracy", "dead_fraction")):
+    if "share" in key or key.startswith(("test_accuracy", "dead_fraction", "shared_fraction", "absorption_rate")):
         return f"{100 * v:.1f}%"
     if "loss" in key:
         return f"{v:.2e}"

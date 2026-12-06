@@ -70,6 +70,61 @@ EXTRA = [
         "https://arxiv.org/pdf/2305.01610",
     ),
     ("arxiv-2408.05147", "Lieberum et al. (2024), Gemma Scope", "https://arxiv.org/pdf/2408.05147"),
+    (
+        "arxiv-2407.14435",
+        "Rajamanoharan et al. (2024), Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders",
+        "https://arxiv.org/pdf/2407.14435",
+    ),
+    (
+        "arxiv-2412.06410",
+        "Bussmann, Leask & Nanda (2024), BatchTopK Sparse Autoencoders",
+        "https://arxiv.org/pdf/2412.06410",
+    ),
+    (
+        "arxiv-2503.17547",
+        "Bussmann et al. (2025), Learning Multi-Level Features with Matryoshka Sparse Autoencoders",
+        "https://arxiv.org/pdf/2503.17547",
+    ),
+    (
+        "arxiv-2409.14507",
+        "Chanin et al. (2024), A is for Absorption: Studying Feature Splitting and Absorption in Sparse Autoencoders",
+        "https://arxiv.org/pdf/2409.14507",
+    ),
+    (
+        "arxiv-2410.11179",
+        "Ayonrinde, Pearce & Sharkey (2024), Interpretability as Compression: Reconsidering SAE Explanations of Neural Activations with MDL-SAEs",
+        "https://arxiv.org/pdf/2410.11179",
+    ),
+    (
+        "arxiv-2501.16615",
+        "Paulo & Belrose (2025), Sparse Autoencoders Trained on the Same Data Learn Different Features",
+        "https://arxiv.org/pdf/2501.16615",
+    ),
+    (
+        "arxiv-2502.04878",
+        "Leask et al. (2025), Sparse Autoencoders Do Not Find Canonical Units of Analysis",
+        "https://arxiv.org/pdf/2502.04878",
+    ),
+    (
+        "arxiv-2504.13151",
+        "Mueller et al. (2025), MIB: A Mechanistic Interpretability Benchmark",
+        "https://arxiv.org/pdf/2504.13151",
+    ),
+    (
+        "arxiv-2601.22594",
+        "Arora et al. (2026), Language Model Circuits Are Sparse in the Neuron Basis",
+        "https://arxiv.org/pdf/2601.22594",
+    ),
+    (
+        "arxiv-1711.00464",
+        "Alemi et al. (2018), Fixing a Broken ELBO",
+        "https://arxiv.org/pdf/1711.00464",
+    ),
+    (
+        "arxiv-1811.12359",
+        "Locatello et al. (2019), Challenging Common Assumptions in the Unsupervised Learning of Disentangled Representations",
+        "https://arxiv.org/pdf/1811.12359",
+    ),
 ]
 HEADERS = {"User-Agent": "superposition-research/1.0 (+open-access fetcher)"}
 FIELDS = ["key", "doi", "title", "year", "oa_status", "pdf_url", "path", "pages", "status"]

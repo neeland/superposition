@@ -14,9 +14,9 @@ from superposition import findings, plots
 from superposition.models import sae
 from superposition.pipelines.common import model_pipeline, seed_metrics
 
-MODELS = ["neurons", "relu", "topk"]
+MODELS = ["neurons", "beta_vae", "relu", "topk", "batch_topk", "jumprelu", "matryoshka"]
 SOURCE = "sparse"  # the toy model whose activations are decomposed (a `toy` namespace)
-SCORES = ["mcc", "explained_variance", "l0", "dead_fraction"]
+SCORES = ["mcc", "explained_variance", "l0", "dead_fraction", "coding_bits"]
 
 
 def activations(toy_bundle: dict, data: dict) -> dict:
@@ -24,27 +24,45 @@ def activations(toy_bundle: dict, data: dict) -> dict:
 
 
 def evaluate(scores: dict, bundle: dict) -> dict:
-    return {**seed_metrics(scores["runs"], SCORES), "n_params": bundle["config"]["n_params"]}
+    cross = scores.get("cross_seed", {})
+    return {
+        **seed_metrics(scores["runs"], SCORES),
+        "seed_mcc": float(cross.get("seed_mcc", 1.0)),
+        "shared_fraction": float(cross.get("shared_fraction", 1.0)),
+        "n_params": bundle["config"]["n_params"],
+    }
 
 
 def figures(scores: dict, history: dict) -> dict:
     figs = {"recovery": plots.recovery({"seed 0": scores["runs"][0]["per_feature"]},
                                        "True features recovered")}  # fmt: skip
     if history["runs"]:
-        figs["training"] = plots.curves(history, ["loss"], "SAE loss", step=100)
+        figs["training"] = plots.curves(history, ["loss"], "Dictionary loss", step=100)
     return plots.named(figs)
 
 
 def compare(*args):
-    """Leaderboard and paired gaps: loss = 1 - max cosine, per true feature (first seed)."""
+    """Leaderboard, paired gaps (loss = 1 - max cosine per true feature), and Rate-Distortion."""
     k = len(MODELS)
     metrics, scores = args[:k], args[k:]
     table = pd.DataFrame([{"model": n, **m} for n, m in zip(MODELS, metrics)])
     per_feature = {n: s["runs"][0]["per_feature"] for n, s in zip(MODELS, scores)}
     found = findings.gaps({n: 1 - np.asarray(v) for n, v in per_feature.items()})
+    rd = {
+        n: (float(m["coding_bits"]), float(1.0 - m["explained_variance"]))
+        for n, m in zip(MODELS, metrics)
+    }
     figs = {
         "recovery": plots.recovery(per_feature, "True features recovered, by dictionary"),
         "gaps": plots.gaps(found, "Gaps in feature recovery (1 - max cosine)"),
+        "rate_distortion": plots.rate_distortion(
+            rd, "Rate-Distortion frontier (bits vs 1 - explained variance)"
+        ),
+        "seed_stability": plots.bars(
+            dict(zip(table.model, table.shared_fraction)),
+            "shared alive features (|cos| >= 0.9)",
+            "Cross-seed dictionary stability (Paulo & Belrose 2025)",
+        ),
     }
     return table, found, plots.named(figs)
 

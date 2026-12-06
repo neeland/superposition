@@ -45,6 +45,21 @@ def test_linear_toy_model_has_no_relu():
     assert (m(x) < 0).any() and (toy.ToyModel(4, 2)(x) >= 0).all()
 
 
+def test_correlated_and_hierarchical_sampling():
+    gen = torch.Generator().manual_seed(0)
+    xc = toy.sample(5000, 10, 0.2, gen, structure="correlated", n_groups=5)
+    assert torch.equal(xc[:, 0] > 0, xc[:, 1] > 0)  # pair switches on together
+    xh = toy.sample(5000, 12, 0.2, gen, structure="hierarchical", n_groups=3, child_prob=0.9)
+    # Every child (3..11) implies its parent (i % 3) is active
+    for i in range(3, 12):
+        child_on = xh[:, i] > 0
+        assert (xh[child_on, i % 3] > 0).all()
+    # Mutually exclusive children per parent
+    for p in range(3):
+        kids = [3 + c * 3 + p for c in range(3)]
+        assert int((xh[:, kids] > 0).sum(1).max()) <= 1
+
+
 # --- Dictionaries -----------------------------------------------------------------------------
 def test_mcc_is_one_for_the_true_dictionary_whatever_the_sign_and_order():
     W = np.random.default_rng(0).normal(size=(5, 8))
@@ -56,6 +71,47 @@ def test_sae_decoder_is_unit_norm_and_topk_keeps_k():
     assert torch.allclose(s.D.norm(dim=0), torch.ones(40), atol=1e-6)
     f = s.encode(torch.randn(16, 5))
     assert int((f != 0).sum(1).max()) <= 2
+
+
+def test_modern_dictionaries_and_beta_vae_forward_and_grads():
+    h = torch.randn(32, 5)
+    # BetaVAE: positive KL and finite reconstruction
+    vae = sae.BetaVAE(5, 16)
+    h_hat, z, kl = vae(h)
+    assert h_hat.shape == h.shape and z.shape == (32, 16) and float(kl.mean().detach()) >= 0.0
+    # BatchTopK: keeps at most B*k entries in train mode and sets EMA threshold
+    bt = sae.SAE(5, 20, "batch_topk", k=2)
+    bt.train()
+    _, f_bt = bt(h)
+    assert int((f_bt > 0).sum()) <= 32 * 2
+    assert float(bt.theta_ema) >= 0.0
+    # JumpReLU: STE gradients flow into log_theta
+    jr = sae.SAE(5, 20, "jumprelu", theta_init=0.05, bandwidth=0.5)
+    pre = torch.relu(jr.enc(h - jr.b_d))
+    theta = jr.log_theta.exp()
+    f_jr = sae._JumpReLUSTE.apply(pre, theta, jr.bandwidth)
+    l0 = sae._HeavisideSTE.apply(pre, theta, jr.bandwidth).sum(1).mean()
+    loss = ((h - jr.decode(f_jr)) ** 2).sum(1).mean() + 0.01 * l0
+    loss.backward()
+    assert jr.log_theta.grad is not None and torch.isfinite(jr.log_theta.grad).all()
+    # Matryoshka: prefix decode matches requested width
+    mat = sae.SAE(5, 20, "matryoshka", k=2, groups=[4, 10, 20])
+    _, f_m = mat(h)
+    assert mat.decode(f_m, 4).shape == h.shape
+
+
+def test_cross_seed_mcc_and_feature_absorption():
+    rng = np.random.default_rng(0)
+    D = rng.normal(size=(5, 8))
+    s_mcc, shared = metrics.cross_seed_mcc([D, -D[:, ::-1]])
+    assert s_mcc == pytest.approx(1.0) and shared == pytest.approx(1.0)
+    # Construct an absorbed dictionary: parent latent fires only when parent is alone
+    W = np.eye(4)
+    D_abs = np.eye(4)
+    x = np.array([[1.0, 0.0, 0.0, 0.0], [1.0, 0.0, 1.0, 0.0], [1.0, 0.0, 1.0, 0.0]])
+    f_abs = np.array([[1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 1.0, 0.0]])
+    res = metrics.feature_absorption(D_abs, f_abs, x, W, n_parents=2)
+    assert res["absorption_rate"] == pytest.approx(1.0)
 
 
 def test_neuron_dictionary_is_the_identity():
@@ -74,6 +130,8 @@ def test_sparse_probe_picks_the_informative_latent():
     assert probes.top_k_by_mean_difference(z, y, 1)[0] == 4
     auc = probes.probe_task((z[:200], y[:200]), {"test": (z[200:], y[200:])}, k=1)
     assert auc["test"] > 0.95
+    poles = probes.expand_poles(z)
+    assert poles.shape == (400, 12) and (poles >= 0).all()
 
 
 # --- Transformer ------------------------------------------------------------------------------
@@ -159,3 +217,16 @@ def test_lessons_and_readme_agree_with_reference():
     out = subprocess.run([sys.executable, str(ROOT / "scripts/fill_results.py"), "--check"],
                          capture_output=True, text=True)  # fmt: skip
     assert out.returncode == 0, out.stdout
+
+
+def test_lesson_figures_have_transparent_backgrounds():
+    """Every exported figure PNG must carry an alpha channel (transparent background)."""
+    import matplotlib.image as mpimg
+
+    figs = sorted((ROOT / "lessons" / "figures").glob("*.png"))
+    assert figs, "no lesson figures found"
+    for p in figs:
+        img = mpimg.imread(p)
+        assert img.ndim == 3 and img.shape[2] == 4, f"{p.name}: missing alpha channel"
+        # Corners must be transparent (alpha < 0.05) so figures sit cleanly on light or dark pages
+        assert float(img[0, 0, 3]) < 0.05, f"{p.name}: opaque background (alpha={img[0, 0, 3]})"

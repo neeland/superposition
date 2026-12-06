@@ -7,13 +7,13 @@
     show("toy", "sparse")      # the figures of one model
 
 Each call opens a fresh KedroSession (a session can only run once), so notebooks can re-run
-with different parameters. Every run is tracked in MLflow like `kedro run`. `SUP_ENV=smoke`
+with different parameters. Every run is tracked in MLflow like `kedro run`. Datasets are read
+through Kedro's Data Catalog (`catalog.load(...)`), never via hard-coded paths. `SUP_ENV=smoke`
 makes every notebook run small and fast (used by CI).
 """
 
 from __future__ import annotations
 
-import json
 import os
 from pathlib import Path
 
@@ -23,7 +23,21 @@ from kedro.framework.startup import bootstrap_project
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORT = ROOT / "data" / "08_reporting"
-FOLDER = {"toy": "toy", "sae": "sae", "probing": "probe", "transformer": "tx"}  # report folders
+FOLDER = {
+    "toy": "toy",
+    "sae": "sae",
+    "probing": "probe",
+    "absorption": "abs",
+    "transformer": "tx",
+}  # dataset domain prefix and report folder per pipeline
+
+
+def _catalog(env: str | None = None):
+    os.chdir(ROOT)
+    bootstrap_project(ROOT)
+    env = env or os.environ.get("SUP_ENV", "local")
+    with KedroSession.create(project_path=ROOT, env=env) as s:
+        return s.load_context().catalog
 
 
 def run(pipeline: str, params: dict | None = None, env: str | None = None) -> None:
@@ -36,29 +50,34 @@ def run(pipeline: str, params: dict | None = None, env: str | None = None) -> No
 
 
 def leaderboard(pipeline: str) -> pd.DataFrame:
-    """Every model of the pipeline side by side (this run)."""
-    return pd.read_csv(REPORT / FOLDER[pipeline] / "leaderboard.csv")
+    """Every model of the pipeline side by side (loaded via Kedro's Data Catalog)."""
+    return _catalog().load(f"{FOLDER[pipeline]}_leaderboard")
 
 
 def reconciliation(pipeline: str) -> pd.DataFrame:
     """Published value, this run's value, tolerance and PASS / FAIL for each benchmarked
     metric (SKIPPED away from the reference setup, e.g. in smoke runs)."""
-    parts = [
-        pd.read_csv(f) for f in sorted((REPORT / FOLDER[pipeline]).glob("*/reconciliation.csv"))
-    ]
-    parts = [p for p in parts if len(p)]
+    cat = _catalog()
+    dom = FOLDER[pipeline]
+    parts = []
+    for f in sorted((REPORT / dom).glob("*/reconciliation.csv")):
+        part = cat.load(f"{f.parent.name}.{dom}_reconciliation")
+        if len(part):
+            parts.append(part)
     return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
 
 
 def findings(pipeline: str, reference: bool = False) -> pd.DataFrame:
     """The pipeline's findings table: this run, or the frozen reference run."""
-    name = f"{FOLDER[pipeline]}_findings.csv"
-    path = ROOT / "reference" / name if reference else REPORT / FOLDER[pipeline] / "findings.csv"
-    return pd.read_csv(path) if path.exists() else pd.DataFrame()
+    cat = _catalog()
+    dom = FOLDER[pipeline]
+    key = f"reference_{dom}_findings" if reference else f"{dom}_findings"
+    return cat.load(key) if cat.exists(key) else pd.DataFrame()
 
 
 def metrics(pipeline: str, model: str) -> dict:
-    return json.loads((REPORT / FOLDER[pipeline] / model / "metrics.json").read_text())
+    """Per-model metrics dict loaded via Kedro's Data Catalog."""
+    return _catalog().load(f"{model}.{FOLDER[pipeline]}_metrics")
 
 
 def audit() -> pd.DataFrame:

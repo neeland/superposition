@@ -1,0 +1,85 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Kedro: smoke (all pipelines)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "kedro",
+      "args": ["run", "--env", "smoke"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Kedro: toy pipeline",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "kedro",
+      "args": ["run", "--pipelines", "toy"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Kedro: sae pipeline",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "kedro",
+      "args": ["run", "--pipelines", "sae"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Kedro: absorption pipeline (H8)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "kedro",
+      "args": ["run", "--pipelines", "absorption"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Kedro: probing pipeline (H1, H4)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "kedro",
+      "args": ["run", "--pipelines", "probing"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Kedro: transformer pipeline (H2, H6)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "kedro",
+      "args": ["run", "--pipelines", "transformer"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Stage 1: Real LLM probing (Pythia-160M)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/run_stage1_lm.py",
+      "args": ["--model", "EleutherAI/pythia-160m", "--layer", "8", "--n-samples", "512"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Pytest: full test suite",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-q"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}

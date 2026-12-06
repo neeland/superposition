@@ -109,8 +109,13 @@ Config: `conf/base/parameters_probing.yml` → `probing.models.<name>`
 | --- | --- | --- |
 | dense, 5 hidden units | <!--r:dense_probe.auroc_test-->0.703<!--/r--> | <!--r:dense_probe.auroc_ood-->0.676<!--/r--> |
 | best single neuron [[3](https://arxiv.org/abs/2305.01610)] | <!--r:neuron_k1.auroc_test-->0.662<!--/r--> | <!--r:neuron_k1.auroc_ood-->0.621<!--/r--> |
-| best single SAE latent | <!--r:sae_k1.auroc_test-->0.693<!--/r--> | <!--r:sae_k1.auroc_ood-->0.639<!--/r--> |
-| best 5 SAE latents | <!--r:sae_k5.auroc_test-->0.712<!--/r--> | <!--r:sae_k5.auroc_ood-->0.649<!--/r--> |
+| best single neuron pole (H4, both poles) | <!--r:neuron_poles_k1.auroc_test-->0.655<!--/r--> | <!--r:neuron_poles_k1.auroc_ood-->0.618<!--/r--> |
+| best single beta-VAE latent (H7) | <!--r:beta_vae_k1.auroc_test-->0.674<!--/r--> | <!--r:beta_vae_k1.auroc_ood-->0.635<!--/r--> |
+| best single TopK SAE latent | <!--r:sae_k1.auroc_test-->0.693<!--/r--> | <!--r:sae_k1.auroc_ood-->0.639<!--/r--> |
+| best 5 TopK SAE latents | <!--r:sae_k5.auroc_test-->0.712<!--/r--> | <!--r:sae_k5.auroc_ood-->0.649<!--/r--> |
+| best single BatchTopK latent | <!--r:batch_topk_k1.auroc_test-->0.699<!--/r--> | <!--r:batch_topk_k1.auroc_ood-->0.675<!--/r--> |
+| best single JumpReLU latent | <!--r:jumprelu_k1.auroc_test-->0.679<!--/r--> | <!--r:jumprelu_k1.auroc_ood-->0.648<!--/r--> |
+| best single Matryoshka latent | <!--r:matryoshka_k1.auroc_test-->0.664<!--/r--> | <!--r:matryoshka_k1.auroc_ood-->0.606<!--/r--> |
 
 ![w:470](figures/03-auroc.png) ![w:450](figures/03-gaps.png)
 

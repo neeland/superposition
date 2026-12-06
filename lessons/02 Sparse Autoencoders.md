@@ -112,7 +112,7 @@ Config: `conf/base/parameters_sae.yml` → `sae.models.<name>`
 
 | Dictionary | MCC | Explained variance | Active latents (L0) | Dead latents |
 | --- | --- | --- | --- | --- |
-| neurons [[3](https://already-clean.goodfire.com/)] | <!--r:neurons.mcc-->0.718<!--/r--> | <!--r:neurons.explained_variance-->1.000<!--/r--> | <!--r:neurons.l0-->2.3<!--/r--> | <!--r:neurons.dead_fraction-->0.0%<!--/r--> |
+| neurons [[3](https://already-clean.goodfire.com/)] | <!--r:neurons.mcc-->0.718<!--/r--> | <!--r:neurons.explained_variance-->1.000<!--/r--> | <!--r:neurons.l0-->3.5<!--/r--> | <!--r:neurons.dead_fraction-->0.0%<!--/r--> |
 | ReLU + L1 [[1](https://transformer-circuits.pub/2023/monosemantic-features)] | <!--r:relu.mcc-->0.998<!--/r--> | <!--r:relu.explained_variance-->1.000<!--/r--> | <!--r:relu.l0-->1.4<!--/r--> | <!--r:relu.dead_fraction-->37.0%<!--/r--> |
 | TopK [[2](https://arxiv.org/abs/2406.04093)] | <!--r:topk.mcc-->1.000<!--/r--> | <!--r:topk.explained_variance-->0.985<!--/r--> | <!--r:topk.l0-->2.0<!--/r--> | <!--r:topk.dead_fraction-->69.0%<!--/r--> |
 

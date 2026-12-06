@@ -14,6 +14,7 @@ OUT = ROOT / "lessons" / "figures"
 FIGURES = {
     "01-wtw-dense.png": "toy/dense/figures/wtw.png",
     "01-wtw-sparse.png": "toy/sparse/figures/wtw.png",
+    "01-wtw-correlated.png": "toy/correlated/figures/wtw.png",
     "01-geometry-sparse.png": "toy/sparse/figures/geometry.png",
     "01-represented.png": "toy/comparison/represented.png",
     "02-recovery.png": "sae/comparison/recovery.png",
@@ -25,6 +26,11 @@ FIGURES = {
     "04-spectrum.png": "tx/grok/figures/spectrum.png",
     "04-units.png": "tx/grok/figures/units.png",
     "04-no-decay.png": "tx/no_decay/figures/grokking.png",
+    "04-clean-neurons.png": "tx/comparison/clean_neurons.png",
+    "05-rate-distortion.png": "sae/comparison/rate_distortion.png",
+    "05-seed-stability.png": "sae/comparison/seed_stability.png",
+    "05-absorption.png": "abs/comparison/absorption.png",
+    "05-absorption-gaps.png": "abs/comparison/gaps.png",
 }
 
 

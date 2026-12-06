@@ -124,6 +124,8 @@ Config: `conf/base/parameters_toy.yml` → `toy.models.<name>`
 | dense ($1 - S = 1$) | behaves the same | 5 | <!--r:dense.n_represented-->5.0<!--/r--> | <!--r:dense.status-->PASS<!--/r--> |
 | sparse ($1 - S = 0.1$) | more than $m$ (figure only) | n/a | <!--r:sparse.n_represented-->9.2<!--/r--> | <!--r:sparse.status-->not reconciled<!--/r--> |
 | very sparse ($1 - S = 0.01$) | more than $m$ (figure only) | n/a | <!--r:very_sparse.n_represented-->11.8<!--/r--> | <!--r:very_sparse.status-->not reconciled<!--/r--> |
+| correlated pairs ($1 - S = 0.1$, H3) | correlated features (figure only) | n/a | <!--r:correlated.n_represented-->11.0<!--/r--> | <!--r:correlated.status-->not reconciled<!--/r--> |
+| hierarchical (4 parents + 16 children, $m=8$, H8) | parent-child tree | n/a | <!--r:hierarchical.n_represented-->20.0<!--/r--> | <!--r:hierarchical.status-->not reconciled<!--/r--> |
 
 ![w:520](figures/01-represented.png)
 
@@ -131,9 +133,9 @@ Config: `conf/base/parameters_toy.yml` → `toy.models.<name>`
 
 ## Diagnostics
 
-![w:400](figures/01-wtw-dense.png) ![w:400](figures/01-wtw-sparse.png)
+![w:320](figures/01-wtw-dense.png) ![w:320](figures/01-wtw-sparse.png) ![w:320](figures/01-wtw-correlated.png)
 
-Dense: a diagonal block of five features. Sparse: more features, with off-diagonal interference. Dimensions per feature: dense <!--r:dense.dims_per_feature-->1.000<!--/r-->, sparse <!--r:sparse.dims_per_feature-->0.551<!--/r-->, very sparse <!--r:very_sparse.dims_per_feature-->0.373<!--/r-->.
+Dense: a diagonal block of five features. Sparse: more features, with off-diagonal interference. Dimensions per feature: dense <!--r:dense.dims_per_feature-->1.000<!--/r-->, sparse <!--r:sparse.dims_per_feature-->0.551<!--/r-->, very sparse <!--r:very_sparse.dims_per_feature-->0.373<!--/r-->. **H3 (correlated pairs):** within-group interference <!--r:correlated.within_interference-->0.175<!--/r--> vs across-group <!--r:correlated.across_interference-->0.104<!--/r--> (independent sparse control: <!--r:sparse.within_interference-->0.142<!--/r--> vs <!--r:sparse.across_interference-->0.106<!--/r-->).
 
 ---
 

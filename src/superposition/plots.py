@@ -159,6 +159,39 @@ def recovery(per_feature: dict[str, list[float]], title: str) -> plt.Figure:
     return fig
 
 
+def rate_distortion(points: dict[str, tuple[float, float]], title: str) -> plt.Figure:
+    """Rate-Distortion plane (Alemi et al. 2018; Ayonrinde et al. 2024): X = coding rate
+    (bits per input), Y = distortion (1 - explained variance). Lower-left is better."""
+    fig, ax = _fig()
+    ax = ax[0, 0]
+    for i, (name, (rate, dist)) in enumerate(points.items()):
+        c = PALETTE[i % len(PALETTE)]
+        ax.scatter(rate, dist, s=75, color=c, zorder=3, label=name)
+        ax.annotate(name, (rate, dist), xytext=(6, 4), textcoords="offset points",
+                    fontsize=8.5, color=INK)  # fmt: skip
+    ax.set(xlabel="rate (bits / input)", ylabel="distortion (1 - explained variance)", title=title)
+    ax.set_ylim(bottom=-0.01)
+    return fig
+
+
+def grouped_bars(groups: dict[str, dict[str, float]], ylabel: str, title: str) -> plt.Figure:
+    """Grouped bar chart: outer keys = x-axis models, inner keys = bar series."""
+    models = list(groups)
+    series = list(next(iter(groups.values())))
+    fig, ax = _fig(max(5.2, 0.95 * len(models) + 1.8), 3.8)
+    ax = ax[0, 0]
+    x = np.arange(len(models))
+    w = 0.8 / max(1, len(series))
+    for i, s in enumerate(series):
+        vals = [groups[m][s] for m in models]
+        offset = (i - (len(series) - 1) / 2) * w
+        ax.bar(x + offset, vals, w, label=s, color=PALETTE[i % len(PALETTE)])
+    ax.set_xticks(x, models, rotation=20)
+    ax.set(ylabel=ylabel, ylim=(0, 1.05), title=title)
+    ax.legend()
+    return fig
+
+
 # --- Probing ----------------------------------------------------------------------------------
 
 

@@ -1,0 +1,23 @@
+# Feature absorption on hierarchical parent-child features (`hierarchical.toy_model`, H8):
+# 4 parents + 16 mutually exclusive children in m = 8 hidden dimensions.
+# Chanin et al. (2024), arXiv:2409.14507; Bussmann et al. (2025), arXiv:2503.17547.
+absorption:
+  data:
+    p_active: 0.15        # matches hierarchical.toy_model training sparsity
+    n_samples: 50000      # last 20% held out for evaluation
+    seed: 200
+
+  training:
+    steps: 10000
+    batch_size: 1024
+    lr: 0.001
+    n_runs: 5
+
+  models:
+    abs_neurons:    {kind: neurons}
+    abs_beta_vae:   {kind: beta_vae,   seed: 0, n_latents: 48, beta: 0.01}
+    abs_relu:       {kind: relu,       seed: 0, n_latents: 48, l1: 0.02}
+    abs_topk:       {kind: topk,       seed: 0, n_latents: 48, k: 2}
+    abs_batch_topk: {kind: batch_topk, seed: 0, n_latents: 48, k: 2}
+    abs_jumprelu:   {kind: jumprelu,   seed: 0, n_latents: 48, l0_coeff: 0.005, theta_init: 0.05, bandwidth: 0.05}
+    abs_matryoshka: {kind: matryoshka, seed: 0, n_latents: 48, k: 2, groups: [4, 16, 48]}

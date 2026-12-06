@@ -27,17 +27,37 @@ benchmarks:
       expected: {n_represented: 5}
     sparse: null          # the paper shows more than m features, as a figure, not a number
     very_sparse: null
+    correlated: null      # H3: Elhage et al. (2022) show correlated pairs as figures, not a number
+    hierarchical: null    # H8: ground-truth parent-child hierarchy for feature absorption tests
 
   sae:                    # no published result on this toy setup: scored against ground truth
     neurons: null
+    beta_vae: null
     relu: null
     topk: null
+    batch_topk: null
+    jumprelu: null
+    matryoshka: null
 
   probing:                # toy-scale analogue of the LM results under `published`
     dense_probe: null
     neuron_k1: null
+    neuron_poles_k1: null
+    beta_vae_k1: null
     sae_k1: null
     sae_k5: null
+    batch_topk_k1: null
+    jumprelu_k1: null
+    matryoshka_k1: null
+
+  absorption:             # H8: hierarchical parent-child absorption (no published toy number)
+    abs_neurons: null
+    abs_beta_vae: null
+    abs_relu: null
+    abs_topk: null
+    abs_batch_topk: null
+    abs_jumprelu: null
+    abs_matryoshka: null
 
   transformer:
     grok:
@@ -48,6 +68,8 @@ benchmarks:
         tolerance: "2sd"  # a single published run against our seeds
         expected: {clean_neuron_share: 0.846}
     no_decay: null        # Section 5.3: "grokking does not occur without regularization" (no number)
+    squeeze_64: null      # H2: MLP narrowed 8x (512 -> 64) to test "coarser vs mixed" under pressure
+    squeeze_16: null      # H2: MLP narrowed 32x (512 -> 16) to test "coarser vs mixed" under pressure
 
 published:
   # verdict: LIKE-FOR-LIKE (public data, model and code), COMPARABLE (say what differs),

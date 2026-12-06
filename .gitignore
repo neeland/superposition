@@ -22,6 +22,10 @@ lessons/*.html
 site/
 mlflow*.db
 
-# oh-my-claudecode local state
-.omc/
+# oh-my-claudecode local state (root .omc/wiki/ is committed)
+**/.omc/state/
+**/.omc/sessions/
+.omc/*
+!.omc/wiki/
+!.omc/wiki/**
 logs/

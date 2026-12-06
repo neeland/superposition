@@ -1,5 +1,7 @@
-model,n_represented,n_represented_sd,n_hidden,extra_features,verdict
-linear,5.0,0.0,5,0.0,no superposition
-dense,5.0,0.0,5,0.0,no superposition
-sparse,9.2,0.4472135954999579,5,4.199999999999999,superposition
-very_sparse,11.8,0.4472135954999579,5,6.800000000000001,superposition
+model,n_represented,n_represented_sd,n_hidden,within_interference,across_interference,extra_features,verdict
+linear,5.0,0.0,5,4.1148935281398734e-08,7.323803785652672e-08,0.0,no superposition
+dense,5.0,0.0,5,4.1873712142148635e-08,6.830413870062558e-08,0.0,no superposition
+sparse,9.2,0.4472135954999579,5,0.14159753052331325,0.10565066039562225,4.199999999999999,superposition
+very_sparse,11.8,0.4472135954999579,5,0.2113763988018036,0.13739777803421022,6.800000000000001,superposition
+correlated,11.0,1.0,5,0.17464227527379989,0.10406090021133423,6.0,superposition
+hierarchical,20.0,0.0,8,0.04427598640322685,0.11274753957986831,12.0,superposition

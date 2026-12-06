@@ -67,6 +67,10 @@ sae_acts:                       # x, h = W x and the true directions W of the so
   type: pickle.PickleDataset
   filepath: data/05_model_input/sae_acts.pkl
 
+abs_acts:                       # x, h = W x, W and n_parents of the hierarchical toy model
+  type: pickle.PickleDataset
+  filepath: data/05_model_input/abs_acts.pkl
+
 probe_sets:                     # train / test / shifted splits for the probes
   type: pickle.PickleDataset
   filepath: data/05_model_input/probe_sets.pkl

@@ -17,7 +17,7 @@ from pathlib import Path
 import nbformat as nbf
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = "OWNER/superposition"  # replace once the repository has a remote (MAINTENANCE.md)
+REPO = "neeland/superposition"
 
 SETUP = f"""# Setup: in Colab, Kaggle or SageMaker this clones and installs the repo; locally it is a no-op.
 import os, subprocess, sys
@@ -41,8 +41,8 @@ NOTEBOOKS = {
         "paper. Lesson: `lessons/00 Quickstart - The Debate.md`; report: `docs/index.html`.",
         [
             (
-                "Run all four pipelines in smoke mode (a few hundred steps, two seeds).",
-                'for p in ["toy", "sae", "probing", "transformer"]:\n    run(p, env="smoke")',
+                "Run all five pipelines in smoke mode (a few hundred steps, two seeds).",
+                'for p in ["toy", "sae", "probing", "absorption", "transformer"]:\n    run(p, env="smoke")',
             ),
             (
                 "**Reconciliation.** Each benchmarked metric against the paper. In smoke mode the status "
@@ -97,10 +97,29 @@ NOTEBOOKS = {
                 'show("transformer", "grok")',
             )
         ],
-        "H2: narrow the MLP (`transformer.models.grok.arch.d_mlp`). Coarser neurons, or mixtures?",
+        "H2: narrow the MLP (`squeeze_64`, `squeeze_16`). Coarser neurons, or mixtures?",
+    ),
+    "05_vaes_to_modern_saes": (
+        "05 · From Disentangled VAEs to Modern SAEs",
+        "absorption",
+        "Bridges disentangled VAEs (Alemi et al. 2018; Locatello et al. 2019) to JumpReLU, "
+        "BatchTopK and Matryoshka SAEs (Rajamanoharan 2024; Bussmann 2024, 2025): Rate-Distortion, "
+        "cross-seed identifiability (Paulo & Belrose 2025) and feature absorption (Chanin 2024).",
+        [
+            (
+                "**Rate-Distortion and cross-seed stability on the `sae` pipeline (H7, H9).**",
+                'run("sae")\nleaderboard("sae")\nshow("sae")',
+            ),
+        ],
+        "H7/H8/H9: Why does a Gaussian beta-VAE reconstruct superposed activations without "
+        "identifying the true feature directions, and when does Matryoshka stop absorption?",
     ),
 }
-NEEDS = {"sae": ["toy"], "probing": ["toy", "sae"]}  # pipelines whose outputs a pipeline reads
+NEEDS = {
+    "sae": ["toy"],
+    "probing": ["toy", "sae"],
+    "absorption": ["toy"],
+}  # pipelines whose outputs a pipeline reads
 
 
 def notebook(title, pipeline, intro, extra, question) -> nbf.NotebookNode:

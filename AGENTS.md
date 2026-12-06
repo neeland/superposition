@@ -17,7 +17,7 @@ learner works from. Coding agents (Claude Code, Copilot) maintain all of it.
 | `lessons/NN Title.md` | Marp slide decks (also render on GitHub and the wiki); lesson 00 is the slide version of the report |
 | `lessons/figures/` | Figures exported from pipeline runs (`scripts/export_figures.py`) |
 | `src/superposition/models/` | Model code: `toy.py`, `sae.py`, `probes.py`, `transformer.py`, shared `torch_utils.py` |
-| `src/superposition/pipelines/` | Kedro pipelines `toy`, `sae`, `probing`, `transformer` (one namespace per model); `common.py` is the shape they share |
+| `src/superposition/pipelines/` | Kedro pipelines `toy`, `sae`, `probing`, `absorption`, `transformer` (one namespace per model); `common.py` is the shape they share |
 | `conf/base/parameters_*.yml` | Model settings; `parameters_benchmarks.yml` holds published reference results |
 | `conf/smoke/` | Small, fast environment for CI (`kedro run --env smoke`) |
 | `src/superposition/findings.py` | Which gaps between methods are real (paired 95% interval, Holm-adjusted) |
@@ -130,7 +130,9 @@ python3 scripts/link_citations.py --check  # citations click through to the pape
 | Track runs | MLflow: `scripts/mlflow_ui.sh`; optionally W&B: set `WANDB_PROJECT` (`.[wandb]` extra); skill `wandb-primary` |
 | Full run | `scripts/full_run.sh`: reference run, freeze, report |
 | Research library (local) | `python scripts/research.py fetch` then `index`: every cited paper, full-text indexed in `data/12_research/` (never committed) |
-| Update agent skills | `scripts/update_exa_skills.sh`, `update_hf_skills.sh`, `update_research_skills.sh`, `update_kedro_skills.sh`, `update_aws_skills.sh`, `update_wandb_skills.sh`, `update_mlflow_skills.sh`, `update_pytorch_skills.sh` (each with a `.ps1` twin) |
+| Update agent skills | `scripts/update_exa_skills.sh`, `update_hf_skills.sh`, `update_research_skills.sh`, `update_janestreet_skills.sh`, `update_kedro_skills.sh`, `update_aws_skills.sh`, `update_wandb_skills.sh`, `update_mlflow_skills.sh`, `update_pytorch_skills.sh` (each with a `.ps1` twin) |
+| Active learning / drills | Jane Street `socratic-tutor` skill (`.claude/skills/socratic-tutor/`): ask the agent to "quiz me" or "drill me" on any lesson or hypothesis |
+| Stage 1 real LLM probing | `scripts/run_stage1_lm.py` (local Pythia-160M / Colab / AWS); `scripts/sagemaker_stage1.sh` (dry-run cost/identity check by default) |
 | Slides | `npx @marp-team/marp-cli@4.5.1 --html -s lessons` |
 
 ### 7. Secrets

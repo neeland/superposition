@@ -18,7 +18,7 @@ from superposition.models import sae
 from superposition.models import transformer as tx
 from superposition.pipelines.common import model_pipeline, seed_metrics
 
-MODELS = ["grok", "no_decay"]
+MODELS = ["grok", "no_decay", "squeeze_64", "squeeze_16"]
 
 
 def mechanics(bundle: dict, analysis: dict) -> dict:
@@ -67,7 +67,9 @@ def evaluate(history: dict, mech: dict, bundle: dict, analysis: dict) -> dict:
                 "clean_neuron_share": float(clean.mean()),
                 # frequencies that at least 2% of the clean neurons use
                 "n_frequencies": int((counts >= max(1, 0.02 * clean.sum())).sum()),
-                "clean_latent_share": float((m["latent_fve"] > thr).mean()),
+                "clean_latent_share": (
+                    float((m["latent_fve"] > thr).mean()) if len(m["latent_fve"]) else 0.0
+                ),
                 "sae_explained_variance": m["sae_explained_variance"],
             }
         )

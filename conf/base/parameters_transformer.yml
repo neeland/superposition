@@ -18,5 +18,8 @@ transformer:
 
   models:
     arch: &arch {d: 128, heads: 4, d_mlp: 512}
-    grok:     {seed: 0, weight_decay: 1.0, arch: *arch}   # the paper's setup
-    no_decay: {seed: 0, weight_decay: 0.0, arch: *arch}   # Section 5.3: no regularisation
+    grok:       {seed: 0, weight_decay: 1.0, arch: *arch}                              # the paper's setup
+    no_decay:   {seed: 0, weight_decay: 0.0, arch: *arch}                              # Section 5.3: no regularisation
+    # H2 (Cammarata 2026, "What Neurons Do Under Pressure"): squeeze the MLP width
+    squeeze_64: {seed: 0, weight_decay: 1.0, arch: {d: 128, heads: 4, d_mlp: 64}}      # 8x narrower MLP
+    squeeze_16: {seed: 0, weight_decay: 1.0, arch: {d: 128, heads: 4, d_mlp: 16}}      # 32x narrower MLP

@@ -1,7 +1,217 @@
 [
   {
     "event": "before_pipeline_run",
-    "timestamp": "2026-11-11T23:27:34.982854+00:00"
+    "timestamp": "2026-12-06T16:58:57.479043+00:00"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.models.correlated",
+    "node_id": "ab6ef525",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.data",
+    "node_id": "ef29d317",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.training",
+    "node_id": "a46606cb",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "correlated.fit",
+    "node_id": "8d9c90b3",
+    "duration": 2.8459884589829016,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "correlated.toy_model",
+    "node_id": "4efed872",
+    "status": "Available",
+    "size": 1416
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "correlated.toy_history",
+    "node_id": "e0aa6468",
+    "status": "Available",
+    "size": 324
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.models.dense",
+    "node_id": "a525cf7f",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.data",
+    "node_id": "ef29d317",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.training",
+    "node_id": "a46606cb",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "dense.fit",
+    "node_id": "371c8b9b",
+    "duration": 0.19537999999010935,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "dense.toy_model",
+    "node_id": "b3e56e37",
+    "status": "Available",
+    "size": 1417
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "dense.toy_history",
+    "node_id": "e3006d78",
+    "status": "Available",
+    "size": 320
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.models.grok",
+    "node_id": "af587799",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.data",
+    "node_id": "93d1bc95",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.training",
+    "node_id": "fab7c76c",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "grok.fit",
+    "node_id": "c6ffb671",
+    "duration": 1.9752878339786548,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "grok.tx_model",
+    "node_id": "13e8497b",
+    "status": "Available",
+    "size": 1630445
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "grok.tx_history",
+    "node_id": "f878f271",
+    "status": "Available",
+    "size": 1423
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.models.hierarchical",
+    "node_id": "3f3afcfe",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.data",
+    "node_id": "ef29d317",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.training",
+    "node_id": "a46606cb",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "hierarchical.fit",
+    "node_id": "e056725d",
+    "duration": 0.34697074998985045,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "hierarchical.toy_model",
+    "node_id": "28490c67",
+    "status": "Available",
+    "size": 1920
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "hierarchical.toy_history",
+    "node_id": "0e9729de",
+    "status": "Available",
+    "size": 322
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.models.linear",
+    "node_id": "a39425a5",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.data",
+    "node_id": "ef29d317",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.training",
+    "node_id": "a46606cb",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "linear.fit",
+    "node_id": "158cae2a",
+    "duration": 0.1885860830079764,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "linear.toy_model",
+    "node_id": "9b0f9a08",
+    "status": "Available",
+    "size": 1417
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "linear.toy_history",
+    "node_id": "9b54a846",
+    "status": "Available",
+    "size": 318
   },
   {
     "event": "after_dataset_loaded",
@@ -28,7 +238,7 @@
     "event": "after_node_run",
     "node": "no_decay.fit",
     "node_id": "0649c497",
-    "duration": 2856.6128181249987,
+    "duration": 1.7815497500123456,
     "status": "success"
   },
   {
@@ -36,21 +246,497 @@
     "dataset": "no_decay.tx_model",
     "node_id": "0cb0f7e6",
     "status": "Available",
-    "size": 2722012
+    "size": 1630445
   },
   {
     "event": "after_dataset_saved",
     "dataset": "no_decay.tx_history",
     "node_id": "fdd86ce2",
     "status": "Available",
-    "size": 104701
+    "size": 1425
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.models.sparse",
+    "node_id": "d5215869",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.data",
+    "node_id": "ef29d317",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.training",
+    "node_id": "a46606cb",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "sparse.fit",
+    "node_id": "14e03ffb",
+    "duration": 0.19326520801405422,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sparse.toy_model",
+    "node_id": "f9184e19",
+    "status": "Available",
+    "size": 1417
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sparse.toy_history",
+    "node_id": "4b5a5177",
+    "status": "Available",
+    "size": 322
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.models.squeeze_16",
+    "node_id": "2133bb33",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.data",
+    "node_id": "93d1bc95",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.training",
+    "node_id": "fab7c76c",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "squeeze_16.fit",
+    "node_id": "93d23c9c",
+    "duration": 1.2888717080058996,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "squeeze_16.tx_model",
+    "node_id": "8ec26939",
+    "status": "Available",
+    "size": 610620
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "squeeze_16.tx_history",
+    "node_id": "285dafc6",
+    "status": "Available",
+    "size": 1410
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.models.squeeze_64",
+    "node_id": "be942675",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.data",
+    "node_id": "93d1bc95",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.training",
+    "node_id": "fab7c76c",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "squeeze_64.fit",
+    "node_id": "41c631c4",
+    "duration": 1.5011567500187084,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "squeeze_64.tx_model",
+    "node_id": "9255aea4",
+    "status": "Available",
+    "size": 709332
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "squeeze_64.tx_history",
+    "node_id": "555f1fe8",
+    "status": "Available",
+    "size": 1412
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.models.very_sparse",
+    "node_id": "a6e43223",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.data",
+    "node_id": "ef29d317",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.training",
+    "node_id": "a46606cb",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "very_sparse.fit",
+    "node_id": "06beca46",
+    "duration": 0.19443562501692213,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "very_sparse.toy_model",
+    "node_id": "5f2cae53",
+    "status": "Available",
+    "size": 1417
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "very_sparse.toy_history",
+    "node_id": "61f4d646",
+    "status": "Available",
+    "size": 335
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "correlated.toy_model",
+    "node_id": "4efed872",
+    "status": "Available",
+    "size": 1416
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.analysis",
+    "node_id": "a5ac4f99",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "correlated.evaluate",
+    "node_id": "7d1d6197",
+    "duration": 0.0016098750056698918,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "correlated.toy_metrics",
+    "node_id": "716ded2e",
+    "status": "Available",
+    "size": 486
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "correlated.toy_metrics_mlflow",
+    "node_id": "0e2978ce",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "correlated.toy_model",
+    "node_id": "4efed872",
+    "status": "Available",
+    "size": 1416
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "correlated.toy_history",
+    "node_id": "e0aa6468",
+    "status": "Available",
+    "size": 324
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.analysis",
+    "node_id": "a5ac4f99",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "correlated.figures",
+    "node_id": "28a954c9",
+    "duration": 0.03923887500423007,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "correlated.toy_figures",
+    "node_id": "1c7e787b",
+    "status": "Available",
+    "size": 160
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "dense.toy_model",
+    "node_id": "b3e56e37",
+    "status": "Available",
+    "size": 1417
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.analysis",
+    "node_id": "a5ac4f99",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "dense.evaluate",
+    "node_id": "2c0870e1",
+    "duration": 0.0009077080176211894,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "dense.toy_metrics",
+    "node_id": "c7b89a45",
+    "status": "Available",
+    "size": 487
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "dense.toy_metrics_mlflow",
+    "node_id": "9fc24227",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "dense.toy_model",
+    "node_id": "b3e56e37",
+    "status": "Available",
+    "size": 1417
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "dense.toy_history",
+    "node_id": "e3006d78",
+    "status": "Available",
+    "size": 320
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.analysis",
+    "node_id": "a5ac4f99",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "dense.figures",
+    "node_id": "cfa4c7cb",
+    "duration": 0.015267709008185193,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "dense.toy_figures",
+    "node_id": "90d5b8f0",
+    "status": "Available",
+    "size": 160
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "grok.tx_model",
+    "node_id": "13e8497b",
+    "status": "Available",
+    "size": 1630445
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.analysis",
+    "node_id": "7a0afe44",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "grok.mechanics",
+    "node_id": "9368480b",
+    "duration": 0.5464691670204047,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "grok.tx_mechanics",
+    "node_id": "aa39dadc",
+    "status": "Available",
+    "size": 17342
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "hierarchical.toy_model",
+    "node_id": "28490c67",
+    "status": "Available",
+    "size": 1920
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.analysis",
+    "node_id": "a5ac4f99",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "hierarchical.evaluate",
+    "node_id": "b59908d9",
+    "duration": 0.0010419579921290278,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "hierarchical.toy_metrics",
+    "node_id": "7097795a",
+    "status": "Available",
+    "size": 475
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "hierarchical.toy_metrics_mlflow",
+    "node_id": "9beacce3",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "hierarchical.toy_model",
+    "node_id": "28490c67",
+    "status": "Available",
+    "size": 1920
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "hierarchical.toy_history",
+    "node_id": "0e9729de",
+    "status": "Available",
+    "size": 322
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.analysis",
+    "node_id": "a5ac4f99",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "hierarchical.figures",
+    "node_id": "0eacb24e",
+    "duration": 0.015266708011040464,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "hierarchical.toy_figures",
+    "node_id": "650fa6b9",
+    "status": "Available",
+    "size": 160
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "linear.toy_model",
+    "node_id": "9b0f9a08",
+    "status": "Available",
+    "size": 1417
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.analysis",
+    "node_id": "a5ac4f99",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "linear.evaluate",
+    "node_id": "dee22eb8",
+    "duration": 0.0009826250025071204,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "linear.toy_metrics",
+    "node_id": "271beb16",
+    "status": "Available",
+    "size": 490
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "linear.toy_metrics_mlflow",
+    "node_id": "04ec72f8",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "linear.toy_model",
+    "node_id": "9b0f9a08",
+    "status": "Available",
+    "size": 1417
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "linear.toy_history",
+    "node_id": "9b54a846",
+    "status": "Available",
+    "size": 318
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.analysis",
+    "node_id": "a5ac4f99",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "linear.figures",
+    "node_id": "3e235f85",
+    "duration": 0.01420570898335427,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "linear.toy_figures",
+    "node_id": "ec1d44cb",
+    "status": "Available",
+    "size": 160
   },
   {
     "event": "after_dataset_loaded",
     "dataset": "no_decay.tx_model",
     "node_id": "0cb0f7e6",
     "status": "Available",
-    "size": 2722012
+    "size": 1630445
   },
   {
     "event": "after_dataset_loaded",
@@ -63,7 +749,7 @@
     "event": "after_node_run",
     "node": "no_decay.mechanics",
     "node_id": "d4e6a3fc",
-    "duration": 99.04415049999989,
+    "duration": 0.5636995839886367,
     "status": "success"
   },
   {
@@ -71,28 +757,1195 @@
     "dataset": "no_decay.tx_mechanics",
     "node_id": "d31f3b1a",
     "status": "Available",
-    "size": 32591
+    "size": 17374
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sparse.toy_model",
+    "node_id": "f9184e19",
+    "status": "Available",
+    "size": 1417
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:sae.data",
+    "node_id": "8873a188",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "sample_activations",
+    "node_id": "a1c43eea",
+    "duration": 0.0022551250003743917,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sae_acts",
+    "node_id": "0f10e801",
+    "status": "Available",
+    "size": 500693
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "hierarchical.toy_model",
+    "node_id": "28490c67",
+    "status": "Available",
+    "size": 1920
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.data",
+    "node_id": "7c1b459e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "sample_hierarchical_activations",
+    "node_id": "e12062cc",
+    "duration": 0.0026984580035787076,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_acts",
+    "node_id": "4c351703",
+    "status": "Available",
+    "size": 560947
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sparse.toy_model",
+    "node_id": "f9184e19",
+    "status": "Available",
+    "size": 1417
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.data",
+    "node_id": "73e2971c",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "sample_probe_sets",
+    "node_id": "5d94ae02",
+    "duration": 0.0034914580173790455,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "probe_sets",
+    "node_id": "9ed8378b",
+    "status": "Available",
+    "size": 600895
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sparse.toy_model",
+    "node_id": "f9184e19",
+    "status": "Available",
+    "size": 1417
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.analysis",
+    "node_id": "a5ac4f99",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "sparse.evaluate",
+    "node_id": "e46e3d85",
+    "duration": 0.0008581669826526195,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sparse.toy_metrics",
+    "node_id": "e7056d41",
+    "status": "Available",
+    "size": 471
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sparse.toy_metrics_mlflow",
+    "node_id": "afd3afa2",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sparse.toy_model",
+    "node_id": "f9184e19",
+    "status": "Available",
+    "size": 1417
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sparse.toy_history",
+    "node_id": "4b5a5177",
+    "status": "Available",
+    "size": 322
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.analysis",
+    "node_id": "a5ac4f99",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "sparse.figures",
+    "node_id": "07b05216",
+    "duration": 0.014679582993267104,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sparse.toy_figures",
+    "node_id": "ca0a0edf",
+    "status": "Available",
+    "size": 160
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_16.tx_model",
+    "node_id": "8ec26939",
+    "status": "Available",
+    "size": 610620
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.analysis",
+    "node_id": "7a0afe44",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "squeeze_16.mechanics",
+    "node_id": "fa2fe46e",
+    "duration": 0.1800765420193784,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "squeeze_16.tx_mechanics",
+    "node_id": "757355c1",
+    "status": "Available",
+    "size": 1630
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_64.tx_model",
+    "node_id": "9255aea4",
+    "status": "Available",
+    "size": 709332
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.analysis",
+    "node_id": "7a0afe44",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "squeeze_64.mechanics",
+    "node_id": "f482c99b",
+    "duration": 0.2800226249964908,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "squeeze_64.tx_mechanics",
+    "node_id": "8ffa83ce",
+    "status": "Available",
+    "size": 3106
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "very_sparse.toy_model",
+    "node_id": "5f2cae53",
+    "status": "Available",
+    "size": 1417
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.analysis",
+    "node_id": "a5ac4f99",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "very_sparse.evaluate",
+    "node_id": "c3c9beff",
+    "duration": 0.0011123750009573996,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "very_sparse.toy_metrics",
+    "node_id": "6fd62750",
+    "status": "Available",
+    "size": 486
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "very_sparse.toy_metrics_mlflow",
+    "node_id": "893e95b7",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "very_sparse.toy_model",
+    "node_id": "5f2cae53",
+    "status": "Available",
+    "size": 1417
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "very_sparse.toy_history",
+    "node_id": "61f4d646",
+    "status": "Available",
+    "size": 335
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:toy.analysis",
+    "node_id": "a5ac4f99",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "very_sparse.figures",
+    "node_id": "03a84e8e",
+    "duration": 0.01549900000100024,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "very_sparse.toy_figures",
+    "node_id": "8c9263e8",
+    "status": "Available",
+    "size": 160
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.models.abs_batch_topk",
+    "node_id": "3b967e33",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_acts",
+    "node_id": "4c351703",
+    "status": "Available",
+    "size": 560947
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.training",
+    "node_id": "06517c81",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_batch_topk.fit",
+    "node_id": "1d7c0e80",
+    "duration": 0.7413470409810543,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_batch_topk.abs_model",
+    "node_id": "f663a4db",
+    "status": "Available",
+    "size": 7232
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_batch_topk.abs_history",
+    "node_id": "188db742",
+    "status": "Available",
+    "size": 316
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_batch_topk.abs_scores",
+    "node_id": "6c66cda8",
+    "status": "Available",
+    "size": 2112
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.models.abs_beta_vae",
+    "node_id": "d67577bd",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_acts",
+    "node_id": "4c351703",
+    "status": "Available",
+    "size": 560947
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.training",
+    "node_id": "06517c81",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_beta_vae.fit",
+    "node_id": "d8d8c0b8",
+    "duration": 1.3999778340221383,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_beta_vae.abs_model",
+    "node_id": "5ac70b28",
+    "status": "Available",
+    "size": 10838
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_beta_vae.abs_history",
+    "node_id": "e127bc5a",
+    "status": "Available",
+    "size": 313
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_beta_vae.abs_scores",
+    "node_id": "8068038e",
+    "status": "Available",
+    "size": 2073
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.models.abs_jumprelu",
+    "node_id": "8243d6ae",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_acts",
+    "node_id": "4c351703",
+    "status": "Available",
+    "size": 560947
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.training",
+    "node_id": "06517c81",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_jumprelu.fit",
+    "node_id": "1d6c65b8",
+    "duration": 0.9244215000071563,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_jumprelu.abs_model",
+    "node_id": "e69c6a27",
+    "status": "Available",
+    "size": 7669
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_jumprelu.abs_history",
+    "node_id": "d8e570d7",
+    "status": "Available",
+    "size": 315
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_jumprelu.abs_scores",
+    "node_id": "707abc77",
+    "status": "Available",
+    "size": 2129
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.models.abs_matryoshka",
+    "node_id": "8f591de6",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_acts",
+    "node_id": "4c351703",
+    "status": "Available",
+    "size": 560947
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.training",
+    "node_id": "06517c81",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_matryoshka.fit",
+    "node_id": "1fcfab43",
+    "duration": 0.8850653750123456,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_matryoshka.abs_model",
+    "node_id": "45674934",
+    "status": "Available",
+    "size": 7251
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_matryoshka.abs_history",
+    "node_id": "c8f6cdb4",
+    "status": "Available",
+    "size": 317
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_matryoshka.abs_scores",
+    "node_id": "2772470d",
+    "status": "Available",
+    "size": 2170
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.models.abs_neurons",
+    "node_id": "50aff394",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_acts",
+    "node_id": "4c351703",
+    "status": "Available",
+    "size": 560947
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.training",
+    "node_id": "06517c81",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_neurons.fit",
+    "node_id": "839598cf",
+    "duration": 0.0016019169997889549,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_neurons.abs_model",
+    "node_id": "d27ac64c",
+    "status": "Available",
+    "size": 102
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_neurons.abs_history",
+    "node_id": "588a2581",
+    "status": "Available",
+    "size": 16
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_neurons.abs_scores",
+    "node_id": "d04dfae4",
+    "status": "Available",
+    "size": 1085
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.models.abs_relu",
+    "node_id": "a984bba9",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_acts",
+    "node_id": "4c351703",
+    "status": "Available",
+    "size": 560947
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.training",
+    "node_id": "06517c81",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_relu.fit",
+    "node_id": "a229b409",
+    "duration": 0.36233283299952745,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_relu.abs_model",
+    "node_id": "03368e84",
+    "status": "Available",
+    "size": 7158
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_relu.abs_history",
+    "node_id": "aaef893c",
+    "status": "Available",
+    "size": 315
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_relu.abs_scores",
+    "node_id": "8803db29",
+    "status": "Available",
+    "size": 2115
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.models.abs_topk",
+    "node_id": "ad7daaad",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_acts",
+    "node_id": "4c351703",
+    "status": "Available",
+    "size": 560947
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:absorption.training",
+    "node_id": "06517c81",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_topk.fit",
+    "node_id": "aacbe9f6",
+    "duration": 0.4993310419959016,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_topk.abs_model",
+    "node_id": "f63abfdb",
+    "status": "Available",
+    "size": 7150
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_topk.abs_history",
+    "node_id": "4dab903d",
+    "status": "Available",
+    "size": 316
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_topk.abs_scores",
+    "node_id": "559d3e6e",
+    "status": "Available",
+    "size": 2148
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:sae.models.batch_topk",
+    "node_id": "8a97c55d",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_acts",
+    "node_id": "0f10e801",
+    "status": "Available",
+    "size": 500693
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:sae.training",
+    "node_id": "fa87c5ef",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "batch_topk.fit",
+    "node_id": "b88fe203",
+    "duration": 0.7451932920084801,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "batch_topk.sae_model",
+    "node_id": "a4ed184b",
+    "status": "Available",
+    "size": 4200
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "batch_topk.sae_history",
+    "node_id": "5fc7e9ab",
+    "status": "Available",
+    "size": 315
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "batch_topk.sae_scores",
+    "node_id": "95a5920d",
+    "status": "Available",
+    "size": 1103
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:sae.models.beta_vae",
+    "node_id": "1b1b357b",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_acts",
+    "node_id": "0f10e801",
+    "status": "Available",
+    "size": 500693
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:sae.training",
+    "node_id": "fa87c5ef",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "beta_vae.fit",
+    "node_id": "889e0633",
+    "duration": 1.198747042013565,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "beta_vae.sae_model",
+    "node_id": "daae38bb",
+    "status": "Available",
+    "size": 6270
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "beta_vae.sae_history",
+    "node_id": "f79e0f8e",
+    "status": "Available",
+    "size": 311
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "beta_vae.sae_scores",
+    "node_id": "eff0d554",
+    "status": "Available",
+    "size": 1091
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "linear.toy_metrics",
+    "node_id": "271beb16",
+    "status": "Available",
+    "size": 490
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "dense.toy_metrics",
+    "node_id": "c7b89a45",
+    "status": "Available",
+    "size": 487
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sparse.toy_metrics",
+    "node_id": "e7056d41",
+    "status": "Available",
+    "size": 471
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "very_sparse.toy_metrics",
+    "node_id": "6fd62750",
+    "status": "Available",
+    "size": 486
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "correlated.toy_metrics",
+    "node_id": "716ded2e",
+    "status": "Available",
+    "size": 486
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "hierarchical.toy_metrics",
+    "node_id": "7097795a",
+    "status": "Available",
+    "size": 475
+  },
+  {
+    "event": "after_node_run",
+    "node": "compare_toy_models",
+    "node_id": "32aaeddc",
+    "duration": 0.017596624995348975,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "toy_leaderboard",
+    "node_id": "e5a8b8be",
+    "status": "Available",
+    "size": 1397
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "toy_findings",
+    "node_id": "a19e9635",
+    "status": "Available",
+    "size": 635
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "toy_comparison_figures",
+    "node_id": "981747b0",
+    "status": "Available",
+    "size": 96
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "correlated.toy_metrics",
+    "node_id": "716ded2e",
+    "status": "Available",
+    "size": 486
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.toy.correlated",
+    "node_id": "f96454d7",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "correlated.reconcile",
+    "node_id": "2329a699",
+    "duration": 0.002205041004344821,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "correlated.toy_reconciliation",
+    "node_id": "7d41efc0",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "dense.toy_metrics",
+    "node_id": "c7b89a45",
+    "status": "Available",
+    "size": 487
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.toy.dense",
+    "node_id": "d824309f",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "dense.reconcile",
+    "node_id": "99575b78",
+    "duration": 0.002648166992003098,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "dense.toy_reconciliation",
+    "node_id": "f1f3dbcc",
+    "status": "Available",
+    "size": 360
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "grok.tx_history",
+    "node_id": "f878f271",
+    "status": "Available",
+    "size": 1423
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "grok.tx_mechanics",
+    "node_id": "aa39dadc",
+    "status": "Available",
+    "size": 17342
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "grok.tx_model",
+    "node_id": "13e8497b",
+    "status": "Available",
+    "size": 1630445
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.analysis",
+    "node_id": "7a0afe44",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "grok.evaluate",
+    "node_id": "9826d131",
+    "duration": 0.0008720000041648746,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "grok.tx_metrics",
+    "node_id": "fd9b8115",
+    "status": "Available",
+    "size": 622
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "grok.tx_metrics_mlflow",
+    "node_id": "de93f780",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "grok.tx_history",
+    "node_id": "f878f271",
+    "status": "Available",
+    "size": 1423
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "grok.tx_mechanics",
+    "node_id": "aa39dadc",
+    "status": "Available",
+    "size": 17342
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "grok.tx_model",
+    "node_id": "13e8497b",
+    "status": "Available",
+    "size": 1630445
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.analysis",
+    "node_id": "7a0afe44",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "grok.figures",
+    "node_id": "a059a2bd",
+    "duration": 0.02233733399771154,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "grok.tx_figures",
+    "node_id": "9dc90a34",
+    "status": "Available",
+    "size": 192
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "hierarchical.toy_metrics",
+    "node_id": "7097795a",
+    "status": "Available",
+    "size": 475
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.toy.hierarchical",
+    "node_id": "328128dd",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "hierarchical.reconcile",
+    "node_id": "adbedea1",
+    "duration": 0.0022435419959947467,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "hierarchical.toy_reconciliation",
+    "node_id": "6615bd07",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:sae.models.jumprelu",
+    "node_id": "45666851",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_acts",
+    "node_id": "0f10e801",
+    "status": "Available",
+    "size": 500693
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:sae.training",
+    "node_id": "fa87c5ef",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "jumprelu.fit",
+    "node_id": "c656ea54",
+    "duration": 0.8781219160009641,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "jumprelu.sae_model",
+    "node_id": "bd3d4e26",
+    "status": "Available",
+    "size": 4573
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "jumprelu.sae_history",
+    "node_id": "5f15f859",
+    "status": "Available",
+    "size": 313
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "jumprelu.sae_scores",
+    "node_id": "d98f1d2e",
+    "status": "Available",
+    "size": 1102
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "linear.toy_metrics",
+    "node_id": "271beb16",
+    "status": "Available",
+    "size": 490
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.toy.linear",
+    "node_id": "788a04df",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "linear.reconcile",
+    "node_id": "bf42f866",
+    "duration": 0.0027953330136369914,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "linear.toy_reconciliation",
+    "node_id": "067ed116",
+    "status": "Available",
+    "size": 356
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:sae.models.matryoshka",
+    "node_id": "e04edf71",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_acts",
+    "node_id": "0f10e801",
+    "status": "Available",
+    "size": 500693
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:sae.training",
+    "node_id": "fa87c5ef",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "matryoshka.fit",
+    "node_id": "0975a2b0",
+    "duration": 0.898905250011012,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "matryoshka.sae_model",
+    "node_id": "d1bb8f9e",
+    "status": "Available",
+    "size": 4219
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "matryoshka.sae_history",
+    "node_id": "d053e316",
+    "status": "Available",
+    "size": 315
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "matryoshka.sae_scores",
+    "node_id": "3dd6bb57",
+    "status": "Available",
+    "size": 1103
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:sae.models.neurons",
+    "node_id": "9de13e3a",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_acts",
+    "node_id": "0f10e801",
+    "status": "Available",
+    "size": 500693
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:sae.training",
+    "node_id": "fa87c5ef",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "neurons.fit",
+    "node_id": "929b9d34",
+    "duration": 0.0011846660054288805,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neurons.sae_model",
+    "node_id": "70806188",
+    "status": "Available",
+    "size": 102
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neurons.sae_history",
+    "node_id": "a1cb2a79",
+    "status": "Available",
+    "size": 16
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neurons.sae_scores",
+    "node_id": "e4a9f15f",
+    "status": "Available",
+    "size": 563
   },
   {
     "event": "after_dataset_loaded",
     "dataset": "no_decay.tx_history",
     "node_id": "fdd86ce2",
     "status": "Available",
-    "size": 104701
+    "size": 1425
   },
   {
     "event": "after_dataset_loaded",
     "dataset": "no_decay.tx_mechanics",
     "node_id": "d31f3b1a",
     "status": "Available",
-    "size": 32591
+    "size": 17374
   },
   {
     "event": "after_dataset_loaded",
     "dataset": "no_decay.tx_model",
     "node_id": "0cb0f7e6",
     "status": "Available",
-    "size": 2722012
+    "size": 1630445
   },
   {
     "event": "after_dataset_loaded",
@@ -105,7 +1958,7 @@
     "event": "after_node_run",
     "node": "no_decay.evaluate",
     "node_id": "1b5a48db",
-    "duration": 0.0010999589994753478,
+    "duration": 0.0010308340133633465,
     "status": "success"
   },
   {
@@ -113,7 +1966,7 @@
     "dataset": "no_decay.tx_metrics",
     "node_id": "719b49b1",
     "status": "Available",
-    "size": 595
+    "size": 621
   },
   {
     "event": "after_dataset_saved",
@@ -127,21 +1980,21 @@
     "dataset": "no_decay.tx_history",
     "node_id": "fdd86ce2",
     "status": "Available",
-    "size": 104701
+    "size": 1425
   },
   {
     "event": "after_dataset_loaded",
     "dataset": "no_decay.tx_mechanics",
     "node_id": "d31f3b1a",
     "status": "Available",
-    "size": 32591
+    "size": 17374
   },
   {
     "event": "after_dataset_loaded",
     "dataset": "no_decay.tx_model",
     "node_id": "0cb0f7e6",
     "status": "Available",
-    "size": 2722012
+    "size": 1630445
   },
   {
     "event": "after_dataset_loaded",
@@ -154,7 +2007,7 @@
     "event": "after_node_run",
     "node": "no_decay.figures",
     "node_id": "c0b8689c",
-    "duration": 0.059081540999613935,
+    "duration": 0.02239304198883474,
     "status": "success"
   },
   {
@@ -166,10 +2019,1499 @@
   },
   {
     "event": "after_dataset_loaded",
+    "dataset": "params:sae.models.relu",
+    "node_id": "227a0a00",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_acts",
+    "node_id": "0f10e801",
+    "status": "Available",
+    "size": 500693
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:sae.training",
+    "node_id": "fa87c5ef",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "relu.fit",
+    "node_id": "c0d1e7e1",
+    "duration": 0.37396887500653975,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "relu.sae_model",
+    "node_id": "132c3f3a",
+    "status": "Available",
+    "size": 4126
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "relu.sae_history",
+    "node_id": "de0f5b56",
+    "status": "Available",
+    "size": 311
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "relu.sae_scores",
+    "node_id": "bc6955d9",
+    "status": "Available",
+    "size": 1085
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sparse.toy_metrics",
+    "node_id": "e7056d41",
+    "status": "Available",
+    "size": 471
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.toy.sparse",
+    "node_id": "3327ac73",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "sparse.reconcile",
+    "node_id": "504603b9",
+    "duration": 0.002348083013202995,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sparse.toy_reconciliation",
+    "node_id": "2c196e44",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_16.tx_history",
+    "node_id": "285dafc6",
+    "status": "Available",
+    "size": 1410
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_16.tx_mechanics",
+    "node_id": "757355c1",
+    "status": "Available",
+    "size": 1630
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_16.tx_model",
+    "node_id": "8ec26939",
+    "status": "Available",
+    "size": 610620
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.analysis",
+    "node_id": "7a0afe44",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "squeeze_16.evaluate",
+    "node_id": "b7090216",
+    "duration": 0.001013041997794062,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "squeeze_16.tx_metrics",
+    "node_id": "808ba828",
+    "status": "Available",
+    "size": 589
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "squeeze_16.tx_metrics_mlflow",
+    "node_id": "272572bd",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_16.tx_history",
+    "node_id": "285dafc6",
+    "status": "Available",
+    "size": 1410
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_16.tx_mechanics",
+    "node_id": "757355c1",
+    "status": "Available",
+    "size": 1630
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_16.tx_model",
+    "node_id": "8ec26939",
+    "status": "Available",
+    "size": 610620
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.analysis",
+    "node_id": "7a0afe44",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "squeeze_16.figures",
+    "node_id": "57161c5a",
+    "duration": 0.02280350000364706,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "squeeze_16.tx_figures",
+    "node_id": "e0dbac56",
+    "status": "Available",
+    "size": 192
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_64.tx_history",
+    "node_id": "555f1fe8",
+    "status": "Available",
+    "size": 1412
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_64.tx_mechanics",
+    "node_id": "8ffa83ce",
+    "status": "Available",
+    "size": 3106
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_64.tx_model",
+    "node_id": "9255aea4",
+    "status": "Available",
+    "size": 709332
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.analysis",
+    "node_id": "7a0afe44",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "squeeze_64.evaluate",
+    "node_id": "cd9edeef",
+    "duration": 0.0008714169962331653,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "squeeze_64.tx_metrics",
+    "node_id": "a4d7df66",
+    "status": "Available",
+    "size": 598
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "squeeze_64.tx_metrics_mlflow",
+    "node_id": "328b46e9",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_64.tx_history",
+    "node_id": "555f1fe8",
+    "status": "Available",
+    "size": 1412
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_64.tx_mechanics",
+    "node_id": "8ffa83ce",
+    "status": "Available",
+    "size": 3106
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_64.tx_model",
+    "node_id": "9255aea4",
+    "status": "Available",
+    "size": 709332
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:transformer.analysis",
+    "node_id": "7a0afe44",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "squeeze_64.figures",
+    "node_id": "f5422a7e",
+    "duration": 0.023581082990858704,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "squeeze_64.tx_figures",
+    "node_id": "5f52a50f",
+    "status": "Available",
+    "size": 192
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:sae.models.topk",
+    "node_id": "5b313a29",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_acts",
+    "node_id": "0f10e801",
+    "status": "Available",
+    "size": 500693
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:sae.training",
+    "node_id": "fa87c5ef",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "topk.fit",
+    "node_id": "769fa14d",
+    "duration": 0.5535686660150532,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "topk.sae_model",
+    "node_id": "6df8a596",
+    "status": "Available",
+    "size": 4118
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "topk.sae_history",
+    "node_id": "7389130a",
+    "status": "Available",
+    "size": 318
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "topk.sae_scores",
+    "node_id": "85537c3e",
+    "status": "Available",
+    "size": 1099
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "very_sparse.toy_metrics",
+    "node_id": "6fd62750",
+    "status": "Available",
+    "size": 486
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.toy.very_sparse",
+    "node_id": "0cfd32c7",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "very_sparse.reconcile",
+    "node_id": "efa349aa",
+    "duration": 0.0021330000017769635,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "very_sparse.toy_reconciliation",
+    "node_id": "b3816b39",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_batch_topk.abs_scores",
+    "node_id": "6c66cda8",
+    "status": "Available",
+    "size": 2112
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_batch_topk.abs_model",
+    "node_id": "f663a4db",
+    "status": "Available",
+    "size": 7232
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_batch_topk.evaluate",
+    "node_id": "85fa7a0b",
+    "duration": 0.0008257080044131726,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_batch_topk.abs_metrics",
+    "node_id": "a87d6e86",
+    "status": "Available",
+    "size": 722
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_batch_topk.abs_metrics_mlflow",
+    "node_id": "30ff9f23",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_batch_topk.abs_scores",
+    "node_id": "6c66cda8",
+    "status": "Available",
+    "size": 2112
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_batch_topk.abs_history",
+    "node_id": "188db742",
+    "status": "Available",
+    "size": 316
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_batch_topk.figures",
+    "node_id": "32503e33",
+    "duration": 0.006488832994364202,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_batch_topk.abs_figures",
+    "node_id": "bb536a04",
+    "status": "Available",
+    "size": 128
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_beta_vae.abs_scores",
+    "node_id": "8068038e",
+    "status": "Available",
+    "size": 2073
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_beta_vae.abs_model",
+    "node_id": "5ac70b28",
+    "status": "Available",
+    "size": 10838
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_beta_vae.evaluate",
+    "node_id": "31c9bae7",
+    "duration": 0.0009620409982744604,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_beta_vae.abs_metrics",
+    "node_id": "0baebce5",
+    "status": "Available",
+    "size": 665
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_beta_vae.abs_metrics_mlflow",
+    "node_id": "7483917d",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_beta_vae.abs_scores",
+    "node_id": "8068038e",
+    "status": "Available",
+    "size": 2073
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_beta_vae.abs_history",
+    "node_id": "e127bc5a",
+    "status": "Available",
+    "size": 313
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_beta_vae.figures",
+    "node_id": "8fef8349",
+    "duration": 0.007335834001423791,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_beta_vae.abs_figures",
+    "node_id": "b837d6cd",
+    "status": "Available",
+    "size": 128
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_jumprelu.abs_scores",
+    "node_id": "707abc77",
+    "status": "Available",
+    "size": 2129
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_jumprelu.abs_model",
+    "node_id": "e69c6a27",
+    "status": "Available",
+    "size": 7669
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_jumprelu.evaluate",
+    "node_id": "d6b36f4b",
+    "duration": 0.0008066660084296018,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_jumprelu.abs_metrics",
+    "node_id": "6dbacca5",
+    "status": "Available",
+    "size": 698
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_jumprelu.abs_metrics_mlflow",
+    "node_id": "ce3748be",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_jumprelu.abs_scores",
+    "node_id": "707abc77",
+    "status": "Available",
+    "size": 2129
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_jumprelu.abs_history",
+    "node_id": "d8e570d7",
+    "status": "Available",
+    "size": 315
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_jumprelu.figures",
+    "node_id": "1ef3cc70",
+    "duration": 0.006339040992315859,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_jumprelu.abs_figures",
+    "node_id": "80c422cd",
+    "status": "Available",
+    "size": 128
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_matryoshka.abs_scores",
+    "node_id": "2772470d",
+    "status": "Available",
+    "size": 2170
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_matryoshka.abs_model",
+    "node_id": "45674934",
+    "status": "Available",
+    "size": 7251
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_matryoshka.evaluate",
+    "node_id": "5172a8bd",
+    "duration": 0.0008249589882325381,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_matryoshka.abs_metrics",
+    "node_id": "62f7f8d4",
+    "status": "Available",
+    "size": 714
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_matryoshka.abs_metrics_mlflow",
+    "node_id": "111c4dfd",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_matryoshka.abs_scores",
+    "node_id": "2772470d",
+    "status": "Available",
+    "size": 2170
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_matryoshka.abs_history",
+    "node_id": "c8f6cdb4",
+    "status": "Available",
+    "size": 317
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_matryoshka.figures",
+    "node_id": "eae33eb7",
+    "duration": 0.006582041998626664,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_matryoshka.abs_figures",
+    "node_id": "df6e7b6c",
+    "status": "Available",
+    "size": 128
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_neurons.abs_scores",
+    "node_id": "d04dfae4",
+    "status": "Available",
+    "size": 1085
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_neurons.abs_model",
+    "node_id": "d27ac64c",
+    "status": "Available",
+    "size": 102
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_neurons.evaluate",
+    "node_id": "6408cb48",
+    "duration": 0.0006977909943088889,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_neurons.abs_metrics",
+    "node_id": "4c9975c3",
+    "status": "Available",
+    "size": 520
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_neurons.abs_metrics_mlflow",
+    "node_id": "be202916",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_neurons.abs_scores",
+    "node_id": "d04dfae4",
+    "status": "Available",
+    "size": 1085
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_neurons.abs_history",
+    "node_id": "588a2581",
+    "status": "Available",
+    "size": 16
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_neurons.figures",
+    "node_id": "8b37a778",
+    "duration": 0.0036037079989910126,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_neurons.abs_figures",
+    "node_id": "aaeff37f",
+    "status": "Available",
+    "size": 96
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_relu.abs_scores",
+    "node_id": "8803db29",
+    "status": "Available",
+    "size": 2115
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_relu.abs_model",
+    "node_id": "03368e84",
+    "status": "Available",
+    "size": 7158
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_relu.evaluate",
+    "node_id": "d3c09781",
+    "duration": 0.0009113750129472464,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_relu.abs_metrics",
+    "node_id": "329c0532",
+    "status": "Available",
+    "size": 715
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_relu.abs_metrics_mlflow",
+    "node_id": "11da69cd",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_relu.abs_scores",
+    "node_id": "8803db29",
+    "status": "Available",
+    "size": 2115
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_relu.abs_history",
+    "node_id": "aaef893c",
+    "status": "Available",
+    "size": 315
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_relu.figures",
+    "node_id": "ca7436d4",
+    "duration": 0.0065018750028684735,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_relu.abs_figures",
+    "node_id": "1c56d5e5",
+    "status": "Available",
+    "size": 128
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_topk.abs_scores",
+    "node_id": "559d3e6e",
+    "status": "Available",
+    "size": 2148
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_topk.abs_model",
+    "node_id": "f63abfdb",
+    "status": "Available",
+    "size": 7150
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_topk.evaluate",
+    "node_id": "f4342f14",
+    "duration": 0.0007562079990748316,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_topk.abs_metrics",
+    "node_id": "0ca4cbcb",
+    "status": "Available",
+    "size": 677
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_topk.abs_metrics_mlflow",
+    "node_id": "f6b30b78",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_topk.abs_scores",
+    "node_id": "559d3e6e",
+    "status": "Available",
+    "size": 2148
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_topk.abs_history",
+    "node_id": "4dab903d",
+    "status": "Available",
+    "size": 316
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_topk.figures",
+    "node_id": "1d2d094e",
+    "duration": 0.00705099999322556,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_topk.abs_figures",
+    "node_id": "48c2ed23",
+    "status": "Available",
+    "size": 128
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "batch_topk.sae_scores",
+    "node_id": "95a5920d",
+    "status": "Available",
+    "size": 1103
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "batch_topk.sae_model",
+    "node_id": "a4ed184b",
+    "status": "Available",
+    "size": 4200
+  },
+  {
+    "event": "after_node_run",
+    "node": "batch_topk.evaluate",
+    "node_id": "74adcaa1",
+    "duration": 0.0007574589981231838,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "batch_topk.sae_metrics",
+    "node_id": "d9141923",
+    "status": "Available",
+    "size": 474
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "batch_topk.sae_metrics_mlflow",
+    "node_id": "71203372",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "batch_topk.sae_scores",
+    "node_id": "95a5920d",
+    "status": "Available",
+    "size": 1103
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "batch_topk.sae_history",
+    "node_id": "5fc7e9ab",
+    "status": "Available",
+    "size": 315
+  },
+  {
+    "event": "after_node_run",
+    "node": "batch_topk.figures",
+    "node_id": "b654b9b6",
+    "duration": 0.006758665986126289,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "batch_topk.sae_figures",
+    "node_id": "0d06eaf9",
+    "status": "Available",
+    "size": 128
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.models.batch_topk_k1",
+    "node_id": "6ed7799d",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "probe_sets",
+    "node_id": "9ed8378b",
+    "status": "Available",
+    "size": 600895
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "batch_topk.sae_model",
+    "node_id": "a4ed184b",
+    "status": "Available",
+    "size": 4200
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.data",
+    "node_id": "73e2971c",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "batch_topk_k1.fit",
+    "node_id": "af1c8b4c",
+    "duration": 0.08841175000998192,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "batch_topk_k1.probe_rows",
+    "node_id": "ba7c76b7",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "beta_vae.sae_scores",
+    "node_id": "eff0d554",
+    "status": "Available",
+    "size": 1091
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "beta_vae.sae_model",
+    "node_id": "daae38bb",
+    "status": "Available",
+    "size": 6270
+  },
+  {
+    "event": "after_node_run",
+    "node": "beta_vae.evaluate",
+    "node_id": "403337e7",
+    "duration": 0.0009090829989872873,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "beta_vae.sae_metrics",
+    "node_id": "b525795b",
+    "status": "Available",
+    "size": 431
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "beta_vae.sae_metrics_mlflow",
+    "node_id": "981265b0",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "beta_vae.sae_scores",
+    "node_id": "eff0d554",
+    "status": "Available",
+    "size": 1091
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "beta_vae.sae_history",
+    "node_id": "f79e0f8e",
+    "status": "Available",
+    "size": 311
+  },
+  {
+    "event": "after_node_run",
+    "node": "beta_vae.figures",
+    "node_id": "4a57f0d7",
+    "duration": 0.007374125008936971,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "beta_vae.sae_figures",
+    "node_id": "e14926e9",
+    "status": "Available",
+    "size": 128
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.models.beta_vae_k1",
+    "node_id": "8a1b7f33",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "probe_sets",
+    "node_id": "9ed8378b",
+    "status": "Available",
+    "size": 600895
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "beta_vae.sae_model",
+    "node_id": "daae38bb",
+    "status": "Available",
+    "size": 6270
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.data",
+    "node_id": "73e2971c",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "beta_vae_k1.fit",
+    "node_id": "046faf97",
+    "duration": 0.06405258300947025,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "beta_vae_k1.probe_rows",
+    "node_id": "ab866093",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "grok.tx_metrics",
+    "node_id": "fd9b8115",
+    "status": "Available",
+    "size": 622
+  },
+  {
+    "event": "after_dataset_loaded",
     "dataset": "no_decay.tx_metrics",
     "node_id": "719b49b1",
     "status": "Available",
-    "size": 595
+    "size": 621
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_64.tx_metrics",
+    "node_id": "a4d7df66",
+    "status": "Available",
+    "size": 598
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_16.tx_metrics",
+    "node_id": "808ba828",
+    "status": "Available",
+    "size": 589
+  },
+  {
+    "event": "after_node_run",
+    "node": "compare_transformers",
+    "node_id": "7bdade21",
+    "duration": 0.006600166001589969,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "tx_leaderboard",
+    "node_id": "b4a0c194",
+    "status": "Available",
+    "size": 1186
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "tx_findings",
+    "node_id": "0df6bbf4",
+    "status": "Available",
+    "size": 389
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "tx_comparison_figures",
+    "node_id": "0a7a92aa",
+    "status": "Available",
+    "size": 96
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.models.dense_probe",
+    "node_id": "ba56a514",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "probe_sets",
+    "node_id": "9ed8378b",
+    "status": "Available",
+    "size": 600895
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neurons.sae_model",
+    "node_id": "70806188",
+    "status": "Available",
+    "size": 102
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.data",
+    "node_id": "73e2971c",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "dense_probe.fit",
+    "node_id": "138928d9",
+    "duration": 0.07083462501759641,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "dense_probe.probe_rows",
+    "node_id": "aec50487",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "grok.tx_metrics",
+    "node_id": "fd9b8115",
+    "status": "Available",
+    "size": 622
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.transformer.grok",
+    "node_id": "606bb3b8",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "grok.reconcile",
+    "node_id": "260fa8c4",
+    "duration": 0.0037768749753013253,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "grok.tx_reconciliation",
+    "node_id": "d5fd8174",
+    "status": "Available",
+    "size": 809
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "jumprelu.sae_scores",
+    "node_id": "d98f1d2e",
+    "status": "Available",
+    "size": 1102
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "jumprelu.sae_model",
+    "node_id": "bd3d4e26",
+    "status": "Available",
+    "size": 4573
+  },
+  {
+    "event": "after_node_run",
+    "node": "jumprelu.evaluate",
+    "node_id": "3b90a815",
+    "duration": 0.0007397079898510128,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "jumprelu.sae_metrics",
+    "node_id": "5eb5c755",
+    "status": "Available",
+    "size": 459
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "jumprelu.sae_metrics_mlflow",
+    "node_id": "e4a88280",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "jumprelu.sae_scores",
+    "node_id": "d98f1d2e",
+    "status": "Available",
+    "size": 1102
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "jumprelu.sae_history",
+    "node_id": "5f15f859",
+    "status": "Available",
+    "size": 313
+  },
+  {
+    "event": "after_node_run",
+    "node": "jumprelu.figures",
+    "node_id": "21894b19",
+    "duration": 0.00659379200078547,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "jumprelu.sae_figures",
+    "node_id": "61988d0b",
+    "status": "Available",
+    "size": 128
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.models.jumprelu_k1",
+    "node_id": "ce59475d",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "probe_sets",
+    "node_id": "9ed8378b",
+    "status": "Available",
+    "size": 600895
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "jumprelu.sae_model",
+    "node_id": "bd3d4e26",
+    "status": "Available",
+    "size": 4573
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.data",
+    "node_id": "73e2971c",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "jumprelu_k1.fit",
+    "node_id": "395ce4c0",
+    "duration": 0.06509979200200178,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "jumprelu_k1.probe_rows",
+    "node_id": "1a4082ae",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "matryoshka.sae_scores",
+    "node_id": "3dd6bb57",
+    "status": "Available",
+    "size": 1103
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "matryoshka.sae_model",
+    "node_id": "d1bb8f9e",
+    "status": "Available",
+    "size": 4219
+  },
+  {
+    "event": "after_node_run",
+    "node": "matryoshka.evaluate",
+    "node_id": "dd59d2a8",
+    "duration": 0.000738375005312264,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "matryoshka.sae_metrics",
+    "node_id": "926ef499",
+    "status": "Available",
+    "size": 458
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "matryoshka.sae_metrics_mlflow",
+    "node_id": "00b9f224",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "matryoshka.sae_scores",
+    "node_id": "3dd6bb57",
+    "status": "Available",
+    "size": 1103
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "matryoshka.sae_history",
+    "node_id": "d053e316",
+    "status": "Available",
+    "size": 315
+  },
+  {
+    "event": "after_node_run",
+    "node": "matryoshka.figures",
+    "node_id": "8277d5de",
+    "duration": 0.0064837920072022825,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "matryoshka.sae_figures",
+    "node_id": "f89e5e62",
+    "status": "Available",
+    "size": 128
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.models.matryoshka_k1",
+    "node_id": "2c59d747",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "probe_sets",
+    "node_id": "9ed8378b",
+    "status": "Available",
+    "size": 600895
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "matryoshka.sae_model",
+    "node_id": "d1bb8f9e",
+    "status": "Available",
+    "size": 4219
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.data",
+    "node_id": "73e2971c",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "matryoshka_k1.fit",
+    "node_id": "09bd0ff8",
+    "duration": 0.0638475000159815,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "matryoshka_k1.probe_rows",
+    "node_id": "5b5cbf1e",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.models.neuron_k1",
+    "node_id": "2695e6d4",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "probe_sets",
+    "node_id": "9ed8378b",
+    "status": "Available",
+    "size": 600895
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neurons.sae_model",
+    "node_id": "70806188",
+    "status": "Available",
+    "size": 102
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.data",
+    "node_id": "73e2971c",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "neuron_k1.fit",
+    "node_id": "8f8965f4",
+    "duration": 0.06223299997509457,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neuron_k1.probe_rows",
+    "node_id": "81917f6d",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.models.neuron_poles_k1",
+    "node_id": "dff0e92f",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "probe_sets",
+    "node_id": "9ed8378b",
+    "status": "Available",
+    "size": 600895
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neurons.sae_model",
+    "node_id": "70806188",
+    "status": "Available",
+    "size": 102
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.data",
+    "node_id": "73e2971c",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "neuron_poles_k1.fit",
+    "node_id": "da1c6010",
+    "duration": 0.06134829201619141,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neuron_poles_k1.probe_rows",
+    "node_id": "f571f53c",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neurons.sae_scores",
+    "node_id": "e4a9f15f",
+    "status": "Available",
+    "size": 563
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neurons.sae_model",
+    "node_id": "70806188",
+    "status": "Available",
+    "size": 102
+  },
+  {
+    "event": "after_node_run",
+    "node": "neurons.evaluate",
+    "node_id": "8ac06795",
+    "duration": 0.0007149589946493506,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neurons.sae_metrics",
+    "node_id": "38fb5f07",
+    "status": "Available",
+    "size": 327
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neurons.sae_metrics_mlflow",
+    "node_id": "1727b8f9",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neurons.sae_scores",
+    "node_id": "e4a9f15f",
+    "status": "Available",
+    "size": 563
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neurons.sae_history",
+    "node_id": "a1cb2a79",
+    "status": "Available",
+    "size": 16
+  },
+  {
+    "event": "after_node_run",
+    "node": "neurons.figures",
+    "node_id": "338595cf",
+    "duration": 0.004292333003832027,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neurons.sae_figures",
+    "node_id": "215d7beb",
+    "status": "Available",
+    "size": 96
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "no_decay.tx_metrics",
+    "node_id": "719b49b1",
+    "status": "Available",
+    "size": 621
   },
   {
     "event": "after_dataset_loaded",
@@ -188,7 +3530,7 @@
     "event": "after_node_run",
     "node": "no_decay.reconcile",
     "node_id": "91bd2023",
-    "duration": 0.0024848329994711094,
+    "duration": 0.0022088339901529253,
     "status": "success"
   },
   {
@@ -199,7 +3541,1914 @@
     "size": 64
   },
   {
+    "event": "after_dataset_loaded",
+    "dataset": "relu.sae_scores",
+    "node_id": "bc6955d9",
+    "status": "Available",
+    "size": 1085
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "relu.sae_model",
+    "node_id": "132c3f3a",
+    "status": "Available",
+    "size": 4126
+  },
+  {
+    "event": "after_node_run",
+    "node": "relu.evaluate",
+    "node_id": "43a5b345",
+    "duration": 0.000721040996722877,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "relu.sae_metrics",
+    "node_id": "8ddd55b2",
+    "status": "Available",
+    "size": 424
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "relu.sae_metrics_mlflow",
+    "node_id": "81bbb7e7",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "relu.sae_scores",
+    "node_id": "bc6955d9",
+    "status": "Available",
+    "size": 1085
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "relu.sae_history",
+    "node_id": "de0f5b56",
+    "status": "Available",
+    "size": 311
+  },
+  {
+    "event": "after_node_run",
+    "node": "relu.figures",
+    "node_id": "f57b24ea",
+    "duration": 0.006262000009883195,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "relu.sae_figures",
+    "node_id": "b9e4f031",
+    "status": "Available",
+    "size": 128
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.models.sae_k1",
+    "node_id": "ed86ffb0",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "probe_sets",
+    "node_id": "9ed8378b",
+    "status": "Available",
+    "size": 600895
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "topk.sae_model",
+    "node_id": "6df8a596",
+    "status": "Available",
+    "size": 4118
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.data",
+    "node_id": "73e2971c",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "sae_k1.fit",
+    "node_id": "c0257a5f",
+    "duration": 0.062076292000710964,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sae_k1.probe_rows",
+    "node_id": "dda12247",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.models.sae_k5",
+    "node_id": "42534c7e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "probe_sets",
+    "node_id": "9ed8378b",
+    "status": "Available",
+    "size": 600895
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "topk.sae_model",
+    "node_id": "6df8a596",
+    "status": "Available",
+    "size": 4118
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:probing.data",
+    "node_id": "73e2971c",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "sae_k5.fit",
+    "node_id": "abe48328",
+    "duration": 0.07829191701603122,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sae_k5.probe_rows",
+    "node_id": "75b7bfd2",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_16.tx_metrics",
+    "node_id": "808ba828",
+    "status": "Available",
+    "size": 589
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.transformer.squeeze_16",
+    "node_id": "695de3f8",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "squeeze_16.reconcile",
+    "node_id": "176b3e1c",
+    "duration": 0.00246154100750573,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "squeeze_16.tx_reconciliation",
+    "node_id": "4b4945bc",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "squeeze_64.tx_metrics",
+    "node_id": "a4d7df66",
+    "status": "Available",
+    "size": 598
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.transformer.squeeze_64",
+    "node_id": "173d10a1",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "squeeze_64.reconcile",
+    "node_id": "382575f3",
+    "duration": 0.002182541007641703,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "squeeze_64.tx_reconciliation",
+    "node_id": "aa8a8ee7",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "topk.sae_scores",
+    "node_id": "85537c3e",
+    "status": "Available",
+    "size": 1099
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "topk.sae_model",
+    "node_id": "6df8a596",
+    "status": "Available",
+    "size": 4118
+  },
+  {
+    "event": "after_node_run",
+    "node": "topk.evaluate",
+    "node_id": "11ed7e69",
+    "duration": 0.0008772080182097852,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "topk.sae_metrics",
+    "node_id": "9951840e",
+    "status": "Available",
+    "size": 441
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "topk.sae_metrics_mlflow",
+    "node_id": "9f70544c",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "topk.sae_scores",
+    "node_id": "85537c3e",
+    "status": "Available",
+    "size": 1099
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "topk.sae_history",
+    "node_id": "7389130a",
+    "status": "Available",
+    "size": 318
+  },
+  {
+    "event": "after_node_run",
+    "node": "topk.figures",
+    "node_id": "8d940519",
+    "duration": 0.006839082983788103,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "topk.sae_figures",
+    "node_id": "032ef3dc",
+    "status": "Available",
+    "size": 128
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_batch_topk.abs_metrics",
+    "node_id": "a87d6e86",
+    "status": "Available",
+    "size": 722
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.absorption.abs_batch_topk",
+    "node_id": "779853d9",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_batch_topk.reconcile",
+    "node_id": "5d132219",
+    "duration": 0.0025914159778039902,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_batch_topk.abs_reconciliation",
+    "node_id": "3071203d",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_beta_vae.abs_metrics",
+    "node_id": "0baebce5",
+    "status": "Available",
+    "size": 665
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.absorption.abs_beta_vae",
+    "node_id": "38cb8c47",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_beta_vae.reconcile",
+    "node_id": "3a927632",
+    "duration": 0.0021752500033471733,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_beta_vae.abs_reconciliation",
+    "node_id": "fbb7901b",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_jumprelu.abs_metrics",
+    "node_id": "6dbacca5",
+    "status": "Available",
+    "size": 698
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.absorption.abs_jumprelu",
+    "node_id": "fa799752",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_jumprelu.reconcile",
+    "node_id": "274e8cac",
+    "duration": 0.0021326249989215285,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_jumprelu.abs_reconciliation",
+    "node_id": "def5cdd4",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_matryoshka.abs_metrics",
+    "node_id": "62f7f8d4",
+    "status": "Available",
+    "size": 714
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.absorption.abs_matryoshka",
+    "node_id": "4e125a45",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_matryoshka.reconcile",
+    "node_id": "12acd5c8",
+    "duration": 0.0022543329978361726,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_matryoshka.abs_reconciliation",
+    "node_id": "2b3df76d",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_neurons.abs_metrics",
+    "node_id": "4c9975c3",
+    "status": "Available",
+    "size": 520
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.absorption.abs_neurons",
+    "node_id": "9d5cbb1a",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_neurons.reconcile",
+    "node_id": "fa220ec4",
+    "duration": 0.002107249980326742,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_neurons.abs_reconciliation",
+    "node_id": "d1eeb200",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_relu.abs_metrics",
+    "node_id": "329c0532",
+    "status": "Available",
+    "size": 715
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.absorption.abs_relu",
+    "node_id": "85219913",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_relu.reconcile",
+    "node_id": "70cd926c",
+    "duration": 0.00201424999977462,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_relu.abs_reconciliation",
+    "node_id": "96e9e796",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_topk.abs_metrics",
+    "node_id": "0ca4cbcb",
+    "status": "Available",
+    "size": 677
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.absorption.abs_topk",
+    "node_id": "4d2584a3",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "abs_topk.reconcile",
+    "node_id": "9b338993",
+    "duration": 0.002287708019139245,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_topk.abs_reconciliation",
+    "node_id": "b0a547d7",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "batch_topk.sae_metrics",
+    "node_id": "d9141923",
+    "status": "Available",
+    "size": 474
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.sae.batch_topk",
+    "node_id": "b8a29127",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "batch_topk.reconcile",
+    "node_id": "34a4e7ff",
+    "duration": 0.0023216249828692526,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "batch_topk.sae_reconciliation",
+    "node_id": "19233228",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "batch_topk_k1.probe_rows",
+    "node_id": "ba7c76b7",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "batch_topk_k1.evaluate",
+    "node_id": "64d2f010",
+    "duration": 0.002723292011069134,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "batch_topk_k1.probe_metrics",
+    "node_id": "93900d99",
+    "status": "Available",
+    "size": 184
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "batch_topk_k1.probe_metrics_mlflow",
+    "node_id": "7fb36b95",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "batch_topk_k1.probe_rows",
+    "node_id": "ba7c76b7",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "batch_topk_k1.figures",
+    "node_id": "ef4d537a",
+    "duration": 0.004616249992977828,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "batch_topk_k1.probe_figures",
+    "node_id": "37850795",
+    "status": "Available",
+    "size": 96
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "beta_vae.sae_metrics",
+    "node_id": "b525795b",
+    "status": "Available",
+    "size": 431
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.sae.beta_vae",
+    "node_id": "17886042",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "beta_vae.reconcile",
+    "node_id": "3efa45e7",
+    "duration": 0.002444625017233193,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "beta_vae.sae_reconciliation",
+    "node_id": "f8c275de",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "beta_vae_k1.probe_rows",
+    "node_id": "ab866093",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "beta_vae_k1.evaluate",
+    "node_id": "37715dab",
+    "duration": 0.00112749999971129,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "beta_vae_k1.probe_metrics",
+    "node_id": "f6a271ec",
+    "status": "Available",
+    "size": 184
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "beta_vae_k1.probe_metrics_mlflow",
+    "node_id": "114c6a99",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "beta_vae_k1.probe_rows",
+    "node_id": "ab866093",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "beta_vae_k1.figures",
+    "node_id": "baf7de25",
+    "duration": 0.004427042003953829,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "beta_vae_k1.probe_figures",
+    "node_id": "1de30b89",
+    "status": "Available",
+    "size": 96
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_neurons.abs_metrics",
+    "node_id": "4c9975c3",
+    "status": "Available",
+    "size": 520
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_beta_vae.abs_metrics",
+    "node_id": "0baebce5",
+    "status": "Available",
+    "size": 665
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_relu.abs_metrics",
+    "node_id": "329c0532",
+    "status": "Available",
+    "size": 715
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_topk.abs_metrics",
+    "node_id": "0ca4cbcb",
+    "status": "Available",
+    "size": 677
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_batch_topk.abs_metrics",
+    "node_id": "a87d6e86",
+    "status": "Available",
+    "size": 722
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_jumprelu.abs_metrics",
+    "node_id": "6dbacca5",
+    "status": "Available",
+    "size": 698
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_matryoshka.abs_metrics",
+    "node_id": "62f7f8d4",
+    "status": "Available",
+    "size": 714
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_neurons.abs_scores",
+    "node_id": "d04dfae4",
+    "status": "Available",
+    "size": 1085
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_beta_vae.abs_scores",
+    "node_id": "8068038e",
+    "status": "Available",
+    "size": 2073
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_relu.abs_scores",
+    "node_id": "8803db29",
+    "status": "Available",
+    "size": 2115
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_topk.abs_scores",
+    "node_id": "559d3e6e",
+    "status": "Available",
+    "size": 2148
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_batch_topk.abs_scores",
+    "node_id": "6c66cda8",
+    "status": "Available",
+    "size": 2112
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_jumprelu.abs_scores",
+    "node_id": "707abc77",
+    "status": "Available",
+    "size": 2129
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "abs_matryoshka.abs_scores",
+    "node_id": "2772470d",
+    "status": "Available",
+    "size": 2170
+  },
+  {
+    "event": "after_node_run",
+    "node": "compare_absorption",
+    "node_id": "8b8e8ee4",
+    "duration": 0.02575125001021661,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_leaderboard",
+    "node_id": "ca9f949d",
+    "status": "Available",
+    "size": 2491
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_findings",
+    "node_id": "45223de8",
+    "status": "Available",
+    "size": 3849
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "abs_comparison_figures",
+    "node_id": "867fcde0",
+    "status": "Available",
+    "size": 128
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neurons.sae_metrics",
+    "node_id": "38fb5f07",
+    "status": "Available",
+    "size": 327
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "beta_vae.sae_metrics",
+    "node_id": "b525795b",
+    "status": "Available",
+    "size": 431
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "relu.sae_metrics",
+    "node_id": "8ddd55b2",
+    "status": "Available",
+    "size": 424
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "topk.sae_metrics",
+    "node_id": "9951840e",
+    "status": "Available",
+    "size": 441
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "batch_topk.sae_metrics",
+    "node_id": "d9141923",
+    "status": "Available",
+    "size": 474
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "jumprelu.sae_metrics",
+    "node_id": "5eb5c755",
+    "status": "Available",
+    "size": 459
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "matryoshka.sae_metrics",
+    "node_id": "926ef499",
+    "status": "Available",
+    "size": 458
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neurons.sae_scores",
+    "node_id": "e4a9f15f",
+    "status": "Available",
+    "size": 563
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "beta_vae.sae_scores",
+    "node_id": "eff0d554",
+    "status": "Available",
+    "size": 1091
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "relu.sae_scores",
+    "node_id": "bc6955d9",
+    "status": "Available",
+    "size": 1085
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "topk.sae_scores",
+    "node_id": "85537c3e",
+    "status": "Available",
+    "size": 1099
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "batch_topk.sae_scores",
+    "node_id": "95a5920d",
+    "status": "Available",
+    "size": 1103
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "jumprelu.sae_scores",
+    "node_id": "d98f1d2e",
+    "status": "Available",
+    "size": 1102
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "matryoshka.sae_scores",
+    "node_id": "3dd6bb57",
+    "status": "Available",
+    "size": 1103
+  },
+  {
+    "event": "after_node_run",
+    "node": "compare_dictionaries",
+    "node_id": "732d8546",
+    "duration": 0.029306542011909187,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sae_leaderboard",
+    "node_id": "068648c4",
+    "status": "Available",
+    "size": 1516
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sae_findings",
+    "node_id": "1d0c1992",
+    "status": "Available",
+    "size": 3841
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sae_comparison_figures",
+    "node_id": "780a5450",
+    "status": "Available",
+    "size": 192
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "dense_probe.probe_rows",
+    "node_id": "aec50487",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "dense_probe.evaluate",
+    "node_id": "df67d291",
+    "duration": 0.0011313330032862723,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "dense_probe.probe_metrics",
+    "node_id": "0c3a2ca4",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "dense_probe.probe_metrics_mlflow",
+    "node_id": "4d3e29db",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "dense_probe.probe_rows",
+    "node_id": "aec50487",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "dense_probe.figures",
+    "node_id": "2f2d0528",
+    "duration": 0.0048846660065464675,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "dense_probe.probe_figures",
+    "node_id": "ab262dde",
+    "status": "Available",
+    "size": 96
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "jumprelu.sae_metrics",
+    "node_id": "5eb5c755",
+    "status": "Available",
+    "size": 459
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.sae.jumprelu",
+    "node_id": "9a658acd",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "jumprelu.reconcile",
+    "node_id": "861f5c3b",
+    "duration": 0.0023194999957922846,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "jumprelu.sae_reconciliation",
+    "node_id": "0057b795",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "jumprelu_k1.probe_rows",
+    "node_id": "1a4082ae",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "jumprelu_k1.evaluate",
+    "node_id": "9a80f8ee",
+    "duration": 0.0013399159943219274,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "jumprelu_k1.probe_metrics",
+    "node_id": "aedde52d",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "jumprelu_k1.probe_metrics_mlflow",
+    "node_id": "efc1139d",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "jumprelu_k1.probe_rows",
+    "node_id": "1a4082ae",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "jumprelu_k1.figures",
+    "node_id": "45e517eb",
+    "duration": 0.004894707992207259,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "jumprelu_k1.probe_figures",
+    "node_id": "5873e303",
+    "status": "Available",
+    "size": 96
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "matryoshka.sae_metrics",
+    "node_id": "926ef499",
+    "status": "Available",
+    "size": 458
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.sae.matryoshka",
+    "node_id": "f1d91a48",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "matryoshka.reconcile",
+    "node_id": "8ccc43ee",
+    "duration": 0.002317874983418733,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "matryoshka.sae_reconciliation",
+    "node_id": "43bed25e",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "matryoshka_k1.probe_rows",
+    "node_id": "5b5cbf1e",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "matryoshka_k1.evaluate",
+    "node_id": "83a38ca2",
+    "duration": 0.0011548329785000533,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "matryoshka_k1.probe_metrics",
+    "node_id": "cf00aab8",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "matryoshka_k1.probe_metrics_mlflow",
+    "node_id": "afa1c765",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "matryoshka_k1.probe_rows",
+    "node_id": "5b5cbf1e",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "matryoshka_k1.figures",
+    "node_id": "97f79fd2",
+    "duration": 0.004721208999399096,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "matryoshka_k1.probe_figures",
+    "node_id": "e3c16404",
+    "status": "Available",
+    "size": 96
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neuron_k1.probe_rows",
+    "node_id": "81917f6d",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "neuron_k1.evaluate",
+    "node_id": "a33d9500",
+    "duration": 0.0011516249796841294,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neuron_k1.probe_metrics",
+    "node_id": "54570271",
+    "status": "Available",
+    "size": 184
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neuron_k1.probe_metrics_mlflow",
+    "node_id": "1fbd9702",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neuron_k1.probe_rows",
+    "node_id": "81917f6d",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "neuron_k1.figures",
+    "node_id": "cb415f6e",
+    "duration": 0.005136000021593645,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neuron_k1.probe_figures",
+    "node_id": "fc71fce5",
+    "status": "Available",
+    "size": 96
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neuron_poles_k1.probe_rows",
+    "node_id": "f571f53c",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "neuron_poles_k1.evaluate",
+    "node_id": "caf632f2",
+    "duration": 0.0012267919955775142,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neuron_poles_k1.probe_metrics",
+    "node_id": "445b41bf",
+    "status": "Available",
+    "size": 183
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neuron_poles_k1.probe_metrics_mlflow",
+    "node_id": "20d54f25",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neuron_poles_k1.probe_rows",
+    "node_id": "f571f53c",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "neuron_poles_k1.figures",
+    "node_id": "971489bd",
+    "duration": 0.0051401249947957695,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neuron_poles_k1.probe_figures",
+    "node_id": "382f2dd3",
+    "status": "Available",
+    "size": 96
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neurons.sae_metrics",
+    "node_id": "38fb5f07",
+    "status": "Available",
+    "size": 327
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.sae.neurons",
+    "node_id": "861926f6",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "neurons.reconcile",
+    "node_id": "4b1d334d",
+    "duration": 0.0024952919920906425,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neurons.sae_reconciliation",
+    "node_id": "814581d6",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "relu.sae_metrics",
+    "node_id": "8ddd55b2",
+    "status": "Available",
+    "size": 424
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.sae.relu",
+    "node_id": "827701c3",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "relu.reconcile",
+    "node_id": "b772be7c",
+    "duration": 0.002397166012087837,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "relu.sae_reconciliation",
+    "node_id": "d10fab61",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_k1.probe_rows",
+    "node_id": "dda12247",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "sae_k1.evaluate",
+    "node_id": "8a638072",
+    "duration": 0.0011167080083396286,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sae_k1.probe_metrics",
+    "node_id": "ef956870",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sae_k1.probe_metrics_mlflow",
+    "node_id": "4b113a68",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_k1.probe_rows",
+    "node_id": "dda12247",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "sae_k1.figures",
+    "node_id": "beaee5f1",
+    "duration": 0.005260208999970928,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sae_k1.probe_figures",
+    "node_id": "cb685c40",
+    "status": "Available",
+    "size": 96
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_k5.probe_rows",
+    "node_id": "75b7bfd2",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "sae_k5.evaluate",
+    "node_id": "73a1624c",
+    "duration": 0.0012105000205338001,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sae_k5.probe_metrics",
+    "node_id": "d4d8580c",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sae_k5.probe_metrics_mlflow",
+    "node_id": "d0df74ef",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_k5.probe_rows",
+    "node_id": "75b7bfd2",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "sae_k5.figures",
+    "node_id": "e040fc60",
+    "duration": 0.005520832986803725,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sae_k5.probe_figures",
+    "node_id": "80db0ab4",
+    "status": "Available",
+    "size": 96
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "topk.sae_metrics",
+    "node_id": "9951840e",
+    "status": "Available",
+    "size": 441
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.sae.topk",
+    "node_id": "2f991bdb",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "topk.reconcile",
+    "node_id": "caa2d7cf",
+    "duration": 0.002257166022900492,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "topk.sae_reconciliation",
+    "node_id": "f2344119",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "batch_topk_k1.probe_metrics",
+    "node_id": "93900d99",
+    "status": "Available",
+    "size": 184
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.probing.batch_topk_k1",
+    "node_id": "41f38829",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "batch_topk_k1.reconcile",
+    "node_id": "2c1bf5b1",
+    "duration": 0.002476082998327911,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "batch_topk_k1.probe_reconciliation",
+    "node_id": "eb631f9c",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "beta_vae_k1.probe_metrics",
+    "node_id": "f6a271ec",
+    "status": "Available",
+    "size": 184
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.probing.beta_vae_k1",
+    "node_id": "a8689a72",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "beta_vae_k1.reconcile",
+    "node_id": "eb4c2eaa",
+    "duration": 0.002387540997005999,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "beta_vae_k1.probe_reconciliation",
+    "node_id": "9df059b3",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "dense_probe.probe_metrics",
+    "node_id": "0c3a2ca4",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neuron_k1.probe_metrics",
+    "node_id": "54570271",
+    "status": "Available",
+    "size": 184
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neuron_poles_k1.probe_metrics",
+    "node_id": "445b41bf",
+    "status": "Available",
+    "size": 183
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "beta_vae_k1.probe_metrics",
+    "node_id": "f6a271ec",
+    "status": "Available",
+    "size": 184
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_k1.probe_metrics",
+    "node_id": "ef956870",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_k5.probe_metrics",
+    "node_id": "d4d8580c",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "batch_topk_k1.probe_metrics",
+    "node_id": "93900d99",
+    "status": "Available",
+    "size": 184
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "jumprelu_k1.probe_metrics",
+    "node_id": "aedde52d",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "matryoshka_k1.probe_metrics",
+    "node_id": "cf00aab8",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "dense_probe.probe_rows",
+    "node_id": "aec50487",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neuron_k1.probe_rows",
+    "node_id": "81917f6d",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neuron_poles_k1.probe_rows",
+    "node_id": "f571f53c",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "beta_vae_k1.probe_rows",
+    "node_id": "ab866093",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_k1.probe_rows",
+    "node_id": "dda12247",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_k5.probe_rows",
+    "node_id": "75b7bfd2",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "batch_topk_k1.probe_rows",
+    "node_id": "ba7c76b7",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "jumprelu_k1.probe_rows",
+    "node_id": "1a4082ae",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "matryoshka_k1.probe_rows",
+    "node_id": "5b5cbf1e",
+    "status": "Available",
+    "size": 3220
+  },
+  {
+    "event": "after_node_run",
+    "node": "compare_probes",
+    "node_id": "66ca6079",
+    "duration": 0.03667999999015592,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "probe_leaderboard",
+    "node_id": "715e63f9",
+    "status": "Available",
+    "size": 924
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "probe_findings",
+    "node_id": "51685200",
+    "status": "Available",
+    "size": 6558
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "probe_comparison_figures",
+    "node_id": "09b82764",
+    "status": "Available",
+    "size": 128
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "dense_probe.probe_metrics",
+    "node_id": "0c3a2ca4",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.probing.dense_probe",
+    "node_id": "6570d872",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "dense_probe.reconcile",
+    "node_id": "339fa2e1",
+    "duration": 0.002334875025553629,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "dense_probe.probe_reconciliation",
+    "node_id": "62ce2611",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "jumprelu_k1.probe_metrics",
+    "node_id": "aedde52d",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.probing.jumprelu_k1",
+    "node_id": "51975c94",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "jumprelu_k1.reconcile",
+    "node_id": "39e10499",
+    "duration": 0.0022487500100396574,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "jumprelu_k1.probe_reconciliation",
+    "node_id": "1a726624",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "matryoshka_k1.probe_metrics",
+    "node_id": "cf00aab8",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.probing.matryoshka_k1",
+    "node_id": "f97e3d01",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "matryoshka_k1.reconcile",
+    "node_id": "91dd29c0",
+    "duration": 0.0021893749944865704,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "matryoshka_k1.probe_reconciliation",
+    "node_id": "2b47d91e",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neuron_k1.probe_metrics",
+    "node_id": "54570271",
+    "status": "Available",
+    "size": 184
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.probing.neuron_k1",
+    "node_id": "fb1902c8",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "neuron_k1.reconcile",
+    "node_id": "c6f91bbd",
+    "duration": 0.0021236659958958626,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neuron_k1.probe_reconciliation",
+    "node_id": "7834d660",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "neuron_poles_k1.probe_metrics",
+    "node_id": "445b41bf",
+    "status": "Available",
+    "size": 183
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.probing.neuron_poles_k1",
+    "node_id": "a0dd01bc",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "neuron_poles_k1.reconcile",
+    "node_id": "46e30381",
+    "duration": 0.002254582999739796,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "neuron_poles_k1.probe_reconciliation",
+    "node_id": "e5fa47aa",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_k1.probe_metrics",
+    "node_id": "ef956870",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.probing.sae_k1",
+    "node_id": "37372b8f",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "sae_k1.reconcile",
+    "node_id": "6849d496",
+    "duration": 0.002363999985391274,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sae_k1.probe_reconciliation",
+    "node_id": "fb1e59a1",
+    "status": "Available",
+    "size": 64
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "sae_k5.probe_metrics",
+    "node_id": "d4d8580c",
+    "status": "Available",
+    "size": 185
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:benchmarks.probing.sae_k5",
+    "node_id": "227e3fff",
+    "status": "Available"
+  },
+  {
+    "event": "after_dataset_loaded",
+    "dataset": "params:reference_setup",
+    "node_id": "d8446e8e",
+    "status": "Available",
+    "size": 0
+  },
+  {
+    "event": "after_node_run",
+    "node": "sae_k5.reconcile",
+    "node_id": "9318aa74",
+    "duration": 0.00257145898649469,
+    "status": "success"
+  },
+  {
+    "event": "after_dataset_saved",
+    "dataset": "sae_k5.probe_reconciliation",
+    "node_id": "a78cb056",
+    "status": "Available",
+    "size": 64
+  },
+  {
     "event": "after_pipeline_run",
-    "timestamp": "2026-11-12T00:16:51.942230+00:00"
+    "timestamp": "2026-12-06T16:59:33.503671+00:00"
   }
 ]

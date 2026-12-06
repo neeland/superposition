@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKIP = (
     ".claude/",
     ".agents/",
+    ".entire/",
     ".viz/",
     ".omc/",
     "data/",
