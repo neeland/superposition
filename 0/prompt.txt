@@ -1,0 +1,136 @@
+keep this going; i literally want to come back to a deep set of experiments against latest research i can assess use https://github.com/janestreet/agent_skills too this is educational for me to rachet up into cutting edge research on the topic ;; for context i understand vae's much better than transformers and did research on the information content in regularising in disentangled respresentation learning on vaes; my knowledge using vaes should align nicely with using sparse aes in probing activations but i want to get back into research and run real experiments, there is also aws credentials in @~/dev/faxmachine if we need some sagemaker machines that could be good, but also i think there are colab log in creds
+
+---
+
+use these principles # Agent and contributor instructions
+
+How work is done in this repository. These rules apply to people and to coding agents alike. They were set by the product owner on 19 Nov 2026.
+
+## Where things are
+
+| Need | Go to |
+|---|---|
+| What is being built and why | `docs/00-proposed-plan.md` |
+| Decisions and things learned along the way | `.omc/wiki/index.md` |
+| How to run, release and look after the repo | `MAINTENANCE.md` |
+| What changed | `CHANGELOG.md` |
+| Logins, setup, checks, doc builds | `scripts/` (bash and PowerShell) |
+
+## Working loop
+
+::: mermaid
+graph LR;
+  D["develop"] --> B["short-lived branch: type/description"];
+  B --> C["small Conventional Commits"];
+  C --> G["commit gates: READMEs, wiki, changelog"];
+  G --> P["push gates: same, plus fresh html docs"];
+  P --> R["pull request to develop"];
+:::
+
+1. Branch from `develop`. Name the branch per [Conventional Branch](https://conventionalbranch.org/): `feature/…`, `bugfix/…`, `hotfix/…`, `release/…`, `chore/…`. Keep it short-lived and about one thing. The one exception is the long-lived `techdoc` branch, which Azure DevOps publishes as the code wiki.
+2. Commit per [Conventional Commits](https://www.conventionalcommits.org): `feat(retrieval): add rank fusion`.
+3. In the same commit, update the README of every folder you touched, add what you learned to `.omc/wiki/`, and add a line to `CHANGELOG.md`. Update `MAINTENANCE.md` when you change how the repo is run.
+4. Run `scripts/check.sh` (or `.ps1`). The same checks run as git hooks at commit and at push.
+5. Open a pull request to `develop`.
+
+A change that truly needs no doc update skips the guard explicitly, and the skip is the audit trail: `SKIP=docs-guard git commit …`.
+
+## Principles
+
+Updated by the product owner on 19 Nov 2026.
+
+### Validation
+
+- Validation of capabilities may be the most important thing. A capability is not done until it has been run on real documents and real questions and the run recorded.
+- Build golden datasets with relevant business data.
+- Create custom metrics for the application: precision, recall, F1, and measures of stability and stochastic behaviour (does the same question give the same answer and the same sources when run again).
+- Commit validation metrics to the techdoc: `docs/techdoc/`, maintained with the `omi-techdoc` skill.
+- Validations must explicitly show that the criteria of the AOCC are met: every AOCC requirement has a row in `docs/techdoc/03-AOCC-Compliance.md` with its test, measured result, threshold and status. A criterion with no test is listed as NOT TESTED or NOT BUILT, never omitted.
+- Before recording a failure, read the failing cases; before recording a pass, check the test could have failed.
+- Integrate the underlying documents: a click in the interface reveals the data in the underlying document, as the `gt-forge` skill does.
+- A script is not finished until it has been run for real. If something could not be run, say so where the reader will see it.
+
+### Reports
+
+- Less is more.
+- Keep it visual. Mermaid diagrams in markdown, in the format of the git host in use (Azure DevOps here).
+- Every image has a transparent background, so it sits cleanly on any page, light or dark. `scripts/check_docs.py` rejects a PNG without transparency.
+- Expand for detail.
+- State the model version clearly.
+- State the data used clearly.
+- Results are reproducible.
+- Click through to the system: AWS, Azure DevOps, Langfuse and so on.
+- Always produce both a report version and a slide-set version.
+- Integrate the underlying documents: click in the interface to reveal the data in the underlying document, as in `gt-forge`.
+
+### Business
+
+- Review is extra work an SME does on top of their normal job. Respect that.
+- Review tools have an intuitive interface so reviewers can review rapidly.
+- Ground truth is easily visible.
+
+### General development
+
+- Code is modular and minimal.
+- Keep lines of code to a minimum, and comment extremely well.
+- Build reusable, atomic Python objects with shared components wherever possible. Extending code creates new chances to refactor, so check regularly: run the `refactor-check` skill before every pull request that adds code.
+- Use versioning explicitly in Python: one version in `pyproject.toml`, read as `ask_the_budgies.__version__`, recorded in every trace, report and pipeline run; dependencies locked in `uv.lock`; models, prompts and data snapshots pinned by version.
+- Every folder has a `README.md` with Azure DevOps mermaid diagrams that explain the code as it really is. A process at push time checks that the docs reflect the code (`scripts/check_docs.py`).
+- Maintain `MAINTENANCE.md` and `CHANGELOG.md`, updated at push time too.
+- `scripts/` at the project root captures every login and all core functions. Bash and PowerShell versions are both maintained at all times.
+- Short-lived, feature-driven branches from `develop`, following Conventional Branch. Commits follow Conventional Commits.
+- `docs/` at the project root holds:
+  - `html` visual, infographic-style documents;
+  - interactive plots made with `plotly`;
+  - succinct visual summaries, with expand or click for detail;
+  - links straight back to the systems that need a login, such as AWS and Databricks;
+  - both document and slide versions, kept together.
+
+### Kedro
+
+- Always use `kedro-datasets` and `kedro-viz`.
+- Use MLflow where possible.
+- Track core metrics (money, time, step totals) between steps in each pipeline, for auditability.
+- Maintain a notebook for each pipeline that runs it and discusses the results with commentary for newcomers. Check periodically that the notebooks still match the pipelines.
+- Use parameters wherever possible.
+- Always set up VS Code debugger runners for all the pipelines, and commit them (`.vscode/launch.json`). A new pipeline is not finished until it can be started under the debugger with one click.
+- Always have a notebook equivalent of each pipeline, and have it use the data catalog: notebooks read and write datasets through `catalog.load(...)` and `catalog.save(...)`, never through hard-coded paths.
+
+### Skills
+
+- Before development, find the relevant skills for the packages being used (Langfuse, Kedro, Neo4j and so on) and commit them to the repo (`.claude/skills/`, pinned in `skills-lock.json` where they come from a registry).
+- Use oh-my-claudecode (omc), use its wiki feature (`.omc/wiki/`), and commit the wiki.
+- Use skills for repeated agent tasks wherever possible. If you do the same multi-step task twice, write a skill for it.
+
+### Style
+
+- Use ASCII art where sensible: screen wireframes, layouts, file trees. Keep mermaid for flows and relationships. ASCII art goes in a fenced code block so it keeps its spacing.
+
+### CI
+
+- All doc checks and doc updates are done automatically: the commit hook rebuilds `docs/html`, the commit and push hooks run the docs guard, and `azure-pipelines.yml` runs the same gates on the server.
+
+## Mermaid in Azure DevOps
+
+Azure DevOps bundles an old mermaid. Write for it:
+
+| Do | Do not |
+|---|---|
+| `::: mermaid` … `:::` | the GitHub triple-backtick fence |
+| `graph TD;` | `flowchart TD` |
+| end statements with `;` | rely on line breaks alone |
+| quote every label: `A["text"]` | bare labels containing `/`, `(`, `-`, `.` |
+| one edge per line | chains such as `A --> B --> C` |
+
+## Hard rules
+
+- Never commit `.env`, source documents, client schedules or anything under `data/01_raw`, `data/02_intermediate` or `data/03_primary`.
+- Region is `eu-west-1`. Bedrock calls use EU inference profiles only.
+- Integrations with Salesforce, HOARD, SharePoint and TIA are read-only.
+- No figure is presented as a result unless a run produced it. Targets and estimates are labelled as such.
+also set this project up on entire there are other repos that do this here
+this doesn't appear to be on my git either set up private repo there too
+
+---
+
+give agy full permissions always
