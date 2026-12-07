@@ -19,6 +19,7 @@ kedro run --env smoke                       # every pipeline (toy, sae, probing,
 python3 scripts/check_readmes.py            # folder READMEs match the code (also the pre-push hook)
 python3 scripts/make_notebooks.py           # if notebooks changed (never edit the .ipynb)
 python3 scripts/check_links.py              # 0 broken
+python3 scripts/hf_sources.py --check       # pinned Hub repos, hf.co/papers pages, Hub links
 python3 scripts/link_citations.py --check   # citations click through
 ```
 
@@ -31,7 +32,7 @@ scripts/full_run.sh                    # kedro run at the reference setup, then:
                                        #   python3 scripts/freeze_reference.py   (reference/, figures, numbers)
                                        #   python3 scripts/build_docs.py         (docs/index.html)
 git diff reference/ lessons/ README.md # review every number that moved
-python3 scripts/push_to_hub.py --push  # republish models, datasets and the report (private unless --public)
+python3 scripts/push_to_hub.py --push --collection  # republish + sync Hub community Collection (private unless --public)
 ```
 
 `scripts/freeze_reference.py` refuses a run that is not the reference setup. One pipeline is enough when only it changed (`kedro run --pipeline transformer`, then freeze). Say in the changelog which numbers moved and why. A PASS that turns into a FAIL is reported, never tuned away.

@@ -1,0 +1,30 @@
+# Stage 1 real LLM probing pilot (scripts/run_stage1_lm.py): pinned Hugging Face Hub models
+# and datasets. Checked live by `scripts/hf_sources.py --check`.
+stage1:
+  model:
+    hub_kind: models
+    repo: EleutherAI/pythia-70m-deduped
+    revision: e93a9faa
+    layer: 3
+  saes:
+    hub_kind: models
+    repo: canrager/lm_sae
+    revision: 1f4fc9d1
+    releases:
+      saebench_relu: sae_bench_pythia70m_sweep_standard_ctx128_0712::blocks.3.hook_resid_post__trainer_10
+      saebench_topk: sae_bench_pythia70m_sweep_topk_ctx128_0730::blocks.3.hook_resid_post__trainer_0
+      saebench_gated: sae_bench_pythia70m_sweep_gated_ctx128_0730::blocks.3.hook_resid_post__trainer_0
+      saebench_panneal: sae_bench_pythia70m_sweep_panneal_ctx128_0730::blocks.3.hook_resid_post__trainer_16
+  datasets:
+    sst2:
+      hub_kind: datasets
+      repo: nyu-mll/glue
+      revision: bcdcba79
+    imdb:
+      hub_kind: datasets
+      repo: stanfordnlp/imdb
+      revision: e6281661
+    ag_news:
+      hub_kind: datasets
+      repo: fancyzhx/ag_news
+      revision: eb185aad

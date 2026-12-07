@@ -28,6 +28,7 @@ flowchart TD
     end
     subgraph upkeep["Upkeep"]
         check["check.sh / check.ps1"]
+        hf_sources["hf_sources.py"]
         check_readmes["check_readmes.py"]
         install_hooks["install_hooks.sh / install_hooks.ps1"]
         skills["update_exa_skills · update_hf_skills · update_research_skills · update_janestreet_skills<br/>update_kedro_skills · update_aws_skills · update_wandb_skills · update_mlflow_skills · update_pytorch_skills<br/>(.sh and .ps1, sharing _skills.ps1)"]
@@ -42,7 +43,8 @@ flowchart TD
 | `export_figures.py` | copies the lesson figures from the run |
 | `fill_results.py` | fills every number in the lessons and README from `reference/` (`--check` in CI) |
 | `build_docs.py` | `docs/debate.yml` + `reference/` → `docs/index.html` |
-| `push_to_hub.py` | publishes the frozen run to Hugging Face: models, datasets, the report as a Space (dry run unless `--push`) |
+| `push_to_hub.py` | publishes the frozen run to Hugging Face: models, datasets, Space and a community Collection (`--collection`) with `arxiv:` & Hub backlinks (dry run unless `--push`) |
+| `hf_sources.py` | verifies pinned Hub models/datasets, `hf.co/papers` pages, community repos citing each paper, and every Hub link in `Papers and Models.md` (`--check` in CI) |
 | `login.sh`, `login.ps1` | log in to Hugging Face, AWS or W&B from `.env` |
 | `mlflow_ui.sh`, `mlflow_ui.ps1` | MLflow UI on port 5000 |
 | `run_stage1_lm.py` | Stage 1 real LLM probing benchmark (Pythia-160M / Gemma-2-2B: dense, neuron poles, beta-VAE, public SAEs) |

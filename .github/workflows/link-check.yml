@@ -2,7 +2,7 @@ name: Link check
 
 on:
   pull_request:
-    paths: ["**.md", "scripts/check_links.py", "scripts/fix_math.py", "scripts/link_citations.py"]
+    paths: ["**.md", "conf/base/parameters_*.yml", "scripts/hf_sources.py", "scripts/check_links.py", "scripts/fix_math.py", "scripts/link_citations.py"]
   schedule:
     - cron: "0 5 * * 1" # Mondays 05:00 UTC
   workflow_dispatch:
@@ -22,6 +22,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: python3 scripts/link_citations.py --check
+      - run: pip install pyyaml && python3 scripts/hf_sources.py --check   # pins, paper pages, Hub links
       - run: python3 scripts/check_links.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # repo links fall back to the API on a 5xx

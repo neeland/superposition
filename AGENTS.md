@@ -124,7 +124,7 @@ python3 scripts/link_citations.py --check  # citations click through to the pape
 | Research | Exa (`exa-search`, `exa-contents`), Hugging Face papers (`huggingface-papers`), `literature-review`, `scientific-critical-thinking`, `hypothesis-generation`, `brainstorming-research-ideas`, `rigor-reviewer`, `peer-review` |
 | Interpretability libraries | `transformer-lens`, `saelens`, `nnsight`, `pyvene` skills (stages 1 to 4) |
 | PyTorch performance and memory | `profile-model`, `analyze-memory-snapshot`, `debug-graph-breaks` |
-| Hugging Face | `hf-cli`, `huggingface-datasets`, `huggingface-paper-publisher`, `huggingface-trackio`, `huggingface-community-evals`; publish with `scripts/push_to_hub.py` |
+| Hugging Face | `hf-cli`, `huggingface-datasets`, `huggingface-paper-publisher`, `huggingface-trackio`, `huggingface-community-evals`; audit Hub pins & paper pages with `scripts/hf_sources.py --check`; publish + link Collection with `scripts/push_to_hub.py --push --collection` |
 | Run on AWS | Skills `aws-ai-ml`, `signing-in-to-aws`, `aws-billing-and-cost-management`; `scripts/aws_login.sh`; check cost before launching |
 | Kedro guidance | `catalog-config`, `parameters-and-config`, `explain-project`, `kedro-build-demo` |
 | Track runs | MLflow: `scripts/mlflow_ui.sh`; optionally W&B: set `WANDB_PROJECT` (`.[wandb]` extra); skill `wandb-primary` |

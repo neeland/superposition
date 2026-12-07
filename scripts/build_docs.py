@@ -32,7 +32,12 @@ def details(summary: str, body: str, open_: bool = False) -> str:
 
 
 def link(src: dict) -> str:
-    return f'<a href="{esc(src["url"])}" target="_blank" rel="noopener">{esc(src["cite"])}</a>'
+    base = f'<a href="{esc(src["url"])}" target="_blank" rel="noopener">{esc(src["cite"])}</a>'
+    if "arxiv.org/abs/" in src["url"]:
+        pid = src["url"].rstrip("/").split("/")[-1]
+        if pid not in ("1711.00464", "1811.12359"):
+            base += f' · <a href="https://huggingface.co/papers/{esc(pid)}" target="_blank" rel="noopener">hf.co/papers/{esc(pid)}</a>'
+    return base
 
 
 def chart(div: str, traces: list, layout: dict) -> str:
