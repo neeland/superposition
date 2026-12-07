@@ -1,0 +1,1 @@
+look at how @~/dev/ontologies uses huggingface to link back to shared models and datasets and keep it linked back to other people in the community. do that
