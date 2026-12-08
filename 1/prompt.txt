@@ -1,0 +1,5 @@
+look at @[deep-actuarial-science] and see how it is set up to use colab to run experiements. do that here but actually run the experiments
+
+---
+
+log in wandb same set up as deep-actuarial-science
