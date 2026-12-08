@@ -1,0 +1,74 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M9BH03290PGWJQV9QKJ5953T",
+  "strategy": "manual-commit",
+  "branch": "feature/initial-scaffold",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/workflows/wiki-sync.yml",
+    "CHANGELOG.md",
+    "MAINTENANCE.md",
+    "Papers and Models.md",
+    "README.md",
+    "conf/base/parameters_stage1.yml",
+    "docs/debate.yml",
+    "docs/index.html",
+    "notebooks/00_quickstart.ipynb",
+    "notebooks/01_toy_models.ipynb",
+    "notebooks/02_sparse_autoencoders.ipynb",
+    "notebooks/03_sparse_probing.ipynb",
+    "notebooks/04_transformer_mechanics.ipynb",
+    "notebooks/05_vaes_to_modern_saes.ipynb",
+    "notebooks/06_colab_hf_learning_path.ipynb",
+    "notebooks/README.md",
+    "reference/stage1_gpt2/README.md",
+    "reference/stage1_gpt2/findings.csv",
+    "reference/stage1_gpt2/findings_k1.csv",
+    "reference/stage1_gpt2/findings_k16.csv",
+    "reference/stage1_gpt2/leaderboard.csv",
+    "reference/stage1_gpt2/stage1_meta.json",
+    "reference/stage1_gpt2/stage1_rows.csv",
+    "reference/stage1_pythia160m/README.md",
+    "reference/stage1_pythia160m/findings.csv",
+    "reference/stage1_pythia160m/findings_k1.csv",
+    "reference/stage1_pythia160m/findings_k16.csv",
+    "reference/stage1_pythia160m/leaderboard.csv",
+    "reference/stage1_pythia160m/stage1_meta.json",
+    "reference/stage1_pythia160m/stage1_rows.csv",
+    "scripts/_colab_remote.py",
+    "scripts/build_docs.py",
+    "scripts/build_wiki.py",
+    "scripts/colab_run.sh",
+    "scripts/make_notebooks.py",
+    "scripts/run_stage1_lm.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 206287,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 8765007,
+    "output_tokens": 75548,
+    "api_call_count": 57
+  },
+  "redaction": {
+    "replacements": 6,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 4,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

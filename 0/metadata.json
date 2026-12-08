@@ -1,0 +1,83 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M9BH03290PGWJQV9QKJ5953T",
+  "session_id": "b3f34483-a30b-472e-bdb9-07a3a90cbb6b",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-08T19:09:59.702653Z",
+  "branch": "feature/initial-scaffold",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/workflows/wiki-sync.yml",
+    "CHANGELOG.md",
+    "MAINTENANCE.md",
+    "Papers and Models.md",
+    "README.md",
+    "conf/base/parameters_stage1.yml",
+    "docs/debate.yml",
+    "docs/index.html",
+    "notebooks/00_quickstart.ipynb",
+    "notebooks/01_toy_models.ipynb",
+    "notebooks/02_sparse_autoencoders.ipynb",
+    "notebooks/03_sparse_probing.ipynb",
+    "notebooks/04_transformer_mechanics.ipynb",
+    "notebooks/05_vaes_to_modern_saes.ipynb",
+    "notebooks/06_colab_hf_learning_path.ipynb",
+    "notebooks/README.md",
+    "reference/stage1_gpt2/README.md",
+    "reference/stage1_gpt2/findings.csv",
+    "reference/stage1_gpt2/findings_k1.csv",
+    "reference/stage1_gpt2/findings_k16.csv",
+    "reference/stage1_gpt2/leaderboard.csv",
+    "reference/stage1_gpt2/stage1_meta.json",
+    "reference/stage1_gpt2/stage1_rows.csv",
+    "reference/stage1_pythia160m/README.md",
+    "reference/stage1_pythia160m/findings.csv",
+    "reference/stage1_pythia160m/findings_k1.csv",
+    "reference/stage1_pythia160m/findings_k16.csv",
+    "reference/stage1_pythia160m/leaderboard.csv",
+    "reference/stage1_pythia160m/stage1_meta.json",
+    "reference/stage1_pythia160m/stage1_rows.csv",
+    "scripts/_colab_remote.py",
+    "scripts/build_docs.py",
+    "scripts/build_wiki.py",
+    "scripts/colab_run.sh",
+    "scripts/make_notebooks.py",
+    "scripts/run_stage1_lm.py"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon-medium",
+  "turn_id": "53a35cef5877",
+  "checkpoint_transcript_start": 113,
+  "transcript_lines_at_start": 113,
+  "token_usage": {
+    "input_tokens": 206287,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 8765007,
+    "output_tokens": 75548,
+    "api_call_count": 57
+  },
+  "session_token_usage": {
+    "input_tokens": 450260,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 10635921,
+    "output_tokens": 96035,
+    "api_call_count": 96
+  },
+  "redaction": {
+    "replacements": 6,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 4,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 3
+  }
+}
