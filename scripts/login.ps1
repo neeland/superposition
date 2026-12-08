@@ -9,7 +9,8 @@ if (Test-Path .env) {
 }
 switch ($args[0]) {
   "hf"    { hf auth login --token $env:HF_TOKEN | Out-Null; hf auth whoami }
+  "colab" { colab --auth=oauth2 sessions | Out-Null; Write-Host "colab: logged in" }
   "aws"   { aws login; aws sts get-caller-identity --query Arn --output text }
   "wandb" { wandb login $env:WANDB_API_KEY | Out-Null; Write-Host "wandb: logged in" }
-  default { Write-Host "usage: scripts/login.ps1 hf|aws|wandb"; exit 2 }
+  default { Write-Host "usage: scripts/login.ps1 hf|colab|aws|wandb"; exit 2 }
 }

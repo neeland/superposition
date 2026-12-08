@@ -1,0 +1,2 @@
+Vendored from google-colab-cli (Version: 0.8.1, https://github.com/googlecolab/google-colab-cli, Apache-2.0).
+Re-vendor with scripts/update_colab_skills.sh.

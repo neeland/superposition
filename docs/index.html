@@ -1314,7 +1314,195 @@ questions. Every line expands. Slide version: <code>lessons/00 Quickstart - The 
       <td>neurons</td>
     </tr>
   </tbody>
-</table></details><details><summary>Rate-Distortion plane: beta-VAE vs sparse dictionaries (H7)</summary><div id="rd" class="chart"></div><script>CHARTS.push(["rd", [{"x": [12.017490117785261, 8.627596664428712, 10.459603600607156, 12.626683342976055, 13.051312932730623, 9.074914362756061, 10.946336979719899], "y": [1.2290477752641138e-05, 0.008744120597839355, 0.0012920022010802779, 0.018184125423431396, 0.0, 0.00039571523666381836, 0.015386521816253662], "text": ["batch_topk (MCC=0.963, seed_mcc=0.870)", "beta_vae (MCC=0.901, seed_mcc=0.882)", "jumprelu (MCC=0.913, seed_mcc=0.805)", "matryoshka (MCC=0.928, seed_mcc=0.827)", "neurons (MCC=0.718, seed_mcc=1.000)", "relu (MCC=0.998, seed_mcc=0.913)", "topk (MCC=1.000, seed_mcc=0.943)"], "mode": "markers+text", "textposition": "top center", "type": "scatter", "marker": {"size": 12}}], {"height": 300, "xaxis": {"title": "rate (bits / input)"}, "yaxis": {"title": "distortion (1 - explained variance)"}, "margin": {"l": 60, "r": 20, "t": 20, "b": 50}}]);</script></details><details><summary>Stage 1 Pilot (Real LLM): Pythia-70M Layer 3 — Dense vs Neurons vs beta-VAE vs 4 SAEBench SAEs</summary><p class='meta'>Model <b>EleutherAI/pythia-70m-deduped</b> layer 3 · 512 samples/split · k=16 · 5 public NLP tasks (incl. SST-2 → IMDb OOD sentiment shift)</p><div id="stage1_lm" class="chart"></div><script>CHARTS.push(["stage1_lm", [{"x": ["saebench_relu_k16", "saebench_panneal_k16", "beta_vae_k16", "neuron_poles_k16", "saebench_gated_k16", "neuron_k16", "saebench_topk_k16", "dense_probe"], "y": [0.8288, 0.8492, 0.8792, 0.8783, 0.8934, 0.8884, 0.8876, 0.9191], "name": "ID test AUROC", "type": "bar"}, {"x": ["saebench_relu_k16", "saebench_panneal_k16", "beta_vae_k16", "neuron_poles_k16", "saebench_gated_k16", "neuron_k16", "saebench_topk_k16", "dense_probe"], "y": [0.8146, 0.8426, 0.8646, 0.8739, 0.8821, 0.8853, 0.8982, 0.9101], "name": "OOD AUROC", "type": "bar"}], {"barmode": "group", "height": 310, "yaxis": {"title": "mean AUROC", "range": [0.7, 1.0]}, "margin": {"l": 50, "r": 10, "t": 15, "b": 110}}]);</script><h4>Dictionary Rate-Distortion on real Pythia-70M activations</h4><table class="dataframe">
+</table></details><details><summary>Rate-Distortion plane: beta-VAE vs sparse dictionaries (H7)</summary><div id="rd" class="chart"></div><script>CHARTS.push(["rd", [{"x": [12.017490117785261, 8.627596664428712, 10.459603600607156, 12.626683342976055, 13.051312932730623, 9.074914362756061, 10.946336979719899], "y": [1.2290477752641138e-05, 0.008744120597839355, 0.0012920022010802779, 0.018184125423431396, 0.0, 0.00039571523666381836, 0.015386521816253662], "text": ["batch_topk (MCC=0.963, seed_mcc=0.870)", "beta_vae (MCC=0.901, seed_mcc=0.882)", "jumprelu (MCC=0.913, seed_mcc=0.805)", "matryoshka (MCC=0.928, seed_mcc=0.827)", "neurons (MCC=0.718, seed_mcc=1.000)", "relu (MCC=0.998, seed_mcc=0.913)", "topk (MCC=1.000, seed_mcc=0.943)"], "mode": "markers+text", "textposition": "top center", "type": "scatter", "marker": {"size": 12}}], {"height": 300, "xaxis": {"title": "rate (bits / input)"}, "yaxis": {"title": "distortion (1 - explained variance)"}, "margin": {"l": 60, "r": 20, "t": 20, "b": 50}}]);</script></details><details><summary>Stage 1 (Real LLM): openai-community/gpt2 Layer 8 (resid_post) — Dense vs Neurons vs beta-VAE vs 2 public SAEs</summary><p class='meta'>Model <b>openai-community/gpt2</b> layer 8 (resid_post) · 512 samples/split · k=16 · 5 public NLP tasks (incl. SST-2 → IMDb OOD sentiment shift)</p><div id="chart_stage1_gpt2" class="chart"></div><script>CHARTS.push(["chart_stage1_gpt2", [{"x": ["openai_topk_32k_k16", "openai_topk_128k_k16", "neuron_poles_k16", "beta_vae_k16", "neuron_k16", "dense_probe"], "y": [0.8461, 0.8613, 0.8918, 0.9113, 0.9002, 0.9412], "name": "ID test AUROC", "type": "bar"}, {"x": ["openai_topk_32k_k16", "openai_topk_128k_k16", "neuron_poles_k16", "beta_vae_k16", "neuron_k16", "dense_probe"], "y": [0.8186, 0.8305, 0.892, 0.8935, 0.8994, 0.9309], "name": "OOD AUROC", "type": "bar"}], {"barmode": "group", "height": 310, "yaxis": {"title": "mean AUROC", "range": [0.7, 1.0]}, "margin": {"l": 50, "r": 10, "t": 15, "b": 110}}]);</script><h4>Dictionary Rate-Distortion on real openai-community/gpt2 activations</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>explained_variance</th>
+      <th>l0</th>
+      <th>coding_bits</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>beta_vae</th>
+      <td>0.7032</td>
+      <td>127.9844</td>
+      <td>2193.8091</td>
+    </tr>
+    <tr>
+      <th>openai_topk_32k</th>
+      <td>0.9625</td>
+      <td>28.9582</td>
+      <td>180.1449</td>
+    </tr>
+    <tr>
+      <th>openai_topk_128k</th>
+      <td>0.9364</td>
+      <td>32.0000</td>
+      <td>187.3832</td>
+    </tr>
+  </tbody>
+</table><h4>Top paired OOD gaps (Holm-adjusted over 5 tasks)</h4><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>worse</th>
+      <th>better</th>
+      <th>loss_worse</th>
+      <th>loss_better</th>
+      <th>gap</th>
+      <th>ci_low</th>
+      <th>ci_high</th>
+      <th>p_value</th>
+      <th>p_holm</th>
+      <th>verdict</th>
+      <th>units</th>
+      <th>adjacent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>openai_topk_32k_k16</td>
+      <td>openai_topk_128k_k16</td>
+      <td>0.1814</td>
+      <td>0.1695</td>
+      <td>0.0119</td>
+      <td>-0.0243</td>
+      <td>0.0480</td>
+      <td>0.4135</td>
+      <td>1.0</td>
+      <td>not distinguishable</td>
+      <td>5</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>openai_topk_32k_k16</td>
+      <td>neuron_poles_k16</td>
+      <td>0.1814</td>
+      <td>0.1080</td>
+      <td>0.0734</td>
+      <td>-0.0683</td>
+      <td>0.2151</td>
+      <td>0.2239</td>
+      <td>1.0</td>
+      <td>not distinguishable</td>
+      <td>5</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>openai_topk_32k_k16</td>
+      <td>beta_vae_k16</td>
+      <td>0.1814</td>
+      <td>0.1065</td>
+      <td>0.0749</td>
+      <td>-0.0198</td>
+      <td>0.1696</td>
+      <td>0.0931</td>
+      <td>1.0</td>
+      <td>not distinguishable</td>
+      <td>5</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>openai_topk_32k_k16</td>
+      <td>neuron_k16</td>
+      <td>0.1814</td>
+      <td>0.1006</td>
+      <td>0.0808</td>
+      <td>-0.0649</td>
+      <td>0.2265</td>
+      <td>0.1985</td>
+      <td>1.0</td>
+      <td>not distinguishable</td>
+      <td>5</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>openai_topk_32k_k16</td>
+      <td>dense_probe</td>
+      <td>0.1814</td>
+      <td>0.0691</td>
+      <td>0.1123</td>
+      <td>-0.0404</td>
+      <td>0.2650</td>
+      <td>0.1107</td>
+      <td>1.0</td>
+      <td>not distinguishable</td>
+      <td>5</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>openai_topk_128k_k16</td>
+      <td>neuron_poles_k16</td>
+      <td>0.1695</td>
+      <td>0.1080</td>
+      <td>0.0615</td>
+      <td>-0.0735</td>
+      <td>0.1966</td>
+      <td>0.2745</td>
+      <td>1.0</td>
+      <td>not distinguishable</td>
+      <td>5</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>openai_topk_128k_k16</td>
+      <td>beta_vae_k16</td>
+      <td>0.1695</td>
+      <td>0.1065</td>
+      <td>0.0630</td>
+      <td>-0.0258</td>
+      <td>0.1519</td>
+      <td>0.1202</td>
+      <td>1.0</td>
+      <td>not distinguishable</td>
+      <td>5</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>openai_topk_128k_k16</td>
+      <td>neuron_k16</td>
+      <td>0.1695</td>
+      <td>0.1006</td>
+      <td>0.0689</td>
+      <td>-0.0680</td>
+      <td>0.2059</td>
+      <td>0.2347</td>
+      <td>1.0</td>
+      <td>not distinguishable</td>
+      <td>5</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>openai_topk_128k_k16</td>
+      <td>dense_probe</td>
+      <td>0.1695</td>
+      <td>0.0691</td>
+      <td>0.1004</td>
+      <td>-0.0498</td>
+      <td>0.2507</td>
+      <td>0.1371</td>
+      <td>1.0</td>
+      <td>not distinguishable</td>
+      <td>5</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>neuron_poles_k16</td>
+      <td>beta_vae_k16</td>
+      <td>0.1080</td>
+      <td>0.1065</td>
+      <td>0.0015</td>
+      <td>-0.0464</td>
+      <td>0.0494</td>
+      <td>0.9347</td>
+      <td>1.0</td>
+      <td>not distinguishable</td>
+      <td>5</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table></details><details><summary>Stage 1 (Real LLM): EleutherAI/pythia-70m-deduped Layer 3 — Dense vs Neurons vs beta-VAE vs 4 public SAEs</summary><p class='meta'>Model <b>EleutherAI/pythia-70m-deduped</b> layer 3 · 512 samples/split · k=16 · 5 public NLP tasks (incl. SST-2 → IMDb OOD sentiment shift)</p><div id="chart_stage1_pythia70m" class="chart"></div><script>CHARTS.push(["chart_stage1_pythia70m", [{"x": ["saebench_relu_k16", "saebench_panneal_k16", "beta_vae_k16", "neuron_poles_k16", "saebench_gated_k16", "neuron_k16", "saebench_topk_k16", "dense_probe"], "y": [0.8288, 0.8492, 0.8792, 0.8783, 0.8934, 0.8884, 0.8876, 0.9191], "name": "ID test AUROC", "type": "bar"}, {"x": ["saebench_relu_k16", "saebench_panneal_k16", "beta_vae_k16", "neuron_poles_k16", "saebench_gated_k16", "neuron_k16", "saebench_topk_k16", "dense_probe"], "y": [0.8146, 0.8426, 0.8646, 0.8739, 0.8821, 0.8853, 0.8982, 0.9101], "name": "OOD AUROC", "type": "bar"}], {"barmode": "group", "height": 310, "yaxis": {"title": "mean AUROC", "range": [0.7, 1.0]}, "margin": {"l": 50, "r": 10, "t": 15, "b": 110}}]);</script><h4>Dictionary Rate-Distortion on real EleutherAI/pythia-70m-deduped activations</h4><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th></th>
@@ -1518,7 +1706,7 @@ questions. Every line expands. Slide version: <code>lessons/00 Quickstart - The 
 <h2>6 · Questions and hypotheses</h2>
 <p class="hint">Each names the claims it would test and the experiment. Add yours with <code>/form-hypothesis</code>.</p><details><summary><span class='badge' style='background:#2563eb'>stage 0</span> <b>H1</b> On a model whose features are known, does a k-sparse probe on SAE latents transfer under covariate shift better than a dense probe or a k-sparse probe on neurons?</summary><p><b>Tests claims:</b> C3, C4</p><p><b>Experiment.</b> pipeline `probing`: dense_probe vs neuron_k1 vs sae_k1 vs sae_k5; gaps paired over tasks</p></details><details><summary><span class='badge' style='background:#2563eb'>stage 0</span> <b>H2</b> When a layer is narrowed, do its units stay single-feature but coarser (the essay&#x27;s prediction) or become mixtures (the capacity prediction)?</summary><p><b>Tests claims:</b> C7, C10</p><p><b>Experiment.</b> pipeline `transformer`: add namespaces with d_mlp = 256, 64, 16 and compare `clean_neuron_share` and `n_frequencies`; then the InceptionV1 squeeze (stage 4)</p></details><details><summary><span class='badge' style='background:#2563eb'>stage 0</span> <b>H3</b> In a toy model whose features are related (correlated or hierarchical), does the network superpose unrelated features or merge related ones?</summary><p><b>Tests claims:</b> C1, C8</p><p><b>Experiment.</b> pipeline `toy`: add a namespace with correlated feature groups (Elhage et al. study correlated features in &#x27;The Geometry of Superposition&#x27;); read `interference` within and across groups</p></details><details><summary><span class='badge' style='background:#2563eb'>stage 2</span> <b>H4</b> Do k-sparse probes on neurons, with the essay&#x27;s reading rules (both poles, thresholded activations), close the gap to dense probes that SAE probes leave open?</summary><p><b>Tests claims:</b> C3, C4, C8</p><p><b>Experiment.</b> add a neuron-basis arm to the Kantamneni et al. harness (113 datasets, Gemma-2-9B layer 20): one benchmark for neurons, SAE latents and dense probes</p></details><details><summary><span class='badge' style='background:#2563eb'>stage 3</span> <b>H5</b> Does the published negative result hold on public data only?</summary><p><b>Tests claims:</b> C4</p><p><b>Experiment.</b> rebuild DeepMind&#x27;s task from HarmBench, Alpaca, AdvBench and over-refusal bench with the published jailbreak splits; dense vs 1-sparse vs k-sparse Gemma Scope probes</p></details><details><summary><span class='badge' style='background:#2563eb'>stage 0</span> <b>H6</b> Is an SAE&#x27;s advantage on a model with known features real once neurons are scored the same way?</summary><p><b>Tests claims:</b> C2, C8</p><p><b>Experiment.</b> pipeline `transformer`: `clean_neuron_share` vs `clean_latent_share` across seeds and dictionary sizes</p></details><details><summary><span class='badge' style='background:#2563eb'>stage 0</span> <b>H7</b> How does a continuous Gaussian beta-VAE compare to modern sparse dictionaries (ReLU+L1, TopK, BatchTopK, JumpReLU, Matryoshka) on the Rate-Distortion frontier and ground-truth identifiability (MCC)?</summary><p><b>Tests claims:</b> C11, C12</p><p><b>Experiment.</b> pipeline `sae`: compare `beta_vae` against `neurons`, `relu`, `topk`, `batch_topk`, `jumprelu`, `matryoshka` on MCC, explained variance, L0, coding bits and cross-seed stability</p></details><details><summary><span class='badge' style='background:#2563eb'>stage 0</span> <b>H8</b> On a toy model with hierarchical parent-child features, do standard SAEs suffer feature absorption while Matryoshka SAEs preserve the parent direction and improve hierarchical probing?</summary><p><b>Tests claims:</b> C13, C14</p><p><b>Experiment.</b> pipeline `toy` (`hierarchical`) -&gt; pipeline `absorption`: measure parent-feature absorption rate and MCC across `neurons`, `beta_vae`, `relu`, `topk`, `batch_topk`, `jumprelu` and `matryoshka`</p></details><details><summary><span class='badge' style='background:#2563eb'>stage 0</span> <b>H9</b> Does TopK / BatchTopK lose cross-seed dictionary consistency relative to ReLU+L1 even on a clean ground-truth toy model (the Paulo &amp; Belrose 2025 / Locatello et al. 2019 identifiability check)?</summary><p><b>Tests claims:</b> C11, C15</p><p><b>Experiment.</b> pipeline `sae`: compute pairwise cross-seed MCC (`seed_mcc`) across 5 seeds for every dictionary architecture</p></details>
 <h2>7 · Staged plan</h2>
-<p class="hint">Compute and memory appear only where a source states them. Nothing beyond stage 0 has been run.</p><details><summary><b>Stage 0</b> Local, Apple GPU (this repo&#x27;s reference run) <i>(implemented)</i></summary><table><tr><th>runs</th><td>toy, sae, probing, absorption, transformer pipelines; H1, H2, H3, H6, H7, H8, H9</td></tr><tr><th>models and data</th><td>generated by the pipelines; no downloads</td></tr><tr><th>compute</th><td>measured per step in data/08_reporting/audit.csv of each run</td></tr></table></details><details><summary><b>Stage 1</b> AWS, one GPU: SAE architectures on Gemma-2-2B <i>(pilot run on Pythia-70M-deduped (reference/stage1_pythia70m/); Gemma-2-2B script &amp; SageMaker launcher ready)</i></summary><table><tr><th>runs</th><td>Kantamneni et al. Section 6: k = 16 probes on width-16k Gemma-2-2B layer-12 SAEs of eight architectures; SAEBench sparse probing on the same SAEs</td></tr><tr><th>models and data</th><td>google/gemma-2-2b (gated; 2,614,341,888 parameters, float32, per the Hub); adamkarvonen/saebench_gemma-2-2b_* SAEs; the 113 probing datasets in the SAE-Probes repository</td></tr><tr><th>compute</th><td>SAEBench, Appendix: &#x27;approximately 65 minutes&#x27; per SAE for all its evaluations, &#x27;with an initial setup time of 107 minutes&#x27;, on an NVIDIA RTX 3090 with 16k-width SAEs on Gemma-2-2B. Probing compute: not stated in the paper text we read</td></tr><tr><th>code</th><td>https://github.com/sae-probes/sae-probes · https://github.com/adamkarvonen/SAEBench</td></tr><tr><th>metric</th><td>test AUC per dataset; max over L0 per architecture (Figure 12)</td></tr><tr><th>controls</th><td>same activations and splits for every probe; hyperparameters chosen on validation only</td></tr></table></details><details><summary><b>Stage 2</b> AWS: the 113-dataset result on Gemma-2-9B, plus a neuron arm (H4) <i>(planned)</i></summary><table><tr><th>runs</th><td>Kantamneni et al. Section 3.1 (reconcile to 14 of 113 tasks), then data scarcity, class imbalance, label noise, covariate shift; add k-sparse neuron probes</td></tr><tr><th>models and data</th><td>google/gemma-2-9b (gated; the IT variant has 9,241,705,984 parameters in bfloat16, per the Hub, i.e. about 18.5 GB of weights at 2 bytes each: our arithmetic); google/gemma-scope-9b-pt-res at widths 16k, 131k, 1M</td></tr><tr><th>compute</th><td>not stated in the paper text we read; size the instance from the weight footprint above plus activations, and check quota and price with the aws-billing-and-cost-management skill before launching</td></tr><tr><th>code</th><td>https://github.com/JoshEngels/SAE-Probes</td></tr><tr><th>metric</th><td>Quiver-of-Arrows test AUC with and without SAE probes; tasks where the SAE is chosen</td></tr><tr><th>controls</th><td>the paper&#x27;s five baselines; method selection on validation AUC only; identical activations for every arm</td></tr></table></details><details><summary><b>Stage 3</b> AWS: DeepMind&#x27;s OOD harmful-intent probing on public data (H5) <i>(planned)</i></summary><table><tr><th>runs</th><td>dense probe vs 1-sparse and k-sparse (k = 2..50) Gemma Scope probes, max-pooled and at the end-of-turn token; probe on SAE reconstruction</td></tr><tr><th>models and data</th><td>google/gemma-2-9b-it, layer 20; google/gemma-scope-9b-it-res; HarmBench, Alpaca (cleaned), AdvBench, over-refusal bench; the post&#x27;s six jailbreak templates and four innocuous transformations</td></tr><tr><th>compute</th><td>not stated in the post</td></tr><tr><th>code</th><td>none released: reimplementation</td></tr><tr><th>metric</th><td>AUROC on train, validation and OOD (published: 1.0, 1.0, 0.999 for the dense probe)</td></tr><tr><th>controls</th><td>the post&#x27;s train/OOD split of jailbreak types; formatting normalised between datasets</td></tr><tr><th>limits</th><td>COMPARABLE only: the post&#x27;s OOD set includes an internal chat dataset and its chat-finetuned SAEs are not public</td></tr></table></details><details><summary><b>Stage 4</b> AWS: the squeeze experiment (H2 at scale) <i>(blocked on the companion paper)</i></summary><table><tr><th>runs</th><td>InceptionV1 retrained with mixed3b at 480 and 10 channels; TopK SAE on the squeezed layer; curve-detector tuning match</td></tr><tr><th>models and data</th><td>ImageNet (licence required); InceptionV1 from scratch</td></tr><tr><th>compute</th><td>the essay states the SAE&#x27;s data (25.6 million positions from 200,000 images) but no training compute</td></tr><tr><th>code</th><td>none released; wait for the companion paper or reimplement from the essay&#x27;s description</td></tr><tr><th>metric</th><td>top-1 / top-5 (published 58.35% / 81.14%), SAE explained variance (82%), shape and photo match per detector</td></tr><tr><th>controls</th><td>the unsqueezed layer with the same SAE recipe (the essay reports shape correlations of 0.96-1.00 there)</td></tr><tr><th>limits</th><td>NOT REPRODUCIBLE YET like-for-like: the training recipe is described informally</td></tr></table></details>
+<p class="hint">Compute and memory appear only where a source states them. Nothing beyond stage 0 has been run.</p><details><summary><b>Stage 0</b> Local, Apple GPU (this repo&#x27;s reference run) <i>(implemented)</i></summary><table><tr><th>runs</th><td>toy, sae, probing, absorption, transformer pipelines; H1, H2, H3, H6, H7, H8, H9</td></tr><tr><th>models and data</th><td>generated by the pipelines; no downloads</td></tr><tr><th>compute</th><td>measured per step in data/08_reporting/audit.csv of each run</td></tr></table></details><details><summary><b>Stage 1</b> AWS, one GPU: SAE architectures on Gemma-2-2B <i>(pilot runs frozen on Pythia-70M-deduped (reference/stage1_pythia70m/) and GPT-2 Small on Colab T4 GPU (reference/stage1_gpt2/); Gemma-2-2B Colab &amp; SageMaker launchers ready)</i></summary><table><tr><th>runs</th><td>Kantamneni et al. Section 6: k = 16 probes on width-16k Gemma-2-2B layer-12 SAEs of eight architectures; SAEBench sparse probing on the same SAEs</td></tr><tr><th>models and data</th><td>google/gemma-2-2b (gated; 2,614,341,888 parameters, float32, per the Hub); adamkarvonen/saebench_gemma-2-2b_* SAEs; the 113 probing datasets in the SAE-Probes repository</td></tr><tr><th>compute</th><td>SAEBench, Appendix: &#x27;approximately 65 minutes&#x27; per SAE for all its evaluations, &#x27;with an initial setup time of 107 minutes&#x27;, on an NVIDIA RTX 3090 with 16k-width SAEs on Gemma-2-2B. Probing compute: not stated in the paper text we read</td></tr><tr><th>code</th><td>https://github.com/sae-probes/sae-probes · https://github.com/adamkarvonen/SAEBench</td></tr><tr><th>metric</th><td>test AUC per dataset; max over L0 per architecture (Figure 12)</td></tr><tr><th>controls</th><td>same activations and splits for every probe; hyperparameters chosen on validation only</td></tr></table></details><details><summary><b>Stage 2</b> AWS: the 113-dataset result on Gemma-2-9B, plus a neuron arm (H4) <i>(planned)</i></summary><table><tr><th>runs</th><td>Kantamneni et al. Section 3.1 (reconcile to 14 of 113 tasks), then data scarcity, class imbalance, label noise, covariate shift; add k-sparse neuron probes</td></tr><tr><th>models and data</th><td>google/gemma-2-9b (gated; the IT variant has 9,241,705,984 parameters in bfloat16, per the Hub, i.e. about 18.5 GB of weights at 2 bytes each: our arithmetic); google/gemma-scope-9b-pt-res at widths 16k, 131k, 1M</td></tr><tr><th>compute</th><td>not stated in the paper text we read; size the instance from the weight footprint above plus activations, and check quota and price with the aws-billing-and-cost-management skill before launching</td></tr><tr><th>code</th><td>https://github.com/JoshEngels/SAE-Probes</td></tr><tr><th>metric</th><td>Quiver-of-Arrows test AUC with and without SAE probes; tasks where the SAE is chosen</td></tr><tr><th>controls</th><td>the paper&#x27;s five baselines; method selection on validation AUC only; identical activations for every arm</td></tr></table></details><details><summary><b>Stage 3</b> AWS: DeepMind&#x27;s OOD harmful-intent probing on public data (H5) <i>(planned)</i></summary><table><tr><th>runs</th><td>dense probe vs 1-sparse and k-sparse (k = 2..50) Gemma Scope probes, max-pooled and at the end-of-turn token; probe on SAE reconstruction</td></tr><tr><th>models and data</th><td>google/gemma-2-9b-it, layer 20; google/gemma-scope-9b-it-res; HarmBench, Alpaca (cleaned), AdvBench, over-refusal bench; the post&#x27;s six jailbreak templates and four innocuous transformations</td></tr><tr><th>compute</th><td>not stated in the post</td></tr><tr><th>code</th><td>none released: reimplementation</td></tr><tr><th>metric</th><td>AUROC on train, validation and OOD (published: 1.0, 1.0, 0.999 for the dense probe)</td></tr><tr><th>controls</th><td>the post&#x27;s train/OOD split of jailbreak types; formatting normalised between datasets</td></tr><tr><th>limits</th><td>COMPARABLE only: the post&#x27;s OOD set includes an internal chat dataset and its chat-finetuned SAEs are not public</td></tr></table></details><details><summary><b>Stage 4</b> AWS: the squeeze experiment (H2 at scale) <i>(blocked on the companion paper)</i></summary><table><tr><th>runs</th><td>InceptionV1 retrained with mixed3b at 480 and 10 channels; TopK SAE on the squeezed layer; curve-detector tuning match</td></tr><tr><th>models and data</th><td>ImageNet (licence required); InceptionV1 from scratch</td></tr><tr><th>compute</th><td>the essay states the SAE&#x27;s data (25.6 million positions from 200,000 images) but no training compute</td></tr><tr><th>code</th><td>none released; wait for the companion paper or reimplement from the essay&#x27;s description</td></tr><tr><th>metric</th><td>top-1 / top-5 (published 58.35% / 81.14%), SAE explained variance (82%), shape and photo match per detector</td></tr><tr><th>controls</th><td>the unsqueezed layer with the same SAE recipe (the essay reports shape correlations of 0.96-1.00 there)</td></tr><tr><th>limits</th><td>NOT REPRODUCIBLE YET like-for-like: the training recipe is described informally</td></tr></table></details>
 <script>
 const dark = matchMedia("(prefers-color-scheme: dark)").matches;
 const theme = {paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)", font:{color: dark ? "#e6edf3" : "#1f2328"},

@@ -140,8 +140,9 @@ def results() -> str:
                     "margin": {"l": 60, "r": 20, "t": 20, "b": 50},
                 }),
             )
-    lm_dir = REF / "stage1_pythia70m"
-    if (lm_dir / "stage1_rows.csv").exists():
+    for lm_dir in sorted(REF.glob("stage1_*")):
+        if not (lm_dir / "stage1_rows.csv").exists():
+            continue
         rows_df = pd.read_csv(lm_dir / "stage1_rows.csv")
         lm_meta = json.loads((lm_dir / "stage1_meta.json").read_text())
         agg = rows_df.groupby("method")[["auroc_test", "auroc_ood"]].mean().sort_values("auroc_ood")
@@ -151,23 +152,26 @@ def results() -> str:
         ]
         rd_tbl = pd.DataFrame(lm_meta["dictionaries"]).T.round(4).to_html(border=0)
         find_tbl = pd.read_csv(lm_dir / "findings.csv").round(4).head(10).to_html(index=False, border=0)
+        hook_txt = f" ({lm_meta['hook']})" if lm_meta.get("hook") else ""
+        n_saes = sum(1 for k in lm_meta["dictionaries"] if k != "beta_vae")
         lm_body = (
-            f"<p class='meta'>Model <b>{esc(lm_meta['model'])}</b> layer {lm_meta['layer']} · "
+            f"<p class='meta'>Model <b>{esc(lm_meta['model'])}</b> layer {lm_meta['layer']}{esc(hook_txt)} · "
             f"{lm_meta['n_samples']} samples/split · k={lm_meta['k']} · 5 public NLP tasks "
             f"(incl. SST-2 → IMDb OOD sentiment shift)</p>"
-            + chart("stage1_lm", lm_traces, {
+            + chart(f"chart_{lm_dir.name}", lm_traces, {
                 "barmode": "group",
                 "height": 310,
                 "yaxis": {"title": "mean AUROC", "range": [0.7, 1.0]},
                 "margin": {"l": 50, "r": 10, "t": 15, "b": 110},
             })
-            + "<h4>Dictionary Rate-Distortion on real Pythia-70M activations</h4>"
+            + f"<h4>Dictionary Rate-Distortion on real {esc(lm_meta['model'])} activations</h4>"
             + rd_tbl
             + "<h4>Top paired OOD gaps (Holm-adjusted over 5 tasks)</h4>"
             + find_tbl
         )
         out += details(
-            "Stage 1 Pilot (Real LLM): Pythia-70M Layer 3 — Dense vs Neurons vs beta-VAE vs 4 SAEBench SAEs",
+            f"Stage 1 (Real LLM): {esc(lm_meta['model'])} Layer {lm_meta['layer']}{esc(hook_txt)}"
+            f" — Dense vs Neurons vs beta-VAE vs {n_saes} public SAEs",
             lm_body,
         )
     return out

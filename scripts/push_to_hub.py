@@ -240,14 +240,15 @@ def dataset_folders(env: dict, out: Path) -> dict[str, Path]:
             (results / f.name).write_bytes(f.read_bytes())
             if f.suffix == ".csv":
                 csv_files.append((f.stem, f.name))
-    lm_dir = REF / "stage1_pythia70m"
-    if lm_dir.exists():
-        (results / "stage1_pythia70m").mkdir()
+    for lm_dir in sorted(REF.glob("stage1_*")):
+        if not lm_dir.is_dir():
+            continue
+        (results / lm_dir.name).mkdir()
         for f in sorted(lm_dir.iterdir()):
             if f.is_file() and f.name != "README.md":
-                (results / "stage1_pythia70m" / f.name).write_bytes(f.read_bytes())
+                (results / lm_dir.name / f.name).write_bytes(f.read_bytes())
                 if f.suffix == ".csv":
-                    csv_files.append((f"stage1_pythia70m_{f.stem}", f"stage1_pythia70m/{f.name}"))
+                    csv_files.append((f"{lm_dir.name}_{f.stem}", f"{lm_dir.name}/{f.name}"))
 
     rec = pd.read_csv(REF / "reconciliation.csv")
     status = ", ".join(f"{n} {s}" for s, n in rec.status.value_counts().items())

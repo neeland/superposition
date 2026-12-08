@@ -382,7 +382,7 @@ stages:
     code: "https://github.com/sae-probes/sae-probes · https://github.com/adamkarvonen/SAEBench"
     metric: "test AUC per dataset; max over L0 per architecture (Figure 12)"
     controls: "same activations and splits for every probe; hyperparameters chosen on validation only"
-    status: "pilot run on Pythia-70M-deduped (reference/stage1_pythia70m/); Gemma-2-2B script & SageMaker launcher ready"
+    status: "pilot runs frozen on Pythia-70M-deduped (reference/stage1_pythia70m/) and GPT-2 Small on Colab T4 GPU (reference/stage1_gpt2/); Gemma-2-2B Colab & SageMaker launchers ready"
   - id: 2
     name: "AWS: the 113-dataset result on Gemma-2-9B, plus a neuron arm (H4)"
     runs: "Kantamneni et al. Section 3.1 (reconcile to 14 of 113 tasks), then data scarcity, class imbalance, label noise, covariate shift; add k-sparse neuron probes"

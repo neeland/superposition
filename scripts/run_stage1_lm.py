@@ -77,9 +77,14 @@ def load_text_tasks(n_samples: int, seed: int) -> list[dict]:
 
 @torch.no_grad()
 def extract_residual(
-    model_name: str, layer: int, texts: list[str], batch_size: int = 32, max_length: int = 128
+    model_name: str,
+    layer: int,
+    texts: list[str],
+    hook: str = "resid_post",
+    batch_size: int = 32,
+    max_length: int = 128,
 ) -> np.ndarray:
-    """Mean-pooled residual-stream activations at `layer` using Hugging Face transformers."""
+    """Mean-pooled residual-stream activations at `layer` (`resid_pre` or `resid_post`)."""
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     dev = device()
@@ -88,6 +93,7 @@ def extract_residual(
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=dtype).to(dev).eval()
+    hs_idx = layer if hook == "resid_pre" else layer + 1
     acts = []
     for i in range(0, len(texts), batch_size):
         enc = tok(
@@ -98,7 +104,7 @@ def extract_residual(
             max_length=max_length,
         ).to(dev)
         out = model(**enc, output_hidden_states=True)
-        h = out.hidden_states[layer + 1].float()  # (B, T, d_model)
+        h = out.hidden_states[hs_idx].float()  # (B, T, d_model)
         mask = enc["attention_mask"].unsqueeze(-1).float()
         pooled = (h * mask).sum(1) / mask.sum(1).clamp_min(1.0)
         acts.append(pooled.cpu().numpy())
@@ -130,13 +136,20 @@ def load_sae_lens(release: str, sae_id: str):
     return lens_sae, dev
 
 
-def encode_sae_lens(lens_sae, dev: torch.device, h: np.ndarray) -> tuple[np.ndarray, dict]:
-    """Encode activations with an already-loaded `sae-lens` SAE and measure EV + L0."""
-    ht = torch.as_tensor(h, dtype=torch.float32, device=dev)
+def encode_sae_lens(
+    lens_sae, dev: torch.device, h: np.ndarray, batch_size: int = 256
+) -> tuple[np.ndarray, dict]:
+    """Encode activations in batches with an already-loaded `sae-lens` SAE and measure EV + L0."""
+    f_chunks, h_hat_chunks = [], []
     with torch.no_grad():
-        f = lens_sae.encode(ht)
-        h_hat = lens_sae.decode(f)
-    f_np, h_hat_np = f.cpu().numpy(), h_hat.cpu().numpy()
+        for i in range(0, len(h), batch_size):
+            ht = torch.as_tensor(h[i : i + batch_size], dtype=torch.float32, device=dev)
+            f = lens_sae.encode(ht)
+            h_hat = lens_sae.decode(f)
+            f_chunks.append(f.cpu().numpy())
+            h_hat_chunks.append(h_hat.cpu().numpy())
+    f_np = np.concatenate(f_chunks, axis=0)
+    h_hat_np = np.concatenate(h_hat_chunks, axis=0)
     stats = {
         "explained_variance": explained_variance(h, h_hat_np),
         "l0": float((f_np > 0).sum(1).mean()),
@@ -149,8 +162,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--model", default="EleutherAI/pythia-70m-deduped")
     ap.add_argument("--layer", type=int, default=3)
+    ap.add_argument("--hook", choices=["resid_post", "resid_pre"], default="resid_post")
     ap.add_argument("--n-samples", type=int, default=512)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--out-dir", type=Path, default=OUT)
     ap.add_argument(
         "--sae",
         action="append",
@@ -160,7 +175,8 @@ def main() -> None:
     ap.add_argument("--k", type=int, default=16, help="Sparsity k for sparse probes")
     args = ap.parse_args()
 
-    OUT.mkdir(parents=True, exist_ok=True)
+    out_dir = args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
     tasks = load_text_tasks(args.n_samples, args.seed)
     # Extract activations once per unique text split across tasks
     cache: dict[tuple[str, ...], np.ndarray] = {}
@@ -168,7 +184,7 @@ def main() -> None:
     def get_acts(texts: list[str]) -> np.ndarray:
         key = (texts[0], texts[-1], str(len(texts)))
         if key not in cache:
-            cache[key] = extract_residual(args.model, args.layer, texts)
+            cache[key] = extract_residual(args.model, args.layer, texts, hook=args.hook)
         return cache[key]
 
     all_train = np.concatenate([get_acts(t["train"][0]) for t in tasks], axis=0)
@@ -237,23 +253,24 @@ def main() -> None:
             )
 
     df = pd.DataFrame(rows)
-    df.to_csv(OUT / "stage1_rows.csv", index=False)
+    df.to_csv(out_dir / "stage1_rows.csv", index=False)
     board = df.groupby("method")[["auroc_test", "auroc_ood"]].agg(["mean", "std"])
-    board.to_csv(OUT / "leaderboard.csv")
+    board.to_csv(out_dir / "leaderboard.csv")
     losses = {
         m: 1.0 - g.sort_values("task")["auroc_ood"].to_numpy()
         for m, g in df.groupby("method")
     }
     found = findings.gaps(losses)
-    found.to_csv(OUT / "findings.csv", index=False)
+    found.to_csv(out_dir / "findings.csv", index=False)
     meta = {
         "model": args.model,
         "layer": args.layer,
+        "hook": args.hook,
         "n_samples": args.n_samples,
         "k": args.k,
         "dictionaries": sae_rd,
     }
-    (OUT / "stage1_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
+    (out_dir / "stage1_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     print("\nDictionary Rate-Distortion on real LLM activations:")
     print(pd.DataFrame(sae_rd).T.round(4).to_string())
     print("\nProbing leaderboard:")
