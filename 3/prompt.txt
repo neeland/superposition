@@ -1,0 +1,1 @@
+continue run colab full runs with wandb logging
