@@ -30,6 +30,8 @@ import sys
 import urllib.parse
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 REPO = os.environ.get("GITHUB_REPOSITORY", "neeland/superposition")
 BRANCH = os.environ.get("WIKI_SOURCE_BRANCH", "main")
@@ -90,19 +92,20 @@ def notebooks_page(lesson_files: list[Path]) -> str:
     rows = [
         "# Notebooks",
         "",
-        "Every lesson runs end to end in Colab or Kaggle: the notebook clones this repo, "
-        "installs it and runs the lesson's Kedro pipeline. No local setup needed. In "
-        "SageMaker Studio (the badge opens the console), or any other Jupyter, "
-        "clone the repo and run a notebook: its first cell does the same.",
+        "Every lesson and the 6-stage HF + Colab learning path runs end to end in Colab or "
+        "Kaggle: the notebook clones this repo, installs it, reads `HF_TOKEN` from Colab "
+        "Secrets if present, and runs the pipeline. No local setup needed.",
         "",
-        "| Lesson | Colab | Kaggle | SageMaker Studio |",
+        "| Notebook / Lesson | Colab | Kaggle | SageMaker Studio |",
         "| --- | --- | --- | --- |",
     ]
+    seen_nb: set[str] = set()
     for f in lesson_files:
         text = f.read_text(encoding="utf-8")
         url = colab_url(text)
         if not url:
             continue
+        seen_nb.add(url.rsplit("/", 1)[-1])
         m = TITLE_RE.search(FRONT_MATTER_RE.sub("", text))
         title = (m.group(1).strip() if m else page_name(f.name)).replace("|", "/")
         link = f"[{title}]({wiki_slug(page_name(f.name))})"
@@ -112,7 +115,62 @@ def notebooks_page(lesson_files: list[Path]) -> str:
             f"| [![Open In Kaggle]({KAGGLE_BADGE})]({o['Kaggle']}) "
             f"| [![Open In SageMaker Studio]({SAGEMAKER_BADGE})]({o['SageMaker Studio']}) |"
         )
+    # Also include standalone notebooks (e.g. 06_colab_hf_learning_path.ipynb)
+    for nb_path in sorted((ROOT / "notebooks").glob("*.ipynb")):
+        if nb_path.name in seen_nb:
+            continue
+        url = f"https://colab.research.google.com/github/{REPO}/blob/{BRANCH}/notebooks/{nb_path.name}"
+        o = other_launchers(url)
+        label = nb_path.stem.replace("_", " ").title()
+        target = "Learning-Path" if "learning_path" in nb_path.stem else f"https://github.com/{REPO}/blob/{BRANCH}/notebooks/{nb_path.name}"
+        rows.append(
+            f"| [{label}]({target}) | [![Open In Colab]({COLAB_BADGE})]({url}) "
+            f"| [![Open In Kaggle]({KAGGLE_BADGE})]({o['Kaggle']}) "
+            f"| [![Open In SageMaker Studio]({SAGEMAKER_BADGE})]({o['SageMaker Studio']}) |"
+        )
     return "\n".join(rows) + "\n"
+
+
+def learning_path_page() -> str:
+    d = yaml.safe_load((ROOT / "docs" / "debate.yml").read_text(encoding="utf-8"))
+    colab_main = (
+        f"https://colab.research.google.com/github/{REPO}/blob/{BRANCH}"
+        "/notebooks/06_colab_hf_learning_path.ipynb"
+    )
+    lines = [
+        "# Interactive HF + Colab Learning Path",
+        "",
+        f"[![Open In Colab]({COLAB_BADGE})]({colab_main}) · "
+        "[Interactive Report (HF Space)](https://huggingface.co/spaces/neelan/superposition-portal) · "
+        "[[Papers and Models|Papers-and-Models]] · [[Notebooks|Notebooks]]",
+        "",
+        "Six hands-on, code-centric stages from toy superposition to real-LLM probing and "
+        "circuits, wired directly to Hugging Face Hub and Google Colab GPU.",
+        "",
+        "| Stage | Concrete output | Colab | Hugging Face | External resources |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for st in d.get("learning_path", []):
+        c_url = f"https://colab.research.google.com/github/{REPO}/blob/{BRANCH}/notebooks/{st['notebook']}.ipynb"
+        ext = " · ".join(f"[{e['name']}]({e['url']})" for e in st.get("external", []))
+        lines.append(
+            f"| **{st['id']}. {st['title']}** | {st['output']} (`{st['cmd']}`) "
+            f"| [Colab]({c_url}) | [HF Hub]({st['hf_link']}) | {ext} |"
+        )
+    lines += [
+        "",
+        "> **Versioning note:** Current SAELens installs TransformerLens 4 (which removed "
+        "`HookedTransformer` in favour of `SAETransformerBridge`). Keep separate pinned "
+        "environments for older course notebooks vs current-library experiments.",
+        "",
+        "## Python Mech-Interp Ecosystem & Communities",
+        "",
+        "| Resource | Kind | What it provides |",
+        "| --- | --- | --- |",
+    ]
+    for c in d.get("communities", []):
+        lines.append(f"| [{c['name']}]({c['url']}) | {c['kind']} | {c['note']} |")
+    return "\n".join(lines) + "\n"
 
 
 def lessons() -> list[Path]:
@@ -150,7 +208,13 @@ def rewrite_links(text: str, pages: set[str], src_dir: Path = ROOT) -> str:
 
 
 def sidebar(readme: str, pages: set[str], colab: dict[str, str]) -> str:
-    lines = ["**[[superposition|Home]]**", "", "[[▶ All notebooks in Colab|Notebooks]]"]
+    lines = [
+        "**[[superposition|Home]]**",
+        "",
+        "- [[🧭 HF + Colab Learning Path|Learning-Path]]",
+        "- [[▶ All Notebooks in Colab|Notebooks]]",
+        "- [[📚 Papers & Models|Papers-and-Models]]",
+    ]
     section = None
     for line in readme.splitlines():
         if line.startswith("## ") and "Maintaining" not in line:
@@ -165,6 +229,15 @@ def sidebar(readme: str, pages: set[str], colab: dict[str, str]) -> str:
             if name in colab:
                 link += f" · [Colab]({colab[name]})"
             lines.append(link)
+    lines += [
+        "",
+        "**Connected hubs**",
+        "- [Interactive Report (HF Space)](https://huggingface.co/spaces/neelan/superposition-portal)",
+        "- [Hugging Face Papers](https://huggingface.co/papers)",
+        "- [Neuronpedia](https://www.neuronpedia.org/)",
+        "- [MIB Leaderboard](https://huggingface.co/spaces/mib-bench/leaderboard)",
+        "- [ARENA 3.0](https://github.com/callummcdougall/ARENA_3.0)",
+    ]
     return "\n".join(lines).strip() + "\n"
 
 
@@ -180,7 +253,14 @@ def main(out_dir: str) -> int:
             old.unlink()
 
     lesson_files = sorted((ROOT / "lessons").glob("[0-9][0-9] *.md"))
-    colab = {f.name: u for f in lesson_files if (u := colab_url(f.read_text(encoding="utf-8")))}
+    nb_by_prefix = {nb.name[:2]: nb.name for nb in sorted((ROOT / "notebooks").glob("[0-9][0-9]_*.ipynb"))}
+    colab: dict[str, str] = {}
+    for f in lesson_files:
+        u = colab_url(f.read_text(encoding="utf-8"))
+        if not u and f.name[:2] in nb_by_prefix:
+            u = f"https://colab.research.google.com/github/{REPO}/blob/{BRANCH}/notebooks/{nb_by_prefix[f.name[:2]]}"
+        if u:
+            colab[f.name] = u
 
     for src in files:
         text = FRONT_MATTER_RE.sub("", src.read_text(encoding="utf-8"))
@@ -198,6 +278,9 @@ def main(out_dir: str) -> int:
 
     (out / "Notebooks.md").write_text(
         f"{GENERATED_MARK}\n{notebooks_page(lesson_files)}", encoding="utf-8"
+    )
+    (out / "Learning-Path.md").write_text(
+        f"{GENERATED_MARK}\n{learning_path_page()}", encoding="utf-8"
     )
 
     figs = ROOT / "lessons" / "figures"

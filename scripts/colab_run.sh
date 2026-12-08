@@ -2,8 +2,9 @@
 # Scaled-out GPU runs on Google Colab via `google-colab-cli`, logged live to W&B / MLflow.
 # Modeled on deep-actuarial-science/scripts/colab_run.sh.
 #
-#   scripts/colab_run.sh                        # stage1_gpt2 + stage1_splitting on Colab GPU
-#   scripts/colab_run.sh stage1_gpt2            # GPT-2 Small L8: dense, neurons, poles, beta-VAE, OpenAI TopK 32k/128k
+#   scripts/colab_run.sh                        # stage1_pythia160m + stage1_gpt2 on Colab GPU
+#   scripts/colab_run.sh stage1_pythia160m      # Pythia-160M L8: 16 tasks, k={1,16}, 6 SAEBench architectures (ReLU/TopK/BatchTopK/JumpReLU/Matryoshka/Gated)
+#   scripts/colab_run.sh stage1_gpt2            # GPT-2 Small L8: 16 tasks, k={1,16}, dense, neurons, poles, beta-VAE, OpenAI TopK 32k/128k
 #   scripts/colab_run.sh stage1_splitting       # GPT-2 Small L8 feature-splitting width sweep (768..49152)
 #   scripts/colab_run.sh stage1_gemma2b         # Gemma-2-2B L12: Gemma Scope JumpReLU + SAEBench + Matryoshka (needs HF_TOKEN access)
 #   scripts/colab_run.sh reference              # full Stage-0 Kedro reference run on CUDA GPU
@@ -52,7 +53,7 @@ if [ "${1:-}" = "smoke" ]; then
   REF_ENV=smoke
   PASSES="smoke"
 else
-  PASSES="${*:-stage1_gpt2 stage1_splitting}"
+  PASSES="${*:-stage1_pythia160m stage1_gpt2}"
 fi
 
 if [ -z "${WANDB_API_KEY:-}" ] && [ "${WANDB_MODE:-}" != "offline" ] && [ "${WANDB_MODE:-}" != "disabled" ]; then

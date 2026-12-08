@@ -27,7 +27,7 @@
 
 **Read finding 5 with care.** The clean-neuron share passes only because the tolerance is 2 seed sd and our three seeds spread from 51% to 95%; they grok between epochs 15,600 and 21,800, later than the paper's "around 10,000".
 
-**What these do not show.** Findings 1 to 4 are on a toy model whose features are independent and whose SAE is right by construction. The language-model results they echo (Kantamneni et al. 2025; Smith et al. 2025) are recorded with their sources but **not yet reproduced here**: stages 1 to 4 of the plan in the report have not been run.
+**What these do not show.** Findings 1 to 4 and 7 to 10 are on synthetic toy models and a one-layer modular-addition transformer. Stage-1 real language-model probing has been run on ungated models (`EleutherAI/pythia-70m-deduped`, `EleutherAI/pythia-160m-deduped`, and `openai-community/gpt2` via `scripts/run_stage1_lm.py` / `scripts/colab_run.sh`), while larger gated Gemma-2-9B and ImageNet stages (Stages 2–4) remain planned.
 
 ## Benchmarks: paper → result → reproduction
 
@@ -88,6 +88,14 @@ flowchart LR
 | Reference run | `reference/`: the frozen run behind every published number (`scripts/freeze_reference.py`) |
 | Tracking | kedro-mlflow (`mlflow.db`); optional W&B |
 | Hugging Face | `scripts/push_to_hub.py`: models, datasets and the report as a Space |
+
+## Interactive HF + Colab learning path & community resources
+
+Start with the 6-stage code-centric lab ([`06_colab_hf_learning_path.ipynb`](./notebooks/06_colab_hf_learning_path.ipynb) · [Open in Colab](https://colab.research.google.com/github/neeland/superposition/blob/main/notebooks/06_colab_hf_learning_path.ipynb)), the full paper & resource map ([Papers and Models](./Papers%20and%20Models.md) with [`hf.co/papers`](https://huggingface.co/papers) backlinks), and the interactive report ([`docs/index.html`](./docs/index.html)):
+
+- **Interactive explorers & leaderboards:** [Neuronpedia](https://www.neuronpedia.org/) · [MIB Leaderboard (HF Space)](https://huggingface.co/spaces/mib-bench/leaderboard) · [SAEBench](https://github.com/adamkarvonen/SAEBench) · [Hugging Face Papers](https://huggingface.co/papers)
+- **Open-source Python libraries:** [SAELens](https://github.com/jbloomAus/SAELens) ([docs](https://decoderesearch.github.io/SAELens/)) · [dictionary_learning](https://github.com/saprmarks/dictionary_learning) · [EleutherAI/sparsify](https://github.com/EleutherAI/sparsify) · [NNsight](https://github.com/ndif-team/nnsight) ([tutorials](https://nnsight.net/tutorials/)) · [circuit-tracer](https://github.com/safety-research/circuit-tracer) · [TransformerLens](https://github.com/TransformerLensOrg/TransformerLens) · [pyvene](https://github.com/stanfordnlp/pyvene)
+- **Curricula & research groups:** [ARENA 3.0](https://github.com/callummcdougall/ARENA_3.0) · [Transformer Circuits](https://transformer-circuits.pub/) · [EleutherAI](https://www.eleuther.ai/) · [Goodfire Research](https://www.goodfire.ai/research)
 
 ## Maintaining
 

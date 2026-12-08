@@ -1,11 +1,22 @@
-# Stage 1 real LLM probing pilot (scripts/run_stage1_lm.py): pinned Hugging Face Hub models
-# and datasets. Checked live by `scripts/hf_sources.py --check`.
+# Stage 1 real LLM probing suite (scripts/run_stage1_lm.py): pinned Hugging Face Hub models,
+# SAEs, and public NLP datasets. Checked live by `scripts/hf_sources.py --check`.
 stage1:
   model:
     hub_kind: models
     repo: EleutherAI/pythia-70m-deduped
     revision: e93a9faa
     layer: 3
+  models_scaled:
+    pythia_160m:
+      hub_kind: models
+      repo: EleutherAI/pythia-160m-deduped
+      revision: 582159a2
+      layer: 8
+    gpt2_small:
+      hub_kind: models
+      repo: openai-community/gpt2
+      revision: 607a30d7
+      layer: 8
   saes:
     hub_kind: models
     repo: canrager/lm_sae
@@ -15,6 +26,11 @@ stage1:
       saebench_topk: sae_bench_pythia70m_sweep_topk_ctx128_0730::blocks.3.hook_resid_post__trainer_0
       saebench_gated: sae_bench_pythia70m_sweep_gated_ctx128_0730::blocks.3.hook_resid_post__trainer_0
       saebench_panneal: sae_bench_pythia70m_sweep_panneal_ctx128_0730::blocks.3.hook_resid_post__trainer_16
+  saes_pythia160m:
+    hub_kind: models
+    repo: adamkarvonen/saebench_pythia-160m-deduped_width-2pow14_date-0108
+    revision: e8ec978f
+    layer: 8
   datasets:
     sst2:
       hub_kind: datasets
@@ -24,7 +40,23 @@ stage1:
       hub_kind: datasets
       repo: stanfordnlp/imdb
       revision: e6281661
+    rotten_tomatoes:
+      hub_kind: datasets
+      repo: cornell-movie-review-data/rotten_tomatoes
+      revision: aa13bc28
     ag_news:
       hub_kind: datasets
       repo: fancyzhx/ag_news
       revision: eb185aad
+    tweet_eval:
+      hub_kind: datasets
+      repo: cardiffnlp/tweet_eval
+      revision: b3a375ba
+    boolq:
+      hub_kind: datasets
+      repo: google/boolq
+      revision: 35b264d0
+    dbpedia_14:
+      hub_kind: datasets
+      repo: fancyzhx/dbpedia_14
+      revision: 9abd46cf

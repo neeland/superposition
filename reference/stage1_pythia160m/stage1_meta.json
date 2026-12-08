@@ -1,0 +1,51 @@
+{
+  "model": "EleutherAI/pythia-160m-deduped",
+  "layer": 8,
+  "hook": "resid_post",
+  "suite": "full",
+  "n_tasks": 16,
+  "n_samples": 512,
+  "exclude_bos": true,
+  "k": 16,
+  "ks": [
+    1,
+    16
+  ],
+  "dictionaries": {
+    "beta_vae": {
+      "explained_variance": 0.6726537942886353,
+      "l0": 127.92100977198697,
+      "coding_bits": 380.20245361328125
+    },
+    "saebench_relu": {
+      "explained_variance": 0.06415450572967529,
+      "l0": 29.943359375,
+      "coding_bits": 240.44926424204175
+    },
+    "saebench_topk": {
+      "explained_variance": 0.6213033199310303,
+      "l0": 78.06380208333333,
+      "coding_bits": 433.8613135998884
+    },
+    "saebench_batch_topk": {
+      "explained_variance": 0.5326499342918396,
+      "l0": 19.151692708333332,
+      "coding_bits": 127.8048669254386
+    },
+    "saebench_jumprelu": {
+      "explained_variance": 0.5127362608909607,
+      "l0": 16.021484375,
+      "coding_bits": 111.35197943702178
+    },
+    "saebench_matryoshka": {
+      "explained_variance": 0.5579683780670166,
+      "l0": 21.264322916666668,
+      "coding_bits": 150.32401119817715
+    },
+    "saebench_gated": {
+      "explained_variance": 0.5829145312309265,
+      "l0": 35.087239583333336,
+      "coding_bits": 233.11959946612333
+    }
+  }
+}

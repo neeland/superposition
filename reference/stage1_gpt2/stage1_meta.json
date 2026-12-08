@@ -2,23 +2,30 @@
   "model": "openai-community/gpt2",
   "layer": 8,
   "hook": "resid_post",
+  "suite": "full",
+  "n_tasks": 16,
   "n_samples": 512,
+  "exclude_bos": true,
   "k": 16,
+  "ks": [
+    1,
+    16
+  ],
   "dictionaries": {
     "beta_vae": {
-      "explained_variance": 0.7031860947608948,
-      "l0": 127.984375,
-      "coding_bits": 2193.80908203125
+      "explained_variance": 0.5383373498916626,
+      "l0": 127.9641693811075,
+      "coding_bits": 901.2814331054688
     },
     "openai_topk_32k": {
-      "explained_variance": 0.9625239372253418,
-      "l0": 28.958203125,
-      "coding_bits": 180.14491210374814
+      "explained_variance": 0.3325918912887573,
+      "l0": 32.0,
+      "coding_bits": 256.8580714732658
     },
     "openai_topk_128k": {
-      "explained_variance": 0.9364118576049805,
+      "explained_variance": 0.26523661613464355,
       "l0": 32.0,
-      "coding_bits": 187.38316057707223
+      "coding_bits": 257.683101931701
     }
   }
 }

@@ -71,6 +71,8 @@ def install_deps(need_lm: bool) -> str:
     pkgs = ["-e", "."]
     if need_lm:
         pkgs += ["sae-lens>=5", "datasets>=3", "transformers>=4.45"]
+    if os.environ.get("WANDB_PROJECT") or os.environ.get("WANDB_API_KEY"):
+        pkgs += ["wandb"]
     if uv:
         run_cmd([uv, "pip", "install", "--system", "--no-build-isolation", *pkgs], cwd=WORK)
     else:
@@ -97,9 +99,102 @@ def run_stage1(name: str, args: list[str], out_dir: Path) -> None:
     print(f"   done in {(time.monotonic() - t0) / 60:.1f} min", flush=True)
 
 
+def _run_pass(p: str, out_dir: Path) -> None:
+    if p == "stage1_pythia160m":
+        # Pythia-160M-deduped L8 resid_post across 16 real NLP tasks, k in {1, 16}:
+        # Dense vs Neurons vs Both-Poles (H4) vs beta-VAE (H7) vs ALL 6 matched-L0 (16k)
+        # SAEBench architectures (Standard ReLU, TopK, BatchTopK, JumpReLU, Matryoshka, Gated)!
+        repo = "hf://adamkarvonen/saebench_pythia-160m-deduped_width-2pow14_date-0108"
+        run_stage1(
+            "stage1_pythia160m",
+            [
+                "--model", "EleutherAI/pythia-160m-deduped",
+                "--layer", "8",
+                "--hook", "resid_post",
+                "--suite", "full",
+                "--n-samples", "512",
+                "--ks", "1,16",
+                "--exclude-bos",
+                "--sae", f"saebench_relu={repo}::Standard_pythia-160m-deduped__0108/resid_post_layer_8/trainer_2",
+                "--sae", f"saebench_topk={repo}::TopK_pythia-160m-deduped__0108/resid_post_layer_8/trainer_2",
+                "--sae", f"saebench_batch_topk={repo}::BatchTopK_pythia-160m-deduped__0108/resid_post_layer_8/trainer_2",
+                "--sae", f"saebench_jumprelu={repo}::JumpRelu_pythia-160m-deduped__0108/resid_post_layer_8/trainer_2",
+                "--sae", f"saebench_matryoshka={repo}::MatryoshkaBatchTopK_pythia-160m-deduped__0108/resid_post_layer_8/trainer_2",
+                "--sae", f"saebench_gated={repo}::GatedSAE_pythia-160m-deduped__0108/resid_post_layer_8/trainer_2",
+            ],
+            out_dir,
+        )
+    elif p == "stage1_gpt2":
+        # GPT-2 Small L8 resid_post across 16 real NLP tasks, k in {1, 16}:
+        # Dense vs Neurons vs Both-Poles (H4) vs beta-VAE (H7) vs OpenAI TopK 32k & 128k
+        run_stage1(
+            "stage1_gpt2",
+            [
+                "--model", "openai-community/gpt2",
+                "--layer", "8",
+                "--hook", "resid_post",
+                "--suite", "full",
+                "--n-samples", "512",
+                "--ks", "1,16",
+                "--exclude-bos",
+                "--sae", "openai_topk_32k=gpt2-small-resid-post-v5-32k::blocks.8.hook_resid_post",
+                "--sae", "openai_topk_128k=gpt2-small-resid-post-v5-128k::blocks.8.hook_resid_post",
+            ],
+            out_dir,
+        )
+    elif p == "stage1_splitting":
+        run_stage1(
+            "stage1_splitting",
+            [
+                "--model", "openai-community/gpt2",
+                "--layer", "8",
+                "--hook", "resid_pre",
+                "--n-samples", "512",
+                "--k", "16",
+                "--sae", "relu_768=gpt2-small-res-jb-feature-splitting::blocks.8.hook_resid_pre_768",
+                "--sae", "relu_3072=gpt2-small-res-jb-feature-splitting::blocks.8.hook_resid_pre_3072",
+                "--sae", "relu_12288=gpt2-small-res-jb-feature-splitting::blocks.8.hook_resid_pre_12288",
+                "--sae", "relu_24576=gpt2-small-res-jb::blocks.8.hook_resid_pre",
+                "--sae", "relu_49152=gpt2-small-res-jb-feature-splitting::blocks.8.hook_resid_pre_49152",
+            ],
+            out_dir,
+        )
+    elif p == "stage1_gemma2b":
+        run_stage1(
+            "stage1_gemma2b",
+            [
+                "--model", "google/gemma-2-2b",
+                "--layer", "12",
+                "--hook", "resid_post",
+                "--n-samples", "512",
+                "--k", "16",
+                "--sae", "gemma_scope_jumprelu=gemma-scope-2b-pt-res-canonical::layer_12/width_16k/canonical",
+                "--sae", "saebench_topk_16k=sae_bench_gemma-2-2b_topk_width-2pow14_date-1109::blocks.12.hook_resid_post__trainer_0",
+                "--sae", "saebench_relu_16k=sae_bench_gemma-2-2b_vanilla_width-2pow14_date-1109::blocks.12.hook_resid_post__trainer_0",
+                "--sae", "matryoshka_32k=gemma-2-2b-res-matryoshka-dc::blocks.12.hook_resid_post",
+            ],
+            out_dir,
+        )
+    elif p in ("reference", "smoke"):
+        env_name = "smoke" if p == "smoke" else os.environ.get("REF_ENV", "local")
+        pipes = os.environ.get("REF_PIPELINES", "toy sae probing absorption transformer").split()
+        for pipe in pipes:
+            run_cmd(
+                [sys.executable, "-m", "kedro", "run", "--env", env_name, "--pipelines", pipe],
+                cwd=WORK,
+                log_file=out_dir / f"{env_name}-{pipe}.log",
+            )
+        dest = out_dir / p
+        if dest.exists():
+            shutil.rmtree(dest)
+        shutil.copytree(WORK / "data" / "08_reporting", dest)
+    else:
+        raise SystemExit(f"Unknown pass: {p}")
+
+
 def main() -> None:
     unpack_repo()
-    passes = os.environ.get("COLAB_PASSES", "stage1_gpt2 stage1_splitting").split()
+    passes = os.environ.get("COLAB_PASSES", "stage1_pythia160m stage1_gpt2").split()
     need_lm = any(p.startswith("stage1_") for p in passes)
     gpu_name = install_deps(need_lm=need_lm)
     want_gpu = os.environ.get("COLAB_GPU", "T4").lower() != "cpu"
@@ -112,81 +207,16 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"device={os.environ['SUP_DEVICE']} ({gpu_name}) passes={passes}", flush=True)
 
-    for p in passes:
-        if p == "stage1_gpt2":
-            # GPT-2 Small L8 resid_post: Dense vs Neurons vs Both-Poles (H4) vs beta-VAE (H7)
-            # vs OpenAI TopK 32k & 128k (Gao et al. 2024) across 12 real public NLP tasks!
-            run_stage1(
-                "stage1_gpt2",
-                [
-                    "--model", "openai-community/gpt2",
-                    "--layer", "8",
-                    "--hook", "resid_post",
-                    "--n-samples", "512",
-                    "--k", "16",
-                    "--sae", "openai_topk_32k=gpt2-small-resid-post-v5-32k::blocks.8.hook_resid_post",
-                    "--sae", "openai_topk_128k=gpt2-small-resid-post-v5-128k::blocks.8.hook_resid_post",
-                ],
-                out_dir,
-            )
-        elif p == "stage1_splitting":
-            # GPT-2 Small L8 resid_pre feature-splitting width sweep (1x -> 64x: 768..49152)!
-            # Directly tests Kantamneni (2025) & Leask (2025) width scaling + Rate-Distortion.
-            run_stage1(
-                "stage1_splitting",
-                [
-                    "--model", "openai-community/gpt2",
-                    "--layer", "8",
-                    "--hook", "resid_pre",
-                    "--n-samples", "512",
-                    "--k", "16",
-                    "--sae", "relu_768=gpt2-small-res-jb-feature-splitting::blocks.8.hook_resid_pre_768",
-                    "--sae", "relu_3072=gpt2-small-res-jb-feature-splitting::blocks.8.hook_resid_pre_3072",
-                    "--sae", "relu_12288=gpt2-small-res-jb-feature-splitting::blocks.8.hook_resid_pre_12288",
-                    "--sae", "relu_24576=gpt2-small-res-jb::blocks.8.hook_resid_pre",
-                    "--sae", "relu_49152=gpt2-small-res-jb-feature-splitting::blocks.8.hook_resid_pre_49152",
-                ],
-                out_dir,
-            )
-        elif p == "stage1_gemma2b":
-            # Gemma-2-2B L12 resid_post (requires HF_TOKEN with Gemma 2 license accepted)
-            run_stage1(
-                "stage1_gemma2b",
-                [
-                    "--model", "google/gemma-2-2b",
-                    "--layer", "12",
-                    "--hook", "resid_post",
-                    "--n-samples", "512",
-                    "--k", "16",
-                    "--sae", "gemma_scope_jumprelu=gemma-scope-2b-pt-res-canonical::layer_12/width_16k/canonical",
-                    "--sae", "saebench_topk_16k=sae_bench_gemma-2-2b_topk_width-2pow14_date-1109::blocks.12.hook_resid_post__trainer_0",
-                    "--sae", "saebench_relu_16k=sae_bench_gemma-2-2b_vanilla_width-2pow14_date-1109::blocks.12.hook_resid_post__trainer_0",
-                    "--sae", "matryoshka_32k=gemma-2-2b-res-matryoshka-dc::blocks.12.hook_resid_post",
-                ],
-                out_dir,
-            )
-        elif p in ("reference", "smoke"):
-            env_name = "smoke" if p == "smoke" else os.environ.get("REF_ENV", "local")
-            pipes = os.environ.get("REF_PIPELINES", "toy sae probing absorption transformer").split()
-            for pipe in pipes:
-                run_cmd(
-                    [sys.executable, "-m", "kedro", "run", "--env", env_name, "--pipelines", pipe],
-                    cwd=WORK,
-                    log_file=out_dir / f"{env_name}-{pipe}.log",
-                )
-            dest = out_dir / p
-            if dest.exists():
-                shutil.rmtree(dest)
-            shutil.copytree(WORK / "data" / "08_reporting", dest)
-        else:
-            raise SystemExit(f"Unknown pass: {p}")
-
-    with tarfile.open(OUT_ARCHIVE, "w:gz") as tf:
-        tf.add(out_dir, arcname=".")
-        mlflow_db = WORK / "mlflow.db"
-        if mlflow_db.exists():
-            tf.add(mlflow_db, arcname="mlflow.db")
-    print(f"Packed outputs -> {OUT_ARCHIVE} ({OUT_ARCHIVE.stat().st_size / 1e6:.1f} MB)", flush=True)
+    try:
+        for p in passes:
+            _run_pass(p, out_dir)
+    finally:
+        with tarfile.open(OUT_ARCHIVE, "w:gz") as tf:
+            tf.add(out_dir, arcname=".")
+            mlflow_db = WORK / "mlflow.db"
+            if mlflow_db.exists():
+                tf.add(mlflow_db, arcname="mlflow.db")
+        print(f"Packed outputs -> {OUT_ARCHIVE} ({OUT_ARCHIVE.stat().st_size / 1e6:.1f} MB)", flush=True)
 
 
 if __name__ == "__main__":

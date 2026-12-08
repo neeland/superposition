@@ -18,3 +18,4 @@ flowchart LR
 | `03_sparse_probing.ipynb` | `toy`, `sae`, then `probing` |
 | `04_transformer_mechanics.ipynb` | `transformer` |
 | `05_vaes_to_modern_saes.ipynb` | `toy`, `absorption`, and `sae` (Rate-Distortion, identifiability and feature absorption) |
+| `06_colab_hf_learning_path.ipynb` | 6-stage interactive HF Hub + Colab GPU lab (toy superposition → SAEs → absorption → real-LLM SAEBench/OpenAI probing → Holm-adjusted findings → circuits) |

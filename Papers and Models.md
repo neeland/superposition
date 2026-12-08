@@ -42,10 +42,17 @@ Pinned revisions in `conf/base/parameters_stage1.yml` are verified live by `scri
 | --- | --- | --- | --- | --- | --- |
 | [`EleutherAI/pythia-70m-deduped`](https://huggingface.co/EleutherAI/pythia-70m-deduped) | model | `e93a9faa` | Apache 2.0 | stage 1 pilot (run) | ungated; Layer 3 residual stream in `reference/stage1_pythia70m/` |
 | [`canrager/lm_sae`](https://huggingface.co/canrager/lm_sae) | model (SAEs) | `1f4fc9d1` | see card | stage 1 pilot (run) | public SAEBench Pythia-70M sweeps (Standard ReLU, TopK, Gated, P-Anneal) |
-| [`nyu-mll/glue`](https://huggingface.co/datasets/nyu-mll/glue) | dataset | `bcdcba79` | other | stage 1 pilot (run) | SST-2 sentiment training & ID test split |
-| [`stanfordnlp/imdb`](https://huggingface.co/datasets/stanfordnlp/imdb) | dataset | `e6281661` | other | stage 1 pilot (run) | IMDb movie reviews: OOD sentiment transfer split |
-| [`fancyzhx/ag_news`](https://huggingface.co/datasets/fancyzhx/ag_news) | dataset | `eb185aad` | unknown | stage 1 pilot (run) | 4 one-vs-rest news topic probing tasks |
-| [`EleutherAI/pythia-160m`](https://huggingface.co/EleutherAI/pythia-160m) | model | `50f5173d` | Apache 2.0 | stage 1 | ungated; larger local Pythia scale |
+| [`EleutherAI/pythia-160m-deduped`](https://huggingface.co/EleutherAI/pythia-160m-deduped) | model | `582159a2` | Apache 2.0 | stage 1 (run) | ungated; Layer 8 `resid_post` across 16 NLP tasks in `reference/stage1_pythia160m/` |
+| [`adamkarvonen/saebench_pythia-160m-deduped_width-2pow14_date-0108`](https://huggingface.co/adamkarvonen/saebench_pythia-160m-deduped_width-2pow14_date-0108) | model (SAEs) | `e8ec978f` | see card | stage 1 (run) | 16k-width matched-L0 SAEBench suite (Standard ReLU, TopK, BatchTopK, JumpReLU, Matryoshka, Gated) |
+| [`openai-community/gpt2`](https://huggingface.co/openai-community/gpt2) | model | `607a30d7` | MIT | stage 1 (run) | ungated; Layer 8 `resid_post` with OpenAI TopK 32k/128k SAEs in `reference/stage1_gpt2/` |
+| [`nyu-mll/glue`](https://huggingface.co/datasets/nyu-mll/glue) | dataset | `bcdcba79` | other | stage 1 (run) | SST-2 sentiment, CoLA grammaticality, MRPC paraphrase, QNLI entailment |
+| [`stanfordnlp/imdb`](https://huggingface.co/datasets/stanfordnlp/imdb) | dataset | `e6281661` | other | stage 1 (run) | IMDb movie reviews: bidirectional OOD sentiment shift with SST-2 |
+| [`cornell-movie-review-data/rotten_tomatoes`](https://huggingface.co/datasets/cornell-movie-review-data/rotten_tomatoes) | dataset | `aa13bc28` | other | stage 1 (run) | Rotten Tomatoes critic snippets: OOD sentiment transfer from SST-2 |
+| [`fancyzhx/ag_news`](https://huggingface.co/datasets/fancyzhx/ag_news) | dataset | `eb185aad` | unknown | stage 1 (run) | 4 one-vs-rest news topic tasks (headline → article body OOD shift) |
+| [`cardiffnlp/tweet_eval`](https://huggingface.co/datasets/cardiffnlp/tweet_eval) | dataset | `b3a375ba` | other | stage 1 (run) | 4 social/safety tasks: irony, hate speech, offensive language, sentiment |
+| [`google/boolq`](https://huggingface.co/datasets/google/boolq) | dataset | `35b264d0` | CC BY-SA 3.0 | stage 1 (run) | reading-comprehension yes/no factual probing |
+| [`fancyzhx/dbpedia_14`](https://huggingface.co/datasets/fancyzhx/dbpedia_14) | dataset | `9abd46cf` | CC BY-SA 3.0 | stage 1 (run) | encyclopedic entity-type classification |
+| [`EleutherAI/pythia-160m`](https://huggingface.co/EleutherAI/pythia-160m) | model | `50f5173d` | Apache 2.0 | stage 1 | ungated; non-deduped Pythia-160M counterpart |
 | [`google/gemma-2-2b`](https://huggingface.co/google/gemma-2-2b) | model | `c5ebcd40` | `gemma` | stage 1 (AWS/Colab) | gated; 2,614,341,888 parameters, float32 |
 | [`google/gemma-2-9b-it`](https://huggingface.co/google/gemma-2-9b-it) | model | `11c9b309` | `gemma` | stages 2, 3 (AWS) | gated; 9,241,705,984 parameters, bfloat16 |
 | [`google/gemma-scope-2b-pt-res`](https://huggingface.co/google/gemma-scope-2b-pt-res), [`google/gemma-scope-9b-pt-res`](https://huggingface.co/google/gemma-scope-9b-pt-res), [`google/gemma-scope-9b-it-res`](https://huggingface.co/google/gemma-scope-9b-it-res) | model (SAEs) | `fd571b47` / `f9b68981` / `e86af97a` | CC BY 4.0 | stages 1 to 3 | Gemma Scope residual-stream JumpReLU SAEs |
@@ -77,6 +84,40 @@ Verified live from the Hugging Face Hub API on 2026-12-07; none of these has bee
 
 None of this repo's stage-0 toy models is entered on a leaderboard.
 
+## Communities, Interactive Tools & Python Learning Resources
+
+Open-source ecosystems, interactive feature explorers, curricula, and community hubs around superposition, SAEs, and circuits (weighted toward code you can run and modify):
+
+| Resource | Kind | Link | What it provides |
+| --- | --- | --- | --- |
+| **Hugging Face Papers** | Paper & artifact index | [huggingface.co/papers](https://huggingface.co/papers) | Community discussions, models, datasets, and Spaces citing each arXiv paper in the table above |
+| **ARENA 3.0** | Hands-on curriculum | [github.com/callummcdougall/ARENA_3.0](https://github.com/callummcdougall/ARENA_3.0) | Structured exercises & notebooks covering Toy Models of Superposition, SAEs in toy models (resampling, Gated, JumpReLU), real-model SAEs, and SAE circuits |
+| **SAELens** | General-purpose SAE toolkit | [github.com/jbloomAus/SAELens](https://github.com/jbloomAus/SAELens) · [docs](https://decoderesearch.github.io/SAELens/) | Training, pretrained SAE loading, SynthSAEBench synthetic-data tutorials, logit lens, and feature analysis |
+| **dictionary_learning** | Hackable SAE research codebase | [github.com/saprmarks/dictionary_learning](https://github.com/saprmarks/dictionary_learning) | Reference PyTorch implementations (Standard, Gated, TopK, BatchTopK, JumpReLU, Matryoshka) + Pythia-70M pretrained dictionaries across MLP, attention, and residual sites |
+| **EleutherAI/sparsify** | HF SAE & transcoder trainer | [github.com/EleutherAI/sparsify](https://github.com/EleutherAI/sparsify) | Trains k-sparse SAEs and transcoders on Hugging Face models on the fly (no disk caching) |
+| **NNsight** | Interventions & tutorials | [github.com/ndif-team/nnsight](https://github.com/ndif-team/nnsight) · [tutorials](https://nnsight.net/tutorials/) | Activation capture, patching, Pythia-70M dictionary-learning Colab, SAE evaluation, and attribution graphs |
+| **SAEBench** | Multi-metric SAE benchmark | [github.com/adamkarvonen/SAEBench](https://github.com/adamkarvonen/SAEBench) | Evaluates SAEs across 8 metrics (interpretability, disentanglement, unlearning, sparse probing — beyond reconstruction alone) |
+| **circuit-tracer** | Transcoders & attribution graphs | [github.com/safety-research/circuit-tracer](https://github.com/safety-research/circuit-tracer) | Attribution graphs using MLP & cross-layer transcoders, feature interventions, and Gemma-2-2B circuit demos |
+| **Neuronpedia** | Interactive SAE explorer | [neuronpedia.org](https://www.neuronpedia.org/) · [code](https://github.com/hijohnnylin/neuronpedia) | Interactive feature dashboards, activation search, steering, circuit exploration, and SAEBench visualisations |
+| **superposition-toy-models** | Compact NumPy reference | [github.com/fatihcx/superposition-toy-models](https://github.com/fatihcx/superposition-toy-models) | Independent NumPy implementation with analytic gradients, feature dimensionality, and Gram-matrix analysis |
+| **TransformerLens** | Hook-point library | [github.com/TransformerLensOrg/TransformerLens](https://github.com/TransformerLensOrg/TransformerLens) | Standard hook-point library for open-weights transformers |
+| **pyvene** | Causal abstraction library | [github.com/stanfordnlp/pyvene](https://github.com/stanfordnlp/pyvene) | Interchange interventions and causal variable localization (used by MIB) |
+| **Transformer Circuits Thread** | Research journal | [transformer-circuits.pub](https://transformer-circuits.pub/) | Anthropic's primary publications on superposition, monosemanticity, and circuit tracing |
+| **EleutherAI & Goodfire** | Research groups | [eleuther.ai](https://www.eleuther.ai/) · [goodfire.ai/research](https://www.goodfire.ai/research) | Open Pythia models, cross-seed SAE stability, "Already Clean" essay, and Llama-3.3-70B SAE checkpoints |
+
+> **Practical versioning note:** Current SAELens installs TransformerLens 4, which removed `HookedTransformer` in favour of `SAETransformerBridge`. Keep separate pinned environments for older course notebooks vs current-library experiments.
+
+### Recommended 6-Stage Code-Centric Learning Route
+
+Implemented as [`notebooks/06_colab_hf_learning_path.ipynb`](./notebooks/06_colab_hf_learning_path.ipynb) (with one-click Google Colab GPU & Hugging Face Hub integration):
+
+1. **Reproduce superposition** (`01_toy_models.ipynb`, ARENA 3.0, Elhage et al. 2022) — sweep sparsity/importance and plot $W^T W$ geometry.
+2. **Recover known features** (`02_sparse_autoencoders.ipynb`, SAELens SynthSAEBench) — compare β-VAE, ReLU, TopK, BatchTopK, JumpReLU, and Matryoshka against ground-truth MCC and Rate-Distortion.
+3. **Modify the encoder** (`05_vaes_to_modern_saes.ipynb`, `dictionary_learning`) — measure and curb hierarchical feature absorption.
+4. **Inspect real activations on Colab GPU** (`06_colab_hf_learning_path.ipynb`, `scripts/colab_run.sh`, NNsight, Neuronpedia) — probe `EleutherAI/pythia-160m-deduped` (6 matched-L0 SAEBench architectures) and `openai-community/gpt2` (OpenAI TopK 32k/128k).
+5. **Evaluate rigorously, not just visualise** (`03_sparse_probing.ipynb`, SAEBench, `superposition.findings`) — Holm-adjusted paired 95% intervals, Cohen's $d_z$, and task win-rates across 16 NLP tasks.
+6. **Connect features to circuits & transcoders** (`circuit-tracer`, `EleutherAI/sparsify`, `pyvene`, MIB Leaderboard) — move from feature catalogues to causal attribution graphs and interventions.
+
 ## Data
 
-Stage 0 generates its data from seeds (`toy`, `sae`, `probing`, `absorption`, `transformer`). Stage 1 pilot uses pinned public Hub datasets (`nyu-mll/glue` SST-2, `stanfordnlp/imdb`, `fancyzhx/ag_news`). Later stages: the 113 probing datasets in the SAE-Probes repository; HarmBench, Alpaca (cleaned), AdvBench and over-refusal bench (stage 3; DeepMind also used an internal dataset, so that stage is COMPARABLE only); ImageNet (stage 4, licence required).
+Stage 0 generates its data from seeds (`toy`, `sae`, `probing`, `absorption`, `transformer`). Stage 1 uses 16 public binary NLP tasks built from pinned Hub datasets (`nyu-mll/glue`, `stanfordnlp/imdb`, `cornell-movie-review-data/rotten_tomatoes`, `fancyzhx/ag_news`, `cardiffnlp/tweet_eval`, `google/boolq`, `fancyzhx/dbpedia_14`). Later stages: the 113 probing datasets in the SAE-Probes repository; HarmBench, Alpaca (cleaned), AdvBench and over-refusal bench (stage 3; DeepMind also used an internal dataset, so that stage is COMPARABLE only); ImageNet (stage 4, licence required).

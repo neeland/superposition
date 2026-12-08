@@ -382,7 +382,7 @@ stages:
     code: "https://github.com/sae-probes/sae-probes · https://github.com/adamkarvonen/SAEBench"
     metric: "test AUC per dataset; max over L0 per architecture (Figure 12)"
     controls: "same activations and splits for every probe; hyperparameters chosen on validation only"
-    status: "pilot runs frozen on Pythia-70M-deduped (reference/stage1_pythia70m/) and GPT-2 Small on Colab T4 GPU (reference/stage1_gpt2/); Gemma-2-2B Colab & SageMaker launchers ready"
+    status: "16-task, multi-k (k=1,16) runs frozen on Pythia-160M-deduped (6 SAEBench architectures, reference/stage1_pythia160m/) and GPT-2 Small (OpenAI TopK 32k/128k, reference/stage1_gpt2/) on Colab T4 GPU, plus Pythia-70M pilot; Gemma-2-2B launchers ready"
   - id: 2
     name: "AWS: the 113-dataset result on Gemma-2-9B, plus a neuron arm (H4)"
     runs: "Kantamneni et al. Section 3.1 (reconcile to 14 of 113 tasks), then data scarcity, class imbalance, label noise, covariate shift; add k-sparse neuron probes"
@@ -416,6 +416,69 @@ stages:
 systems:   # where the work runs: the report links straight to them
   - {name: "MLflow (local)", url: "http://127.0.0.1:5000", note: "scripts/mlflow_ui.sh"}
   - {name: "Hugging Face models, datasets, Space", url: "https://huggingface.co/neelan", note: "scripts/push_to_hub.py"}
+  - {name: "Google Colab GPU", url: "https://colab.research.google.com/", note: "scripts/colab_run.sh"}
   - {name: "AWS SageMaker", url: "https://console.aws.amazon.com/sagemaker/home", note: "stages 1-4"}
   - {name: "AWS Billing and Cost Management", url: "https://console.aws.amazon.com/costmanagement/home", note: "check before launching"}
   - {name: "Weights & Biases", url: "https://wandb.ai/home", note: "optional: set WANDB_PROJECT"}
+
+communities:   # external ecosystems, feature explorers, leaderboards, libraries, curricula
+  - {name: "Hugging Face Papers", kind: "Papers & artifacts", url: "https://huggingface.co/papers", note: "Community models, datasets, and Spaces citing each arXiv paper"}
+  - {name: "Neuronpedia", kind: "Feature explorer", url: "https://www.neuronpedia.org/", note: "Interactive SAE dashboards, max-activating examples, steering, and SAEBench visualisations"}
+  - {name: "MIB Leaderboard (HF Space)", kind: "Leaderboard", url: "https://huggingface.co/spaces/mib-bench/leaderboard", note: "Official Mechanistic Interpretability Benchmark (Mueller et al. 2025)"}
+  - {name: "Transformer Circuits Thread", kind: "Research journal", url: "https://transformer-circuits.pub/", note: "Anthropic primary papers on superposition, monosemanticity, and circuits"}
+  - {name: "ARENA 3.0", kind: "Curriculum", url: "https://github.com/callummcdougall/ARENA_3.0", note: "Hands-on mechanistic interpretability exercises (superposition, SAEs in toy models, real-model SAEs, circuits)"}
+  - {name: "SAELens", kind: "Library & docs", url: "https://decoderesearch.github.io/SAELens/", note: "General-purpose SAE research, pretrained registry, and SynthSAEBench synthetic-data tutorials"}
+  - {name: "dictionary_learning", kind: "Library", url: "https://github.com/saprmarks/dictionary_learning", note: "Hackable PyTorch SAE architectures (Standard, Gated, TopK, BatchTopK, JumpReLU, Matryoshka) + Pythia dictionaries"}
+  - {name: "EleutherAI/sparsify", kind: "Library", url: "https://github.com/EleutherAI/sparsify", note: "On-the-fly k-sparse SAE and transcoder training on Hugging Face models"}
+  - {name: "NNsight Tutorials", kind: "Interventions", url: "https://nnsight.net/tutorials/", note: "Activation capture, patching, Pythia-70M dictionary-learning Colab, SAE evaluation, and attribution graphs"}
+  - {name: "SAEBench", kind: "Benchmark", url: "https://github.com/adamkarvonen/SAEBench", note: "8-metric SAE evaluation suite spanning interpretability, disentanglement, and downstream applications"}
+  - {name: "circuit-tracer", kind: "Circuits & transcoders", url: "https://github.com/safety-research/circuit-tracer", note: "Attribution graphs with MLP / cross-layer transcoders and feature interventions"}
+  - {name: "TransformerLens", kind: "Library", url: "https://github.com/TransformerLensOrg/TransformerLens", note: "Hook-point library for mechanistic interpretability (note v4 SAETransformerBridge transition)"}
+  - {name: "pyvene", kind: "Library", url: "https://github.com/stanfordnlp/pyvene", note: "Causal abstraction and interchange-intervention library (used by MIB)"}
+  - {name: "superposition-toy-models", kind: "NumPy reference", url: "https://github.com/fatihcx/superposition-toy-models", note: "Compact NumPy analytic-gradient superposition reproduction (feature dimensionality & Gram matrices)"}
+  - {name: "EleutherAI", kind: "Research collective", url: "https://www.eleuther.ai/", note: "Open Pythia models, sparsify/SAE tools, and cross-seed stability research"}
+  - {name: "Goodfire Research", kind: "Research group", url: "https://www.goodfire.ai/research", note: "'Already Clean' essay and open Llama-3.3-70B SAE checkpoints"}
+
+learning_path:
+  - id: 1
+    title: "Reproduce superposition"
+    output: "Sweep sparsity & importance on a 20→5 toy model; plot represented features and W^T W interference."
+    notebook: "01_toy_models"
+    hf_link: "https://huggingface.co/datasets/neelan/superposition-toy-activations"
+    external: [{name: "ARENA 3.0", url: "https://github.com/callummcdougall/ARENA_3.0"}, {name: "Toy Models (Anthropic)", url: "https://transformer-circuits.pub/2022/toy_model/"}, {name: "NumPy analytic repo", url: "https://github.com/fatihcx/superposition-toy-models"}]
+    cmd: "kedro run --pipeline toy --namespaces dense,sparse,very_sparse,correlated"
+  - id: 2
+    title: "Recover known features (synthetic SAEs & β-VAE)"
+    output: "Score beta-VAE, ReLU+L1, TopK, BatchTopK, JumpReLU, and Matryoshka against ground-truth MCC, Rate-Distortion, and cross-seed stability."
+    notebook: "02_sparse_autoencoders"
+    hf_link: "https://huggingface.co/papers/2501.16615"
+    external: [{name: "SAELens SynthSAEBench docs", url: "https://decoderesearch.github.io/SAELens/"}, {name: "ARENA 3.0", url: "https://github.com/callummcdougall/ARENA_3.0"}]
+    cmd: "kedro run --pipeline sae"
+  - id: 3
+    title: "Modify the encoder & curb feature absorption"
+    output: "Compare fixed TopK and JumpReLU against BatchTopK and nested Matryoshka SAEs on hierarchical parent→child features."
+    notebook: "05_vaes_to_modern_saes"
+    hf_link: "https://huggingface.co/papers/2503.17547"
+    external: [{name: "dictionary_learning", url: "https://github.com/saprmarks/dictionary_learning"}, {name: "A is for Absorption", url: "https://huggingface.co/papers/2409.14507"}]
+    cmd: "kedro run --pipeline absorption"
+  - id: 4
+    title: "Inspect real LLM activations on Colab GPU"
+    output: "Pull EleutherAI/pythia-160m-deduped + 6 matched-L0 SAEBench architectures (and GPT-2 OpenAI TopK 32k/128k) from HF Hub; run 16-task OOD probing at k=1 and k=16."
+    notebook: "06_colab_hf_learning_path"
+    hf_link: "https://huggingface.co/adamkarvonen/saebench_pythia-160m-deduped_width-2pow14_date-0108"
+    external: [{name: "NNsight tutorials", url: "https://nnsight.net/tutorials/"}, {name: "Neuronpedia", url: "https://www.neuronpedia.org/"}]
+    cmd: "scripts/colab_run.sh stage1_pythia160m stage1_gpt2"
+  - id: 5
+    title: "Evaluate rigorously, not just visualise"
+    output: "Compute Holm-adjusted 95% paired intervals, Cohen's d_z, and win-rates across 16 NLP tasks; cross-check against SAEBench's 8 evaluation dimensions."
+    notebook: "03_sparse_probing"
+    hf_link: "https://huggingface.co/papers/2503.09532"
+    external: [{name: "SAEBench", url: "https://github.com/adamkarvonen/SAEBench"}, {name: "SAE-Probes", url: "https://github.com/JoshEngels/SAE-Probes"}]
+    cmd: "python3 scripts/hf_sources.py --check"
+  - id: 6
+    title: "Connect features to circuits & transcoders"
+    output: "Move from standalone feature catalogues to attribution graphs, MLP/cross-layer transcoders, and causal interchange interventions."
+    notebook: "06_colab_hf_learning_path"
+    hf_link: "https://huggingface.co/spaces/mib-bench/leaderboard"
+    external: [{name: "circuit-tracer", url: "https://github.com/safety-research/circuit-tracer"}, {name: "EleutherAI/sparsify", url: "https://github.com/EleutherAI/sparsify"}, {name: "pyvene", url: "https://github.com/stanfordnlp/pyvene"}]
+    cmd: "pip install circuit-tracer nnsight && jupyter lab"

@@ -145,33 +145,53 @@ def results() -> str:
             continue
         rows_df = pd.read_csv(lm_dir / "stage1_rows.csv")
         lm_meta = json.loads((lm_dir / "stage1_meta.json").read_text())
-        agg = rows_df.groupby("method")[["auroc_test", "auroc_ood"]].mean().sort_values("auroc_ood")
+        primary_k = lm_meta.get("k", 16)
+        if "k" in rows_df.columns:
+            plot_df = rows_df[(rows_df["k"] == 0) | (rows_df["k"] == primary_k)]
+        else:
+            plot_df = rows_df
+        agg = plot_df.groupby("method")[["auroc_test", "auroc_ood"]].mean().sort_values("auroc_ood")
         lm_traces = [
             {"x": agg.index.tolist(), "y": agg["auroc_test"].round(4).tolist(), "name": "ID test AUROC", "type": "bar"},
             {"x": agg.index.tolist(), "y": agg["auroc_ood"].round(4).tolist(), "name": "OOD AUROC", "type": "bar"},
         ]
         rd_tbl = pd.DataFrame(lm_meta["dictionaries"]).T.round(4).to_html(border=0)
-        find_tbl = pd.read_csv(lm_dir / "findings.csv").round(4).head(10).to_html(index=False, border=0)
+        find_df = pd.read_csv(lm_dir / "findings.csv").round(4)
+        real_first = pd.concat([find_df[find_df["verdict"] == "real"], find_df[find_df["verdict"] != "real"]]).head(12)
+        find_tbl = real_first.to_html(index=False, border=0)
+        n_tasks = lm_meta.get("n_tasks", rows_df["task"].nunique())
         hook_txt = f" ({lm_meta['hook']})" if lm_meta.get("hook") else ""
+        ks_txt = f"ks={lm_meta['ks']}" if lm_meta.get("ks") else f"k={primary_k}"
+        bos_txt = " · BOS excluded" if lm_meta.get("exclude_bos") else ""
         n_saes = sum(1 for k in lm_meta["dictionaries"] if k != "beta_vae")
+        k1_block = ""
+        if (lm_dir / "findings_k1.csv").exists() and "k" in rows_df.columns:
+            k1_df = rows_df[(rows_df["k"] == 0) | (rows_df["k"] == 1)]
+            k1_board = k1_df.groupby("method")[["auroc_test", "auroc_ood"]].agg(["mean", "std"]).round(4)
+            k1_find = pd.read_csv(lm_dir / "findings_k1.csv").round(4)
+            k1_real = pd.concat([k1_find[k1_find["verdict"] == "real"], k1_find[k1_find["verdict"] != "real"]]).head(10)
+            k1_block = details(
+                f"Single-feature probing (k=1) leaderboard & paired OOD gaps ({n_tasks} tasks)",
+                k1_board.to_html(border=0) + k1_real.to_html(index=False, border=0),
+            )
         lm_body = (
             f"<p class='meta'>Model <b>{esc(lm_meta['model'])}</b> layer {lm_meta['layer']}{esc(hook_txt)} · "
-            f"{lm_meta['n_samples']} samples/split · k={lm_meta['k']} · 5 public NLP tasks "
-            f"(incl. SST-2 → IMDb OOD sentiment shift)</p>"
+            f"{n_tasks} public NLP tasks · {lm_meta['n_samples']} samples/split · {esc(ks_txt)}{bos_txt}</p>"
             + chart(f"chart_{lm_dir.name}", lm_traces, {
                 "barmode": "group",
-                "height": 310,
-                "yaxis": {"title": "mean AUROC", "range": [0.7, 1.0]},
-                "margin": {"l": 50, "r": 10, "t": 15, "b": 110},
+                "height": 330,
+                "yaxis": {"title": f"mean AUROC (k={primary_k})", "range": [0.55, 1.0]},
+                "margin": {"l": 50, "r": 10, "t": 15, "b": 120},
             })
             + f"<h4>Dictionary Rate-Distortion on real {esc(lm_meta['model'])} activations</h4>"
             + rd_tbl
-            + "<h4>Top paired OOD gaps (Holm-adjusted over 5 tasks)</h4>"
+            + f"<h4>Paired OOD gaps at k={primary_k} (Holm-adjusted over {n_tasks} tasks)</h4>"
             + find_tbl
+            + k1_block
         )
         out += details(
             f"Stage 1 (Real LLM): {esc(lm_meta['model'])} Layer {lm_meta['layer']}{esc(hook_txt)}"
-            f" — Dense vs Neurons vs beta-VAE vs {n_saes} public SAEs",
+            f" — {n_tasks} tasks · Dense vs Neurons vs beta-VAE vs {n_saes} public SAEs",
             lm_body,
         )
     return out
@@ -196,6 +216,62 @@ def plan(d: dict) -> str:
         out.append(details(f"<b>Stage {s['id']}</b> {esc(s['name'])} <i>({esc(s['status'])})</i>",
                            f"<table>{rows}</table>"))  # fmt: skip
     return "".join(out)
+
+
+def learning_path(d: dict) -> str:
+    items = d.get("learning_path", [])
+    if not items:
+        return ""
+    blocks = [
+        '<div id="lp-progress" class="meta" style="margin:6px 0 10px;">Progress: <b id="lp-count">0</b> / '
+        f'{len(items)} stages completed (saved in your browser) · '
+        '<a href="https://colab.research.google.com/github/neeland/superposition/blob/main/notebooks/06_colab_hf_learning_path.ipynb" '
+        'target="_blank" rel="noopener"><b>Open full 6-stage lab in Google Colab →</b></a></div>'
+    ]
+    for st in items:
+        colab = f"https://colab.research.google.com/github/neeland/superposition/blob/main/notebooks/{st['notebook']}.ipynb"
+        ext = " · ".join(
+            f'<a href="{esc(e["url"])}" target="_blank" rel="noopener">{esc(e["name"])}</a>'
+            for e in st.get("external", [])
+        )
+        body = (
+            f"<p>{esc(st['output'])}</p>"
+            f"<p><b>Run it:</b> <code>{esc(st['cmd'])}</code></p>"
+            f'<p><a href="{colab}" target="_blank" rel="noopener"><b>Open <code>{esc(st["notebook"])}.ipynb</code> in Colab</b></a>'
+            f' · <a href="{esc(st["hf_link"])}" target="_blank" rel="noopener">Hugging Face Hub / Paper</a>'
+            + (f" · {ext}" if ext else "")
+            + "</p>"
+        )
+        chk = (
+            f'<label onclick="event.stopPropagation()" style="margin-right:6px;">'
+            f'<input type="checkbox" class="lp-chk" data-stage="{st["id"]}"> </label>'
+        )
+        blocks.append(details(f"{chk}<b>Stage {st['id']} · {esc(st['title'])}</b>", body))
+    blocks.append(
+        "<p class='hint'><b>Versioning note:</b> Current SAELens installs TransformerLens 4 (which "
+        "removed <code>HookedTransformer</code> in favour of <code>SAETransformerBridge</code>). "
+        "Keep separate pinned environments for older course notebooks vs current-library work.</p>"
+    )
+    return "".join(blocks)
+
+
+def resources(d: dict) -> str:
+    cards = "".join(
+        f'<a href="{esc(c["url"])}" target="_blank" rel="noopener"><b>{esc(c["name"])}</b> '
+        f'<span class="meta">({esc(c["kind"])})</span><br><span class="meta">{esc(c["note"])}</span></a>'
+        for c in d.get("communities", [])
+    )
+    paper_rows = "".join(
+        f"<tr><td>{esc(s['date'])}</td><td>{esc(s['kind'])}</td><td>{link(s)}</td></tr>"
+        for s in sorted(d["sources"].values(), key=lambda x: x["date"])
+    )
+    return (
+        f'<div class="systems">{cards}</div>'
+        + details(
+            f"All {len(d['sources'])} cited papers & posts (with Hugging Face paper pages)",
+            f"<table><tr><th>Date</th><th>Kind</th><th>Citation &amp; HF Paper Page</th></tr>{paper_rows}</table>",
+        )
+    )
 
 
 PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -233,12 +309,32 @@ questions. Every line expands. Slide version: <code>lessons/00 Quickstart - The 
 <h2>6 · Questions and hypotheses</h2>
 <p class="hint">Each names the claims it would test and the experiment. Add yours with <code>/form-hypothesis</code>.</p>{hypotheses}
 <h2>7 · Staged plan</h2>
-<p class="hint">Compute and memory appear only where a source states them. Nothing beyond stage 0 has been run.</p>{plan}
+<p class="hint">Compute and memory appear only where a source states them. Stage 0 and Stage-1 ungated LLM runs are frozen; larger gated Gemma-2 / AWS stages remain planned.</p>{plan}
+<h2>8 · Interactive HF + Colab code-centric learning path</h2>
+<p class="hint">Six hands-on stages from toy superposition to real-LLM probing and circuits, connected to Google Colab GPU and Hugging Face Hub.</p>{learning_path}
+<h2>9 · Communities, HF papers &amp; Python mech-interp resources</h2>
+<p class="hint">Interactive feature explorers, open-source interpretability libraries, leaderboards, curricula, and Hugging Face paper pages.</p>{resources}
 <script>
 const dark = matchMedia("(prefers-color-scheme: dark)").matches;
 const theme = {{paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)", font:{{color: dark ? "#e6edf3" : "#1f2328"}},
   xaxis:{{gridcolor: dark ? "#3d444d" : "#d1d9e0"}}, yaxis:{{gridcolor: dark ? "#3d444d" : "#d1d9e0"}}}};
 for (const [div, traces, layout] of CHARTS) Plotly.newPlot(div, traces, {{...theme, ...layout}}, {{responsive:true, displaylogo:false}});
+const saved = JSON.parse(localStorage.getItem("sup_lp_v1") || "{{}}");
+const updateLP = () => {{
+  const boxes = [...document.querySelectorAll(".lp-chk")];
+  const n = boxes.filter(b => b.checked).length;
+  const el = document.getElementById("lp-count");
+  if (el) el.textContent = n;
+}};
+document.querySelectorAll(".lp-chk").forEach(b => {{
+  b.checked = !!saved[b.dataset.stage];
+  b.addEventListener("change", () => {{
+    saved[b.dataset.stage] = b.checked;
+    localStorage.setItem("sup_lp_v1", JSON.stringify(saved));
+    updateLP();
+  }});
+}});
+updateLP();
 </script></body></html>
 """
 
@@ -262,6 +358,8 @@ def main() -> None:
         results=results(),
         hypotheses=hypotheses(d),
         plan=plan(d),
+        learning_path=learning_path(d),
+        resources=resources(d),
     )
     OUT.write_text(page, encoding="utf-8")
     print("wrote", OUT.relative_to(ROOT))

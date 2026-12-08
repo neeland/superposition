@@ -1,22 +1,22 @@
 # `reference/stage1_gpt2/`
 
-Frozen Stage-1 real language-model run (`scripts/colab_run.sh stage1_gpt2` on Google Colab
-Tesla T4 GPU, `scripts/run_stage1_lm.py`) on `openai-community/gpt2` (Layer 8 `resid_post`,
-5 public NLP tasks including SST-2 → IMDb OOD transfer), comparing dense probe, k-sparse
-neurons, both-poles neurons (H4), a fitted β-VAE (H7), and OpenAI's public TopK SAEs
-(`32k` and `128k`, Gao et al. 2024).
+Frozen Stage-1 scaled real language-model benchmark (`scripts/colab_run.sh stage1_gpt2`
+on Google Colab Tesla T4 GPU, `scripts/run_stage1_lm.py`) on `openai-community/gpt2`
+(Layer 8 `resid_post`, BOS excluded, **16 public NLP tasks**, $k \in \lbrace 1, 16 \rbrace$),
+comparing dense probe, k-sparse neurons, both-poles neurons (H4), a fitted β-VAE (H7),
+and OpenAI's public TopK SAEs (`32k` and `128k`, Gao et al. 2024).
 
 ```mermaid
 flowchart LR
-    colab["scripts/colab_run.sh<br/>Tesla T4 GPU"] --> lm["scripts/run_stage1_lm.py"]
+    colab["scripts/colab_run.sh<br/>Tesla T4 GPU"] --> lm["scripts/run_stage1_lm.py<br/>16 tasks · k=1,16"]
     lm --> rows["stage1_rows.csv"]
     lm --> board["leaderboard.csv"]
-    lm --> find["findings.csv"]
+    lm --> find["findings.csv<br/>findings_k1.csv · findings_k16.csv"]
     lm --> meta["stage1_meta.json"]
     board & find & meta --> docs["docs/index.html"]
 ```
 
-- `stage1_rows.csv` — per-task ID and OOD AUROC for all 6 probing arms.
-- `leaderboard.csv` — mean and sd AUROC across the 5 tasks.
-- `findings.csv` — paired 95% intervals and Holm-adjusted verdicts on OOD loss (`1 - AUROC`).
-- `stage1_meta.json` — model, layer, hook, sample count, $k$, and real LLM Rate-Distortion per dictionary.
+- `stage1_rows.csv` — per-task ID and OOD AUROC across 16 tasks for all 11 probing arms.
+- `leaderboard.csv` — mean and sd AUROC across all 16 tasks.
+- `findings.csv` / `findings_k16.csv` / `findings_k1.csv` — paired 95% intervals, Cohen's $d_z$, win-rates, and Holm-adjusted verdicts on OOD loss (`1 - AUROC`).
+- `stage1_meta.json` — model, layer, hook, task count, $k$ values, and real LLM Rate-Distortion per dictionary.
