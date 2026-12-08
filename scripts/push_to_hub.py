@@ -404,6 +404,7 @@ def sync_collection(api, ns: str, own_items: list[tuple[str, str]], public: bool
                 "beta-VAE) linked with the shared community models and datasets."
             ),
             private=not public,
+            exists_ok=True,
         )
     )
     existing = {(it.item_type, it.item_id) for it in col.items}
